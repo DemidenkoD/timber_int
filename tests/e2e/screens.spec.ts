@@ -37,18 +37,36 @@ async function expectHeading(page: Page, name: string | RegExp): Promise<void> {
   await expect(page.getByText('AI ON')).toHaveCount(0);
 }
 
+/**
+ * The tour needs one open case and the region code that owns it. It is derived
+ * from the API rather than pinned to a region: the v0.3 seed distributes eight
+ * LIVE cases across regions (T1-72), so no single code is guaranteed to carry a
+ * row the queue's default `ongoing` group shows.
+ */
+async function ongoingCaseForTour(
+  api: StackApi,
+): Promise<{ code: string; reference: string }> {
+  for (const region of await api.regions('LIVE')) {
+    const queue = await api.get<{
+      items: Array<{ id: string; reference: string }>;
+    }>(`/regions/${region.id}/cases?mode=LIVE&outcome_group=ongoing`);
+    const first = queue.body.items[0];
+    if (queue.status === 200 && first) {
+      return { code: region.code, reference: first.reference };
+    }
+  }
+  throw new Error(
+    'No LIVE region has an ongoing case; the seed must create the v0.3 cases (T1-72).',
+  );
+}
+
 test.describe('map-first screen tour', () => {
   let api: StackApi;
-  let seaCaseReference: string;
+  let tourCase: { code: string; reference: string };
 
   test.beforeAll(async () => {
     api = await StackApi.open();
-    const region = await api.region('SEA-ISL');
-    // The queue table defaults to the `ongoing` group; pick a row it shows.
-    const queue = await api.get<{ items: Array<{ id: string; reference: string }> }>(
-      `/regions/${region.id}/cases?mode=LIVE&outcome_group=ongoing`,
-    );
-    seaCaseReference = queue.body.items[0]!.reference;
+    tourCase = await ongoingCaseForTour(api);
   });
 
   test.afterAll(async () => {
@@ -74,21 +92,58 @@ test.describe('map-first screen tour', () => {
     // D-78: no forecast-horizon selector, map before the stacked lists, legend
     // strip directly under the canvas.
     await expect(page.getByRole('region', { name: 'Time selector' })).toHaveCount(0);
-    const mapBox = await page.locator('#map-canvas-panel').boundingBox();
-    const alertsHeadingBox = await page
-      .getByRole('heading', { name: 'Impactful alerts' })
-      .boundingBox();
-    const casesHeadingBox = await page
-      .getByRole('heading', { name: 'Open cases' })
-      .boundingBox();
-    expect(mapBox).not.toBeNull();
-    expect(alertsHeadingBox).not.toBeNull();
-    expect(casesHeadingBox).not.toBeNull();
-    expect(mapBox!.y).toBeLessThan(alertsHeadingBox!.y);
-    expect(alertsHeadingBox!.y).toBeLessThan(casesHeadingBox!.y);
-    const canvasBox = await page.getByTestId('map-canvas-frame').boundingBox();
-    expect(canvasBox).not.toBeNull();
-    expect(canvasBox!.height).toBeGreaterThanOrEqual(520);
+
+    // The map canvas sizes itself asynchronously (MapLibre resizes its
+    // container), so the page can reflow while a spec takes several
+    // `boundingBox()` snapshots; comparing a stale snapshot with a fresh one is
+    // not a layout assertion. Wait for the canvas to be sized, reset the scroll,
+    // then read every relevant box in ONE layout pass, in document coordinates.
+    await expect
+      .poll(async () => {
+        const box = await page.getByTestId('map-canvas-frame').boundingBox();
+        return box?.height ?? 0;
+      })
+      .toBeGreaterThanOrEqual(520);
+    await page.evaluate(() => window.scrollTo(0, 0));
+
+    const layout = await page.evaluate(() => {
+      const box = (selector: string) => {
+        const element = document.querySelector(selector);
+        if (!element) return null;
+        const rect = element.getBoundingClientRect();
+        return {
+          top: rect.top + window.scrollY,
+          bottom: rect.bottom + window.scrollY,
+          width: rect.width,
+          height: rect.height,
+        };
+      };
+      return {
+        scrollY: window.scrollY,
+        map: box('#map-canvas-panel'),
+        canvas: box('[data-testid="map-canvas-frame"]'),
+        legend: box('[data-testid="workspace-legend"]'),
+        alerts: box('[data-testid="workspace-alerts-section"]'),
+        cases: box('[data-testid="workspace-cases-section"]'),
+      };
+    });
+
+    expect(layout.scrollY, 'the layout is measured at the top of the page').toBe(0);
+    expect(layout.map, 'map panel present').not.toBeNull();
+    expect(layout.canvas, 'map canvas frame present').not.toBeNull();
+    expect(layout.legend, 'workspace legend present').not.toBeNull();
+    expect(layout.alerts, 'alerts board section present').not.toBeNull();
+    expect(layout.cases, 'cases board section present').not.toBeNull();
+    // Map first, then the alert list, then the case list (D-78).
+    expect(layout.map!.top).toBeLessThan(layout.alerts!.top);
+    expect(layout.alerts!.top).toBeLessThan(layout.cases!.top);
+    // The canvas is desktop-sized, and the legend strip sits directly under it.
+    expect(layout.canvas!.height).toBeGreaterThanOrEqual(520);
+    expect(layout.canvas!.width).toBeGreaterThanOrEqual(1000);
+    expect(layout.legend!.top).toBeGreaterThanOrEqual(
+      layout.canvas!.bottom - 1,
+    );
+
     const legend = page.getByTestId('workspace-legend');
     await expect(legend.getByText('Official warnings')).toBeVisible();
     await expect(
@@ -130,14 +185,16 @@ test.describe('map-first screen tour', () => {
     await expectHeading(page, 'Case work queue');
     await shoot(page, '05-cases-queue');
 
-    await openRegion(page, /SEA-ISL/);
+    // The toured case comes from whichever region the API reported (T1-72).
+    const tourTab = new RegExp(tourCase.code.replace('-', '\\-'));
+    await openRegion(page, tourTab);
     await expectHeading(page, 'Case work queue');
-    await shoot(page, '06-cases-sea');
+    await shoot(page, '06-cases-region');
 
     await page.getByRole('region', { name: 'Case queue table' })
-      .getByRole('link', { name: `Open case ${seaCaseReference}` })
+      .getByRole('link', { name: `Open case ${tourCase.reference}` })
       .click();
-    await expectHeading(page, seaCaseReference);
+    await expectHeading(page, tourCase.reference);
     await shoot(page, '07-case-detail');
 
     await page.getByRole('link', { name: /Back to case queue/ }).click();
@@ -151,10 +208,10 @@ test.describe('map-first screen tour', () => {
     await expectHeading(page, 'Timber catalogue');
     await shoot(page, '09-catalogue');
 
-    await primary(page).getByRole('link', { name: 'Procurement demands' }).click();
-    // v0.2 (T1-40): the region page is the read-only order ledger.
-    await expectHeading(page, 'Regional order ledger');
-    await shoot(page, '10-demands');
+    await primary(page).getByRole('link', { name: 'Stockpile' }).click();
+    // v0.3 (T1-74): the region page is the desired-only stock projection.
+    await expectHeading(page, 'Stockpile');
+    await shoot(page, '10-stockpile');
 
     await page.getByRole('banner').getByRole('link', { name: 'Administration' }).click();
     await expectHeading(page, 'Administration');
@@ -182,7 +239,7 @@ test.describe('map-first screen tour', () => {
     await openGlobal('Overview', 'Global overview', '16-global-overview');
     await openGlobal('Regions', 'Global regions', '17-global-regions');
     await openGlobal('Cases', 'Global cases', '18-global-cases');
-    await openGlobal('Orders', 'Global orders', '19-global-orders');
+    await openGlobal('Stockpile', 'Global stockpile', '19-global-stockpile');
     await openGlobal('Contractors', 'Global contractors', '20-global-contractors');
 
     // Map list alternative (accessible mirror) and the REPLAY namespace label.

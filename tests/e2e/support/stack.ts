@@ -130,8 +130,94 @@ export async function loginViaUi(page: Page, credentials: Credentials = adminCre
   await expect(page).not.toHaveURL(/\/login$/);
 }
 
-/** Fails when a response carries a credential-shaped field or a provider key. */
-export function assertNoSecrets(payload: unknown, label: string): void {
+/**
+ * Provider/feed vocabulary, mirrored from the product so the specs can derive
+ * the expected label instead of hardcoding a provider state:
+ * `src/frontend/src/shell/feedStatus.ts` (normalisation) and
+ * `src/frontend/src/components/layout/freshness.ts` (`worstFeedState`,
+ * `conservativeWarningsState`). A provider corpus is empty until the ingestion
+ * cycle repopulates it, so a spec must never require a specific provider state.
+ */
+export type FeedLabel = 'FRESH' | 'STALE' | 'PARTIAL' | 'FAILED' | 'UNKNOWN';
+
+/** `normalizeFeedState`: map a provider-like state onto the UI vocabulary. */
+export function feedLabel(raw: string | null | undefined): FeedLabel {
+  switch ((raw ?? '').toUpperCase()) {
+    case 'OK':
+    case 'FRESH':
+    case 'SUCCESS':
+    case 'HEALTHY':
+      return 'FRESH';
+    case 'STALE':
+      return 'STALE';
+    case 'PARTIAL':
+    case 'DEGRADED':
+    case 'WARN':
+    case 'WARNING':
+      return 'PARTIAL';
+    case 'FAILED':
+    case 'FAILURE':
+    case 'ERROR':
+    case 'DOWN':
+      return 'FAILED';
+    default:
+      return 'UNKNOWN';
+  }
+}
+
+/** `FEED_ORDER`: UNKNOWN is the worst state, FRESH the best. */
+const FEED_ORDER: Record<FeedLabel, number> = {
+  FRESH: 0,
+  PARTIAL: 1,
+  STALE: 2,
+  FAILED: 3,
+  UNKNOWN: 4,
+};
+
+export interface WarningsCoveragePayload {
+  coverage_state: string;
+  coverage: Array<{
+    provider: string;
+    status: string;
+    national?: boolean;
+    reason?: string | null;
+    last_success_at?: string | null;
+  }>;
+  gaps: Array<{
+    country: string;
+    status: string;
+    provider?: string | null;
+    reason?: string | null;
+    banner?: string | null;
+  }>;
+}
+
+/**
+ * The legend's official-warnings state (`MapPage.layerStatuses`): the declared
+ * coverage state, never FRESH when the same response declares gaps.
+ */
+export function warningsCoverageState(payload: WarningsCoveragePayload): FeedLabel {
+  const declared = feedLabel(payload.coverage_state);
+  return declared === 'FRESH' && payload.gaps.length > 0 ? 'PARTIAL' : declared;
+}
+
+/**
+ * The integration-health strip's warnings row state (`freshness.ts`): the worst
+ * of the declared coverage state and every national provider status, then the
+ * same gap conservatism. With no per-provider coverage row the row is UNKNOWN.
+ */
+export function warningsStripState(payload: WarningsCoveragePayload): FeedLabel {
+  if (payload.coverage.length === 0) return 'UNKNOWN';
+  let worst = feedLabel(payload.coverage_state);
+  for (const entry of payload.coverage) {
+    if (!entry.national) continue;
+    const state = feedLabel(entry.status);
+    if (FEED_ORDER[state] > FEED_ORDER[worst]) worst = state;
+  }
+  return worst === 'FRESH' && payload.gaps.length > 0 ? 'PARTIAL' : worst;
+}
+
+/** Fails when a response carries a credential-shaped field or a provider key. */export function assertNoSecrets(payload: unknown, label: string): void {
   const text = JSON.stringify(payload ?? '');
   for (const needle of ['api_key', 'apiKey', 'GEMINI', 'gemini', 'password', 'secret', 'Bearer ']) {
     expect(text.includes(needle), `${label} must not expose ${needle}`).toBe(false);

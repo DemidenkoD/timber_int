@@ -23,7 +23,26 @@ interface NotePayload {
   mode: string;
 }
 
-const REGION_CODE = 'CHN-YUN';
+/**
+ * The region is derived, never pinned: the v0.3 seed distributes eight LIVE
+ * cases across regions (T1-72), so no single code is guaranteed to carry the
+ * ongoing row this spec reads.
+ */
+async function ongoingCase(api: StackApi): Promise<{
+  region: { code: string };
+  item: QueuePayload['items'][number];
+}> {
+  for (const region of await api.regions('LIVE')) {
+    const { status, body } = await api.get<QueuePayload>(
+      `/regions/${region.id}/cases?mode=LIVE&sort=priority_desc&outcome_group=ongoing`,
+    );
+    const item = body.items[0];
+    if (status === 200 && item) return { region, item };
+  }
+  throw new Error(
+    'No LIVE region has an ongoing case; the seed must create the v0.3 cases (T1-72).',
+  );
+}
 
 test.describe('case notes (AC-29)', () => {
   let api: StackApi;
@@ -39,16 +58,10 @@ test.describe('case notes (AC-29)', () => {
   test('the note list matches the server, sits in its own panel and offers no edit or delete', async ({
     page,
   }) => {
-    const region = await api.region(REGION_CODE);
-    const { status, body: queue } = await api.get<QueuePayload>(
-      `/regions/${region.id}/cases?mode=LIVE&sort=priority_desc&outcome_group=ongoing`,
-    );
-    expect(status, 'ongoing case queue').toBe(200);
-    const caseItem = queue.items[0];
-    expect(caseItem, 'the region needs at least one ongoing LIVE case').toBeTruthy();
+    const { region, item: caseItem } = await ongoingCase(api);
 
     const { status: notesStatus, body: notes } = await api.get<NotePayload[]>(
-      `/cases/${caseItem!.id}/notes?mode=LIVE`,
+      `/cases/${caseItem.id}/notes?mode=LIVE`,
     );
     expect(notesStatus, 'notes read').toBe(200);
     expect(Array.isArray(notes), 'the contract returns a bare note array').toBe(true);
@@ -70,7 +83,7 @@ test.describe('case notes (AC-29)', () => {
       }
     });
 
-    await page.goto(`/r/${REGION_CODE}/cases/${caseItem!.id}`);
+    await page.goto(`/r/${region.code}/cases/${caseItem.id}`);
 
     const notesPanel = page.getByRole('region', { name: 'Case notes' });
     await expect(notesPanel).toBeVisible();

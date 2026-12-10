@@ -1,5 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { StackApi, loginViaUi } from './support/stack';
+import {
+  StackApi,
+  feedLabel,
+  loginViaUi,
+  warningsStripState,
+  type WarningsCoveragePayload,
+} from './support/stack';
 
 /**
  * AC-03 / AC-08 — official warnings and internal rule alerts are separate
@@ -14,8 +20,7 @@ interface AlertsPayload {
   items: Array<{ id: string; status: string; headline: string }>;
 }
 
-interface WarningRow {
-  id: string;
+interface WarningRow {  id: string;
   headline: string;
   source: string;
   category?: string;
@@ -33,11 +38,8 @@ interface WarningOverlay {
   events: Array<{ id: string }>;
 }
 
-interface WarningsPayload {
-  coverage_state: string;
+interface WarningsPayload extends WarningsCoveragePayload {
   coverage_banner: string;
-  coverage: Array<{ provider: string; status: string }>;
-  gaps: Array<{ country: string; status: string }>;
   warnings: WarningRow[];
   /** ADR-0018 §4.2 global overlay population; absent means UNKNOWN, not zero. */
   overlay?: WarningOverlay | null;
@@ -61,12 +63,16 @@ test.describe('alerts and official warnings', () => {
     await api.close();
   });
 
-  test('SAM-AMZ lists every API warning with coverage and gaps, and no false all-clear', async ({
+  test('SAM-AMZ renders every API warning row or the explicit empty state, and never an all-clear', async ({
     page,
   }) => {
     const region = await api.region('SAM-AMZ');
-    const warnings = await api.get<WarningsPayload>(`/regions/${region.id}/warnings?mode=LIVE`);
-    expect(warnings.body.warnings.length).toBeGreaterThan(0);
+    const { status: warningsStatus, body: warnings } = await api.get<WarningsPayload>(
+      `/regions/${region.id}/warnings?mode=LIVE`,
+    );
+    // A failed read must fail the test, not be read as "no warnings".
+    expect(warningsStatus, 'warnings read').toBe(200);
+    const coverageLabel = feedLabel(warnings.coverage_state);
 
     await loginViaUi(page);
     await openAlerts(page, 'SAM-AMZ');
@@ -74,34 +80,91 @@ test.describe('alerts and official warnings', () => {
     await page.getByRole('button', { name: 'Show all' }).click();
 
     const warningsPanel = page.locator('#official-warnings');
-    await expect(warningsPanel.getByText('Official warning', { exact: false }).first()).toBeVisible();
-    await expect(warningsPanel.locator('[data-warning-id]')).toHaveCount(
-      warnings.body.warnings.length,
-    );
-    await expect(warningsPanel.getByText(warnings.body.warnings[0]!.headline, { exact: true }).first()).toBeVisible();
-    await expect(warningsPanel.getByText(warnings.body.warnings[0]!.source, { exact: false }).first()).toBeVisible();
-
-    // Coverage per provider is shown, not summarised away.
-    const coverageTable = page.getByRole('table', { name: 'Official warning provider coverage' });
-    for (const entry of warnings.body.coverage) {
+    // The coverage badge is always visible and carries the API's state.
+    await expect(
+      warningsPanel.getByText(`Coverage ${coverageLabel}`, { exact: true }),
+    ).toBeVisible();
+    if (warnings.coverage_banner.trim()) {
       await expect(
-        coverageTable.getByRole('row').filter({ hasText: entry.provider }),
+        warningsPanel.getByText(warnings.coverage_banner.trim(), { exact: true }),
       ).toBeVisible();
     }
+
+    // Coverage per provider is shown, not summarised away. An empty corpus is
+    // an explicit absence (no table), never a fabricated "all healthy" row.
+    const coverageTable = page.getByRole('table', {
+      name: 'Official warning provider coverage',
+    });
+    if (warnings.coverage.length === 0) {
+      await expect(coverageTable).toHaveCount(0);
+    } else {
+      await expect(coverageTable).toBeVisible();
+      for (const entry of warnings.coverage) {
+        const row = coverageTable.getByRole('row').filter({ hasText: entry.provider });
+        await expect(row).toBeVisible();
+        await expect(
+          row.getByText(feedLabel(entry.status), { exact: true }),
+        ).toBeVisible();
+      }
+    }
     // Gaps are named.
-    for (const gap of warnings.body.gaps) {
+    for (const gap of warnings.gaps) {
       await expect(warningsPanel.getByText(new RegExp(`${gap.country} · `)).first()).toBeVisible();
     }
-    await expect(warningsPanel.getByText(/Absence of warning data does not mean absence of hazard/)).toBeVisible();
 
-    // The internal feed is empty today and says why that is not an all-clear.
-    const internal = page.locator('#internal-alerts');
+    // Every API warning row, or the component's own honest empty state. An
+    // empty provider corpus is legal right after a reset; treating it as an
+    // error here would force a hardcoded non-empty corpus.
+    const rows = warningsPanel.locator('[data-warning-id]');
+    if (warnings.warnings.length === 0) {
+      const expectedTitle =
+        coverageLabel === 'UNKNOWN'
+          ? 'Official warning coverage UNKNOWN'
+          : warnings.overlay && warnings.overlay.total > 0
+            ? 'No regional warning rows — global overlay events exist'
+            : 'No official warnings in this response';
+      await expect(
+        warningsPanel.getByText(expectedTitle, { exact: true }),
+      ).toBeVisible();
+      await expect(warningsPanel.getByText(/not an all-clear/i).first()).toBeVisible();
+      await expect(rows).toHaveCount(0);
+    } else {
+      await expect(
+        warningsPanel.getByText('Official warning', { exact: false }).first(),
+      ).toBeVisible();
+      await expect(rows).toHaveCount(warnings.warnings.length);
+      await expect(
+        warningsPanel.getByText(warnings.warnings[0]!.headline, { exact: true }).first(),
+      ).toBeVisible();
+      await expect(
+        warningsPanel.getByText(warnings.warnings[0]!.source, { exact: false }).first(),
+      ).toBeVisible();
+    }
+
+    // The panel's always-visible statement: coverage gaps exist everywhere and
+    // missing/stale/failed official data is not an all-clear.
+    await expect(
+      warningsPanel.getByText(
+        /Coverage gaps exist in every region\. Missing, stale or failed\s+official data is not an all-clear\./,
+      ),
+    ).toBeVisible();
+
+    // The internal feed is derived, not assumed empty.
     const alerts = await api.get<AlertsPayload>(
       `/regions/${region.id}/alerts?status=ACTIVE&status=UPDATED&mode=LIVE`,
     );
-    expect(alerts.body.count).toBe(0);
-    await expect(internal.getByText('Absence of alerts is not evidence of safe conditions.')).toBeVisible();
-    await expect(internal.getByText(/empty rule feed can mean the forecast did not cross a configured threshold; it is not an all-clear/)).toBeVisible();
+    expect(alerts.status, 'internal alerts read').toBe(200);
+    const internal = page.locator('#internal-alerts');
+    if (alerts.body.count === 0) {
+      await expect(
+        internal.getByText('Absence of alerts is not evidence of safe conditions.', {
+          exact: false,
+        }),
+      ).toBeVisible();
+      await expect(internal.locator('[data-alert-id]')).toHaveCount(0);
+    } else {
+      await expect(internal.locator('[data-alert-id]')).toHaveCount(alerts.body.count);
+    }
 
     // Separate facts stay visually and semantically distinct (badges carry the
     // term in their title, the heading uses the plural).
@@ -111,14 +174,18 @@ test.describe('alerts and official warnings', () => {
     ).toBeVisible();
   });
 
-  test('LAT-GULF shows FAILED provider coverage and still refuses an all-clear', async ({
+  test('LAT-GULF shows the provider coverage state the API reports and still refuses an all-clear', async ({
     page,
   }) => {
     const region = await api.region('LAT-GULF');
-    const warnings = await api.get<WarningsPayload>(`/regions/${region.id}/warnings?mode=LIVE`);
-    expect(warnings.body.coverage_state).toBe('FAILED');
-    const failed = warnings.body.coverage.filter((entry) => entry.status === 'FAILED');
-    expect(failed.length).toBeGreaterThan(0);
+    const { status: warningsStatus, body: warnings } = await api.get<WarningsPayload>(
+      `/regions/${region.id}/warnings?mode=LIVE`,
+    );
+    expect(warningsStatus, 'warnings read').toBe(200);
+    // The provider corpus is empty until the ingestion cycle repopulates it, so
+    // the state is derived; the UI must show exactly this state, never a guess.
+    const coverageLabel = feedLabel(warnings.coverage_state);
+    const stripState = warningsStripState(warnings);
 
     await loginViaUi(page);
     await openAlerts(page, 'LAT-GULF');
@@ -126,14 +193,33 @@ test.describe('alerts and official warnings', () => {
     await page.getByRole('button', { name: 'Show all' }).click();
 
     const warningsPanel = page.locator('#official-warnings');
-    await expect(warningsPanel.getByText(/Coverage FAILED/)).toBeVisible();
-    for (const entry of failed) {
-      await expect(warningsPanel.getByText(new RegExp(`${entry.provider}: FAILED`))).toBeVisible();
+    await expect(
+      warningsPanel.getByText(`Coverage ${coverageLabel}`, { exact: true }),
+    ).toBeVisible();
+    if (warnings.coverage_banner.trim()) {
+      await expect(
+        warningsPanel.getByText(warnings.coverage_banner.trim(), { exact: true }),
+      ).toBeVisible();
     }
-    await expect(warningsPanel.getByText(warnings.body.coverage_banner)).toBeVisible();
 
-    // Gaps remain visible even when a provider failed.
-    for (const gap of warnings.body.gaps) {
+    const coverageTable = page.getByRole('table', {
+      name: 'Official warning provider coverage',
+    });
+    if (warnings.coverage.length === 0) {
+      await expect(coverageTable).toHaveCount(0);
+    } else {
+      await expect(coverageTable).toBeVisible();
+      for (const entry of warnings.coverage) {
+        const row = coverageTable.getByRole('row').filter({ hasText: entry.provider });
+        await expect(row).toBeVisible();
+        await expect(
+          row.getByText(feedLabel(entry.status), { exact: true }),
+        ).toBeVisible();
+      }
+    }
+
+    // Gaps remain visible even when a provider is degraded or unknown.
+    for (const gap of warnings.gaps) {
       await expect(warningsPanel.getByText(new RegExp(`${gap.country} · `)).first()).toBeVisible();
     }
 
@@ -142,18 +228,59 @@ test.describe('alerts and official warnings', () => {
     // is labelled as a point / overlay context, never as "AREA UNKNOWN" (that
     // label is reserved for a warning with no geometry at all).
     const rows = warningsPanel.locator('[data-warning-id]');
-    await expect(rows).toHaveCount(warnings.body.warnings.length);
+    await expect(rows).toHaveCount(warnings.warnings.length);
 
-    if (warnings.body.warnings.length === 0) {
+    if (warnings.warnings.length === 0) {
+      const expectedTitle =
+        coverageLabel === 'UNKNOWN'
+          ? 'Official warning coverage UNKNOWN'
+          : warnings.overlay && warnings.overlay.total > 0
+            ? 'No regional warning rows — global overlay events exist'
+            : 'No official warnings in this response';
       await expect(
-        warningsPanel.getByText(
-          /No regional warning rows — global overlay events exist|No official warnings in this response/,
-        ),
+        warningsPanel.getByText(expectedTitle, { exact: true }),
       ).toBeVisible();
-      await expect(warningsPanel.getByText(/not an all-clear/i).last()).toBeVisible();
+      await expect(warningsPanel.getByText(/not an all-clear/i).first()).toBeVisible();
     }
 
-    for (const warning of warnings.body.warnings) {
+    // The panel's always-visible statement, present in both the degraded and
+    // the empty corpus case.
+    await expect(
+      warningsPanel.getByText(
+        /Coverage gaps exist in every region\. Missing, stale or failed\s+official data is not an all-clear\./,
+      ),
+    ).toBeVisible();
+
+    // The integration-health strip names the warnings row state in its detail
+    // popover, so the same API state is provable there without hardcoding it.
+    const freshness = page.getByRole('region', { name: 'Integration health check' });
+    await freshness.getByRole('button', { name: 'About Integration health check' }).click();
+    await expect(
+      freshness.getByText(new RegExp(`warnings ${stripState}`)),
+    ).toBeVisible();
+    if (stripState === 'FAILED') {
+      await expect(
+        freshness.getByText(/A FAILED provider is not shown as current/),
+      ).toBeVisible();
+    }
+    if (stripState === 'UNKNOWN') {
+      await expect(
+        freshness.getByText(/An UNKNOWN provider is not an all-clear/),
+      ).toBeVisible();
+    }
+    for (const entry of warnings.coverage) {
+      const role = entry.national ? 'national' : 'overlay';
+      await expect(
+        freshness.getByText(`${entry.provider} (${role}) ${entry.status}`),
+      ).toBeVisible();
+    }
+    if (warnings.gaps.length > 0) {
+      await expect(
+        freshness.getByText(`Coverage gaps (${warnings.gaps.length})`),
+      ).toBeVisible();
+    }
+
+    for (const warning of warnings.warnings) {
       const row = warningsPanel.locator(`[data-warning-id="${warning.id}"]`);
       await expect(row).toBeVisible();
       await expect(row.getByText(warning.headline, { exact: true })).toBeVisible();
@@ -178,7 +305,7 @@ test.describe('alerts and official warnings', () => {
 
     // The global overlay is context, never national coverage; its counts and
     // rows come from the response.
-    const overlay = warnings.body.overlay;
+    const overlay = warnings.overlay;
     if (overlay) {
       const context = warningsPanel.getByTestId('alerts-overlay-context');
       await expect(

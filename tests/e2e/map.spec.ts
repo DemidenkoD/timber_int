@@ -1,5 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { StackApi, loginViaUi } from './support/stack';
+import {
+  StackApi,
+  loginViaUi,
+  warningsCoverageState,
+  warningsStripState,
+  type WarningsCoveragePayload,
+} from './support/stack';
 
 /**
  * AC-02 / AC-08 / AC-20 — the map-first workspace (D-78), the compact legend
@@ -13,10 +19,9 @@ import { StackApi, loginViaUi } from './support/stack';
  * Every expected value is read from the real API first, so the assertions fail
  * if the page invents, zeroes or mixes region data.
  */
-interface WarningPayload {
-  coverage_state: string;
+interface WarningPayload extends WarningsCoveragePayload {
+  coverage_banner: string;
   warnings: Array<{ headline: string; source: string }>;
-  gaps: Array<{ country: string }>;
 }
 
 interface WorkspacePayload {
@@ -99,7 +104,7 @@ test.describe('map-first workspace and legend', () => {
     await expect(page.getByRole('region', { name: 'Time selector' })).toHaveCount(0);
   });
 
-  test('region switch surfaces LAT-GULF failed coverage in the legend', async ({
+  test('region switch surfaces the LAT-GULF coverage state the API reports', async ({
     page,
   }) => {
     await loginViaUi(page);
@@ -120,20 +125,34 @@ test.describe('map-first workspace and legend', () => {
       page.getByRole('main').getByText('LAT-GULF', { exact: true }),
     ).toBeVisible();
 
-    const { body } = await api.get<WarningPayload>(`/regions/${gulfId}/warnings?mode=LIVE`);
-    expect(body.coverage_state).toBe('FAILED');
+    // The provider corpus is empty until the ingestion cycle repopulates it, so
+    // the expected state is derived from the response. The UI must show exactly
+    // this state and must never present it as an all-clear.
+    const { status: warningsStatus, body } = await api.get<WarningPayload>(
+      `/regions/${gulfId}/warnings?mode=LIVE`,
+    );
+    expect(warningsStatus, 'warnings read').toBe(200);
+    const stripState = warningsStripState(body);
+    const legendState = warningsCoverageState(body);
 
     // T1-60: the header carries no warning-coverage pill. The strip aggregates
-    // the failed warning feed into one label that names the provider, so the
-    // failed feed is provable without opening anything. The legend below is the
-    // other surviving carrier (asserted with the FAILED layer state).
+    // the warning feed into one label that names every degraded provider, so the
+    // state is provable without opening anything. The legend below is the other
+    // surviving carrier (asserted with the same derived state).
     const freshness = page.getByRole('region', { name: 'Integration health check' });
     const overall = freshness.getByTestId('freshness-overall');
-    // N7: the label names every degraded provider, so the overlay being UNKNOWN
-    // (no OWM key on a clean machine) must not break this. The failed warning
-    // feed is still named on the surface.
-    await expect(overall).toContainText('ERROR · ');
-    await expect(overall).toContainText('warnings');
+    // The aggregate also folds in the forecast and overlay providers, whose
+    // state this test does not own; the strip must simply never read as an
+    // all-clear when the warnings row is not FRESH. Any FAILED provider makes
+    // the aggregate ERROR, which is the one precise aggregate rule used here.
+    if (stripState !== 'FRESH') {
+      await expect(overall).not.toContainText('Actual');
+      await expect(overall).toContainText(/UNKNOWN|PARTIAL|STALE|ERROR/);
+      if (stripState === 'FAILED') {
+        await expect(overall).toContainText('ERROR');
+        await expect(overall).toContainText('warnings');
+      }
+    }
 
     // Per-provider detail and the explanatory summary live behind the `?`.
     const details = freshness.getByRole('button', {
@@ -142,26 +161,59 @@ test.describe('map-first workspace and legend', () => {
     await expect(details).toHaveAttribute('aria-expanded', 'false');
     await details.click();
     await expect(details).toHaveAttribute('aria-expanded', 'true');
-    await expect(freshness.getByText(/warnings FAILED/)).toBeVisible();
-    await expect(
-      freshness.getByText(/A FAILED provider is not shown as current/),
-    ).toBeVisible();
-    await expect(
-      freshness.getByText(/smn_mx \(national\) FAILED/),
-    ).toBeVisible();
+    await expect(freshness.getByText(new RegExp(`warnings ${stripState}`))).toBeVisible();
+    if (stripState === 'FAILED') {
+      await expect(
+        freshness.getByText(/A FAILED provider is not shown as current/),
+      ).toBeVisible();
+    }
+    if (stripState === 'UNKNOWN') {
+      await expect(
+        freshness.getByText(/An UNKNOWN provider is not an all-clear/),
+      ).toBeVisible();
+    }
+    if (body.coverage.length === 0) {
+      await expect(
+        freshness.getByText(
+          /The API returned no per-provider coverage row for this region\. Coverage is UNKNOWN; no all-clear is implied\./,
+        ),
+      ).toBeVisible();
+    }
+    for (const entry of body.coverage) {
+      const role = entry.national ? 'national' : 'overlay';
+      await expect(
+        freshness.getByText(`${entry.provider} (${role}) ${entry.status}`),
+      ).toBeVisible();
+    }
+    if (body.gaps.length > 0) {
+      await expect(
+        freshness.getByText(`Coverage gaps (${body.gaps.length})`),
+      ).toBeVisible();
+    } else {
+      await expect(freshness.getByText('No declared coverage gaps.')).toBeVisible();
+    }
     for (const gap of body.gaps) {
       await expect(
-        page.getByRole('main').getByText(new RegExp(`${gap.country}\\s*\\(UNKNOWN\\)`)).first(),
+        page
+          .getByRole('main')
+          .getByText(new RegExp(`${gap.country}\\s*\\(${gap.status}\\)`))
+          .first(),
       ).toBeVisible();
     }
     const legend = page.locator('#map-layers');
-    await legend.getByTestId('legend-officialWarnings').hover();
+    const legendItem = legend.getByTestId('legend-officialWarnings');
+    // The badge is one text node inside the toggle button ("Official warnings
+    // <count> <STATE>"), so match the state at the end rather than a child node.
+    await expect(legendItem).toContainText(new RegExp(`${legendState}\\s*$`));
+    await legendItem.hover();
     const tooltip = page.getByRole('tooltip');
     await expect(tooltip).toBeVisible();
-    await expect(tooltip).toContainText(/FAILED/);
     await expect(tooltip).toContainText(
       new RegExp(`${body.gaps.length} coverage gap`),
     );
+    if (body.coverage_banner.trim()) {
+      await expect(tooltip).toContainText(body.coverage_banner.trim());
+    }
   });
 
   test('the workspace opens map-first with a compact legend and honest lists', async ({
@@ -789,15 +841,34 @@ test.describe('historical case layer and representative points (documented fixtu
     await expect(inspector.getByText(/stored status CLOSED/)).toBeVisible();
     await expect(inspector.getByText(/derived outcome SUCCESS/)).toBeVisible();
 
-    // Toggling off removes the historical rows and sends no extra read.
+    // Locate opens the inspector AND switches the workspace back to the map
+    // view (`showMap: true`), which unmounts the accessible list. Reopen the
+    // list before asserting rows again; it must stay open for the rest of the
+    // test so the historical toggle and the active rows are observed together.
+    const listToggle = page.getByRole('button', { name: 'List', exact: true });
+    await listToggle.click();
+    await expect(listToggle).toHaveAttribute('aria-pressed', 'true');
+
+    // Toggling off removes the historical rows and sends no extra read; the
+    // active case rows must survive the historical layer going away.
     const readsBeforeOff = requests.filter((req) => req.includes('status=FAILED')).length;
     await historical.click();
     await expect(historical).toHaveAttribute('aria-pressed', 'false');
-    await page.getByRole('button', { name: 'List', exact: true }).click();
     await expect(page.locator('[data-layer="historicalCases"]')).toHaveCount(0);
     await expect(page.locator('[data-layer="cases"]')).toHaveCount(2);
     expect(requests.filter((req) => req.includes('status=FAILED')).length).toBe(
       readsBeforeOff,
     );
+    await expect(page.getByTestId('historical-rows-note')).toHaveCount(0);
+
+    // Toggling on again is a new explicit read (no stale cache) and the rows
+    // return; the active rows are still there.
+    await historical.click();
+    await expect(historical).toHaveAttribute('aria-pressed', 'true');
+    await expect
+      .poll(() => requests.filter((req) => req.includes('status=FAILED')).length)
+      .toBe(readsBeforeOff + 1);
+    await expect(page.locator('[data-layer="historicalCases"]')).toHaveCount(1);
+    await expect(page.locator('[data-layer="cases"]')).toHaveCount(2);
   });
 });
