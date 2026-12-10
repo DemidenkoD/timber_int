@@ -105,11 +105,14 @@ contract disagree, stop and report; do not invent a field.
 
 ## Migrations
 
-Chain `0001_initial_schema` -> ... -> `0010_stockpile_five_state` ->
-`0011_retire_demands`. `0011` is destructive and forward-only: demand tables
-and `demand_id` are dropped, priority weights are renamed/reset, and the
-downgrade raises `IRREVERSIBLE_DEMAND_RETIREMENT`. Migration heads are
-orchestrator-owned; do not create a branch or edit an applied revision.
+One forward-only baseline: `0001_baseline` (`down_revision = None`) creates the
+whole current schema (PostGIS extension, enums, CHECKs, partial/unique indexes,
+the two `case_reference_number_*` sequences). It was squashed from
+`0001_initial_schema` … `0011_retire_demands` on 2026-12-10 (D-105); older
+revision names in docs are history, not files. The `downgrade()` drops what the
+baseline creates, so `downgrade base` → `upgrade head` is a supported
+round-trip. Migration heads are orchestrator-owned; do not branch or edit an
+applied revision.
 
 ## Backend tests
 

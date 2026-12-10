@@ -147,7 +147,7 @@ Row #11 replaces the old `PAUSED` row as the negative correlation path: the spec
 | Official-grade warning | `REPLAY-CAP-S1-001`, cyclone warning, severity Severe, area polygon over West Kalimantan/Sarawak, valid 2027-01-18T06:00Z → 2027-01-20T00:00Z. Labelled `SYNTHETIC OFFICIAL-GRADE`. |
 | Stockpile gap | #9 *Intsia bijuga*, global desired 60 m³; the confirmed `IN_TRANSPORT` volume of 35 m³ sits on the road, so `to_acquire` is 25 m³. |
 | Stock effect | After the close, 35 m³ moves from on the road to in stock and `to_acquire` stays 25 m³ (D-89). |
-| Case | “Potential reclaimed merbau — West Kalimantan”, key `SEA-ISL:S1:DEM-9`. |
+| Case | “Potential reclaimed merbau — West Kalimantan”, key `SEA-ISL-S1-<dedup hash prefix>` — the v0.3 `case_key` is region + scenario trigger + a 12-character dedup digest; the demand segment is gone (ADR-0020 §3.6). |
 | Shortlist | Nusantara Salvage (primary), Malaya Timber Recovery (primary, restricted qualification), Mekong Wood Collective (secondary). |
 | Contact | Simulated email to Nusantara Salvage; reply claims 35 m³ available, documents pending. |
 | Evidence | Ownership letter `VALID`; salvage permit `MISSING`; origin `VALID`; species ID `VALID`; export permission `UNKNOWN`. |
@@ -182,6 +182,8 @@ Row #11 replaces the old `PAUSED` row as the negative correlation path: the spec
 | Warning update | Warning **expires naturally** at T+36h without an explicit cancellation; case and history are preserved. |
 
 S2 exists to exercise a second region, natural warning expiry and the `to_acquire = 0` negative path alongside S1's upgrade/cancel path. A reset must return both scenarios to their initial state, including the `REPLAY` stockpile and its movements (ADR-0020).
+
+> **v0.3.1 amendment (2026-12-10, T1-86):** S2 is a **documented manual walkthrough only**. The checked-in replay descriptors are `src/fixtures/replay/s1_storm.json` and `seeded_cases.json`; the old demand-toggle descriptors (`s1_active_demand.json`, `s2_paused_demand.json`) were retired with the demand ledger (D-89/D-102) and no S2 descriptor ships. The reset guarantee above is asserted for the S1 descriptor and the `REPLAY` stockpile in `tests/backend/replay`; the S2 table's figures are demo script, not a fixture contract.
 
 ### 3.1 Teczka Reference Cases (A7 Alignment)
 

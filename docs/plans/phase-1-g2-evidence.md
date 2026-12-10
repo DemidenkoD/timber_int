@@ -269,3 +269,77 @@ passed / 2 skipped / 0 failed**, backend **1515 passed**, `make lint` and
 dangling refs. A separate, pre-existing issue — the locked `ruff 0.17.6` would
 reformat 97 committed files while `make lint` runs `ruff check` only — is
 recorded as OD-24 in `docs/specs/12` rather than fixed inside this wave.
+
+## 10. v0.3 addendum (2026-12-10)
+
+The accepted pack above describes the v0.2 tree tagged `phase-1-baseline`. The
+v0.3 POC wave kept Phase 1 deterministic and zero-AI and changed the product
+surface: the global stockpile replaces demands/orders, cases have the five-state
+lifecycle, alerts carry `stock`/`matching_stock`, the eleven-revision migration
+chain is squashed into `0001_baseline`, `seed reset` is repeatable on a running
+stack, and the real-stack E2E suite is rewritten for the v0.3 surfaces. This
+addendum records the re-verification on the v0.3 tree; nothing above is edited.
+
+### 10.1 Gate evidence
+
+| Check | Command | Result |
+|---|---|---|
+| Phase 1 boundary | `make ai-scan` | `Phase 1 boundary clean.` |
+| Lint | `make lint` | ruff check + `ruff format --check` (429 files) + ESLint `--max-warnings 0` clean |
+| Backend + acceptance | `pytest tests/backend` | **1,383 passed / 1 skipped** (1,384 collected), exit 0 |
+| Integration + support | `make test-integration test-support` | 358 + 74 = **432 passed**, exit 0 for both |
+| Frontend unit + build | `scripts/verify-frontend.sh --full` | `[verify-frontend] OK` — unit suite, tsc, ESLint and the production build all green |
+| Real-stack E2E | `E2E_MUTATE=1 --workers=1 npx playwright test` | **43 passed (1.1m)**, 10 files, report `/tmp/opencode/evidence-t179-final`, screenshots `screens/` |
+| Migrations | `alembic upgrade head` → `current` → `check` → `downgrade base` → `upgrade head` on `timber_t180_mig_test` | single head `0001_baseline`; `current` = `0001_baseline (head)`; "No new upgrade operations detected."; round-trip clean; live `timber` at `0001_baseline` |
+| Seed | `./app.sh seed` | exit 0, `rows=200` LIVE and REPLAY, `RESULT: PASS` (stockpile ≥11, buckets 2/2/2/2, every floor met) |
+| Stack health | `docker compose ps` + `/health/ready` | api, worker, db, web, caddy up; ready 200 |
+| Contract | YAML parse + duplicate-key + ref scan | 0.3.0, 67 paths / 77 operations / 197 schemas, 0 duplicate keys, 0 dangling refs |
+
+### 10.2 Resource budget (AC-18)
+
+Re-measured on the v0.3 stack after ingestion, with the same Compose quotas
+(2.00 cores / 2080 MiB): api 90.47, worker 87.06, db 361.60, web 15.11, caddy
+9.86 MiB → **564.1 MiB ≈ 0.55 GiB** for the Timber stack, leaving ≈3.4 GiB
+headroom on a 4 GB VPS. Stack disk is `pgdata` 722 MB plus ≈756 MB of Timber
+images (shared base layers), well inside 20 GB. The separate Langfuse dev stack
+on the same host is excluded, as in §4.
+
+### 10.3 Zero-AI evidence
+
+`make ai-scan` is clean, the seed and replay paths never call the network
+(`app/seed/loader.py`), the v0.3 additions are deterministic server
+derivations, and `.env.example` still keeps the Gemini variables optional and
+unset for the demo. No Phase 2 code, import or request exists in the tree.
+
+### 10.4 What changed for the demo
+
+- **Stockpile** at `/global/stockpile` and `/r/:code/stockpile`: species +
+  desired/in stock/on the road/potential/to acquire in m³, surplus kept signed,
+  desired edits and use-stock/correction for ADMIN/MANAGER only, region page
+  read-only. Legacy orders/demands URLs redirect with `?mode=`.
+- **Five-state cases** (OPEN → IN_PROGRESS → IN_TRANSPORT → CLOSED / FAILED)
+  with the confirmation reference on transport, the compliance gate before it,
+  and the terminal read-only surface. Seeded data is 8 LIVE cases 2/2/2/2,
+  including one transport-ready APPROVED-review case for the demo.
+- **Alerts** show the v0.3 `stock`/`matching_stock` (species + `desired_m3`),
+  never the retired `matching_orders`.
+- **One migration baseline** `0001_baseline` (PostGIS, both case-reference
+  sequences, a real downgrade) and a repeatable `./app.sh seed reset` that
+  purges only its own mode's derived rows and reloads the dataset.
+
+### 10.5 Known limitations and follow-ups (v0.3)
+
+- A LIVE `seed reset` purges LIVE documents rows but does not delete the
+  private files under `STORAGE_PATH/documents/LIVE`; they become orphans.
+- A LIVE reset still deletes `rule_thresholds`/`priority_weight_versions`
+  REPLAY rows it re-seeds immediately; a REPLAY internal alert citing a REPLAY
+  threshold could still block a LIVE reset (rules owner).
+- The append-only AST guard exempts `seed/loader.py` for `WarningVersion` at
+  **file** scope, not function scope as the replay repair does; a future
+  unscoped delete in that file would pass the guard.
+- Seeded dedup keys render as `SEED-LIVE-SEED-LIVE-…` in the UI; the key is
+  correct, the label is ugly.
+- The `IN_PROGRESS → IN_TRANSPORT` E2E mutate leg selects the first
+  IN_PROGRESS case, so it depends on the PASSED-review case sorting first.
+- `lib/jsonRequest.ts` remains a second transport that does not emit the 401
+  session-invalidated signal (pre-existing, recorded in §7).

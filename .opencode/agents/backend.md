@@ -1,7 +1,7 @@
 ---
 description: FastAPI, domain services, persistence, RBAC, workflow and audit
 mode: subagent
-steps: 60
+steps: 80
 color: "#16a34a"
 permissions:
   - action: edit

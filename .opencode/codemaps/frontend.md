@@ -33,7 +33,7 @@ colocated `*.test.tsx`. E2E: `tests/e2e/` (Playwright, needs the stack).
 |---|---|
 | `lib/` | Typed API clients and shared helpers |
 | `pages/` | Region screens, global reporting screens, admin screens |
-| `cases/` | Case detail panels (workflow, compliance, documents, notes, stock-gap, shortlist) |
+| `cases/` | Case detail panels (workflow, compliance, documents, notes, stock-gap, shortlist) and `detail/` page sections |
 | `map/` | MapLibre workspace map, layers, features, sync, components |
 | `changes/` | Change-log client, model, panel, section footer trigger |
 | `alerts/` | Alert detail/quick-open panels and helpers |
@@ -47,7 +47,8 @@ colocated `*.test.tsx`. E2E: `tests/e2e/` (Playwright, needs the stack).
 
 | Client | Contract area |
 |---|---|
-| `lib/api.ts` | Auth, regions, points, catalogues, alerts, cases, workflow; core `jsonRequest` |
+| `lib/api.ts` | 30-line re-export barrel; importers stay unchanged |
+| `lib/api/` | Domain clients split from the old monolith: `auth`, `regions`, `alerts`, `priority`, `cases`, `contractors`, `notifications`, `map`, `audit`, `admin`, `caseExport`, plus internal `http`/`errors`/`session`/`contract` |
 | `lib/apiCases.ts` | Case detail/workflow mutations |
 | `lib/apiGlobal.ts` | `/overview/*` reporting reads |
 | `lib/apiStockpile.ts` | `/stockpiles`, region stockpiles, movements |
@@ -118,10 +119,12 @@ tests / 7 files. Do not treat a baseline as a reason to weaken a test.
 
 ## Current gaps (2026-12-10)
 
-- `alerts/AlertDetailPanel.tsx` still renders the v0.2 "Matching open orders"
-  panel and passes order options; `apiWorkspace.ts` lacks the v0.3
-  `stock`/`matching_stock` fields. This is an unowned follow-up for the alerts
-  owner, not a map task.
+- Alerts v0.2 panel is **fixed** (T1-82): `AlertDetailPanel` renders
+  `matching_stock` with `desired_m3`, and `apiWorkspace.ts` exposes v0.3
+  `stock`/`matching_stock`. Remaining follow-ups: remove the deprecated
+  `OrderOption`/`orders` prop from `cases/CreateCaseDialog.tsx`, after which the
+  stale `WorkspaceResponse.orders` field can be dropped from any remaining map
+  fixture.
 - `pages/global/regions/GlobalRegionsPage.tsx` gates its body on
   `period_start`/`period_end`, which the v0.3 `/overview/regions` response no
   longer returns. The page would render blank against a live API. Reported to

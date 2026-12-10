@@ -1,7 +1,7 @@
 ---
 description: React, TypeScript, MapLibre, UI states and accessibility
 mode: subagent
-steps: 50
+steps: 70
 color: "#f59e0b"
 permissions:
   - action: edit

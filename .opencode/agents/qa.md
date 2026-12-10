@@ -1,7 +1,7 @@
 ---
 description: Fixtures, deterministic clock, acceptance and replay tests
 mode: subagent
-steps: 40
+steps: 70
 color: "#ec4899"
 permissions:
   - action: edit

@@ -14,6 +14,19 @@ brief and the area codemap; do not re-explore the repository.
 - Do not read the same file twice. For a file over ~300 lines, read the named
   section or use `graft_file_api` instead of the whole file.
 
+## Recon budget and graft recipe
+
+- Discovery is capped at **six calls before the first edit**. If the target is
+  not located by then, report the blocker instead of reading specs or the board
+  again; the task brief already carries the contract.
+- Make the first discovery call a single `execute` block that batches graft:
+  `tools.graft.graft_repo_map({max_dirs: 12})` plus
+  `tools.graft.graft_find_code({query: "<task symbol>"})`. Use
+  `graft_file_api` for a file's API instead of reading it whole.
+- Only when graft returns nothing: one `grep`, then read the exact span.
+- Do not re-read `AGENTS.md`, the codemaps, the task board or a spec section
+  that the brief already summarised.
+
 ## Editing
 
 - Use the `edit` tool for changes. Never rewrite a file with a Python heredoc,
