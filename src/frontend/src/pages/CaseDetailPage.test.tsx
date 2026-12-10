@@ -1150,7 +1150,7 @@ describe('CaseDetailPage — species lines, award and stockpile context', () => 
     await screen.findByRole('heading', { name: 'AMZ-MAH-0001' });
     expect(screen.getByTestId('case-award-summary')).toHaveTextContent('UNKNOWN');
     await user.selectOptions(
-      screen.getByRole('combobox', { name: 'Awarded contractor' }),
+      screen.getByRole('combobox', { name: 'Assigned contractor' }),
       'contractor-1',
     );
     await user.click(screen.getByRole('button', { name: 'Set award' }));

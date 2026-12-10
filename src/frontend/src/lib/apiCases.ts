@@ -97,7 +97,7 @@ export function setAwardedContractor(
     {
       method: 'PUT',
       body,
-      fallbackMessage: 'The awarded contractor could not be recorded.',
+      fallbackMessage: 'The assigned contractor could not be recorded.',
     },
   );
 }

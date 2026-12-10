@@ -34,7 +34,7 @@ export function CaseTable({ rows, mode }: CaseTableProps) {
     >
       <table aria-label="Global cases" className="w-full border-collapse text-sm">
         <caption className="sr-only">
-          Cases grouped by the server-derived outcome. The awarded contractor is
+          Cases grouped by the server-derived outcome. The assigned contractor is
           UNKNOWN when the case has none. This report row does not carry
           confidence, an updated time or species names, so those columns are not
           shown. Timestamps are created and closed only. Rows link to the region
@@ -61,7 +61,7 @@ export function CaseTable({ rows, mode }: CaseTableProps) {
               Outcome
             </th>
             <th scope="col" className="px-2.5 py-2 text-left font-semibold">
-              Awarded contractor
+              Assigned contractor
             </th>
             <th scope="col" className="px-2.5 py-2 text-left font-semibold">
               Owner id
@@ -136,7 +136,7 @@ export function CaseTable({ rows, mode }: CaseTableProps) {
                   ) : (
                     <span
                       className="rounded border border-dashed border-slate-400 px-1.5 py-0.5 font-semibold text-slate-600"
-                      title="No awarded contractor is recorded. UNKNOWN is not 'not required'."
+                      title="No assigned contractor is recorded. UNKNOWN is not 'not required'."
                     >
                       UNKNOWN
                     </span>

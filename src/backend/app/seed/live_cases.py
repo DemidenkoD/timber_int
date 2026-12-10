@@ -29,6 +29,7 @@ from app.models.enums import (
     CommunicationChannel,
     CommunicationDirection,
     Mode,
+    OpportunityStatus,
 )
 from app.priority.schemas import (
     ComponentKey,
@@ -52,6 +53,13 @@ from app.seed.ids import (
 #: a seeded score records the documented bootstrap constant (ADR-0014 §3.1)
 #: instead of claiming a table version it never consulted.
 _SEED_WEIGHTS = DEFAULT_WEIGHTS
+
+#: Seeded cases in these buckets already have a known contractor, so the loader
+#: attributes the fixture's same-region contractor instead of rendering
+#: ``UNKNOWN``. ``OPEN``/``IN_PROGRESS`` stay un-awarded on purpose.
+_SEED_AWARDED_STATUSES: frozenset[OpportunityStatus] = frozenset(
+    {OpportunityStatus.CLOSED, OpportunityStatus.IN_TRANSPORT}
+)
 
 #: Which inputs the authored demo score presents per case. Every seeded case has
 #: a global stockpile row, so ``STOCK_GAP`` is always present; the alert-derived
@@ -255,7 +263,9 @@ def upsert_seeded_live_cases(
             point_id=point_id,
             status=case.status,
             owner_id=actor_id if case.owner_username is not None else None,
-            awarded_contractor_id=(contractor_id if case.status.value == "CLOSED" else None),
+            awarded_contractor_id=(
+                contractor_id if case.status in _SEED_AWARDED_STATUSES else None
+            ),
             priority_score=components.score,
             priority_components=components.model_dump(mode="json"),
             confidence=components.confidence,

@@ -505,7 +505,7 @@ function CaseLedgerTable({ items, regionCode, mode }: CaseLedgerTableProps) {
             <th scope="col" className="px-2 py-2 font-semibold">Outcome</th>
             <th scope="col" className="px-2 py-2 font-semibold">Status</th>
             <th scope="col" className="px-2 py-2 font-semibold">Priority</th>
-            <th scope="col" className="px-2 py-2 font-semibold">Awarded contractor</th>
+            <th scope="col" className="px-2 py-2 font-semibold">Assigned contractor</th>
             <th scope="col" className="px-2 py-2 font-semibold">Species lines</th>
             <th scope="col" className="px-2 py-2 font-semibold">Stockpile gap</th>
             <th scope="col" className="px-2 py-2 font-semibold">Owner</th>

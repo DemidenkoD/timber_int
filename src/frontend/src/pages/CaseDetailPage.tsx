@@ -501,7 +501,7 @@ export function CaseDetailPage() {
 
             <Panel
               id="case-award"
-              title="Awarded contractor"
+              title="Assigned contractor"
               help="Audited field action (D-64), not a transition. It changes no status, priority, compliance or shortlist rank; every write is audited server-side."
             >
               <AwardPanel

@@ -69,8 +69,8 @@ export function AwardPanel({
         tone: 'success',
         message:
           contractorId === null
-            ? `The server cleared the awarded contractor at version ${updated.version}.`
-            : `The server recorded ${name} as the awarded contractor at version ${updated.version}.`,
+            ? `The server cleared the assigned contractor at version ${updated.version}.`
+            : `The server recorded ${name} as the assigned contractor at version ${updated.version}.`,
       });
       onRefresh();
     } catch (error) {
@@ -117,7 +117,7 @@ export function AwardPanel({
             </p>
           ) : null}
           <label className={CASE_LABEL_CLASS} htmlFor="awarded-contractor">
-            Awarded contractor
+            Assigned contractor
           </label>
           <select
             id="awarded-contractor"

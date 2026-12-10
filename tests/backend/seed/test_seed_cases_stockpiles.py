@@ -22,6 +22,8 @@ from app.models import (
     AcquisitionOpportunity,
     Communication,
     ComplianceReview,
+    Contractor,
+    ContractorRegion,
     Region,
     SpeciesStockpile,
     StockpileMovement,
@@ -109,6 +111,7 @@ def test_seeded_cases_and_stockpile_derivation(
             case for case in live_cases if case.status is OpportunityStatus.IN_TRANSPORT
         ]
         in_progress = [case for case in live_cases if case.status is OpportunityStatus.IN_PROGRESS]
+        open_cases = [case for case in live_cases if case.status is OpportunityStatus.OPEN]
         for case in closed:
             assert case.acquired_volume_m3 and case.acquired_volume_m3 > 0
             assert case.confirmation_reference and case.confirmed_at
@@ -118,6 +121,28 @@ def test_seeded_cases_and_stockpile_derivation(
         for case in in_progress:
             assert case.owner_id is not None
             assert case.confirmation_reference is None
+
+        # T1-92: CLOSED and IN_TRANSPORT seeded cases are awarded the fixture's
+        # contractor, which must be same-mode and cover the case region. OPEN and
+        # IN_PROGRESS cases keep the attribution null (renders UNKNOWN).
+        awarded = closed + in_transport
+        assert len(awarded) == 4
+        for case in awarded:
+            assert case.awarded_contractor_id is not None, case.case_key
+            contractor = session.get(Contractor, case.awarded_contractor_id)
+            assert contractor is not None, case.case_key
+            assert contractor.mode is case.mode, case.case_key
+            assert (
+                session.scalar(
+                    select(ContractorRegion.id).where(
+                        ContractorRegion.contractor_id == contractor.id,
+                        ContractorRegion.region_id == case.region_id,
+                    )
+                )
+                is not None
+            ), case.case_key
+        for case in in_progress + open_cases:
+            assert case.awarded_contractor_id is None, case.case_key
 
         # D-92: the passing reviews are CLOSED + IN_TRANSPORT, plus the IND-WGH
         # IN_PROGRESS case that backs the "manager confirms transport" demo.

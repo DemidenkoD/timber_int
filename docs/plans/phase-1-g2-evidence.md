@@ -289,7 +289,7 @@ addendum records the re-verification on the v0.3 tree; nothing above is edited.
 | Backend + acceptance | `pytest tests/backend` | **1,383 passed / 1 skipped** (1,384 collected), exit 0 |
 | Integration + support | `make test-integration test-support` | 358 + 74 = **432 passed**, exit 0 for both |
 | Frontend unit + build | `scripts/verify-frontend.sh --full` | `[verify-frontend] OK` — unit suite, tsc, ESLint and the production build all green |
-| Real-stack E2E | `E2E_MUTATE=1 --workers=1 npx playwright test` | **43 passed (1.1m)**, 10 files, report `/tmp/opencode/evidence-t179-final`, screenshots `screens/` |
+| Real-stack E2E | `E2E_MUTATE=1 --workers=1 npx playwright test` | **43 passed (1.5m)**, 10 files, report `/tmp/opencode/evidence-t193-final`, screenshots `screens/` |
 | Migrations | `alembic upgrade head` → `current` → `check` → `downgrade base` → `upgrade head` on `timber_t180_mig_test` | single head `0001_baseline`; `current` = `0001_baseline (head)`; "No new upgrade operations detected."; round-trip clean; live `timber` at `0001_baseline` |
 | Seed | `./app.sh seed` | exit 0, `rows=200` LIVE and REPLAY, `RESULT: PASS` (stockpile ≥11, buckets 2/2/2/2, every floor met) |
 | Stack health | `docker compose ps` + `/health/ready` | api, worker, db, web, caddy up; ready 200 |
@@ -326,6 +326,13 @@ unset for the demo. No Phase 2 code, import or request exists in the tree.
 - **One migration baseline** `0001_baseline` (PostGIS, both case-reference
   sequences, a real downgrade) and a repeatable `./app.sh seed reset` that
   purges only its own mode's derived rows and reloads the dataset.
+- **Case queue priority help**: the Priority header carries a `?` popover with
+  the deterministic priority-v2 formula (weights, normalisation, confidence and
+  the stock-gap input), stating that the server computes it.
+- **Assigned contractor**: the seeded CLOSED and IN_TRANSPORT cases carry the
+  fixture's same-region contractor, and the user-facing noun is **Assigned
+  contractor** while the API field, route and audit actions keep the original
+  `awarded_contractor` names (D-64a).
 
 ### 10.5 Known limitations and follow-ups (v0.3)
 

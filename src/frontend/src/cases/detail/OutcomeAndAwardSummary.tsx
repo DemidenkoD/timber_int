@@ -16,7 +16,7 @@ export function OutcomeAndAwardSummary({
   return (
     <dl
       className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4"
-      aria-label="Outcome and awarded contractor"
+      aria-label="Outcome and assigned contractor"
     >
       <div className="rounded-md border border-slate-200/70 bg-slate-50/50 px-3 py-2">
         <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
@@ -36,7 +36,7 @@ export function OutcomeAndAwardSummary({
       </div>
       <div className="rounded-md border border-slate-200/70 bg-slate-50/50 px-3 py-2">
         <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-          Awarded contractor
+          Assigned contractor
         </dt>
         <dd className="mt-0.5 text-sm text-slate-800" data-testid="case-award-summary">
           {detail.awarded_contractor ? (
