@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "mode": "LIVE",
+  "records": [
+    {
+      "scientific_name": "Swietenia macrophylla",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Swietenia mahagoni",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Cedrela odorata",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Cedrela fissilis",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Dalbergia nigra",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_I",
+      "scope": "Commercial international trade is prohibited except in exceptional circumstances with CITES permits. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Dalbergia retusa",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Dalbergia stevensonii",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Dalbergia odorifera",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Dalbergia cochinchinensis",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Dalbergia oliveri",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Dalbergia latifolia",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Pterocarpus santalinus",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Aquilaria malaccensis",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Gyrinops spp.",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Gonystylus spp.",
+      "jurisdiction": "CITES",
+      "restriction_type": "CITES_APPENDIX_II",
+      "scope": "International commercial trade requires CITES export/import permits; national rules may be stricter. Informational, dated and to be verified before reliance.",
+      "source_url": "https://cites.org/eng/app/appendices.php",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    },
+    {
+      "scientific_name": "Phoebe zhennan",
+      "jurisdiction": "China",
+      "restriction_type": "NATIONAL_PROTECTED_SPECIES",
+      "scope": "Nationally protected in China; harvest, transport and trade require national permits and verification.",
+      "source_url": "https://www.forestry.gov.cn/",
+      "source_date": "2026-12-06",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "applicability_status": "APPLIES"
+    }
+  ]
+}

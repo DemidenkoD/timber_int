@@ -1,0 +1,133 @@
+{
+  "_fixture": {
+    "open_meteo_protocol": true,
+    "label": "SYNTHETIC",
+    "source": "open-meteo",
+    "provider": "Open-Meteo",
+    "endpoint": "https://api.open-meteo.com/v1/forecast",
+    "mode": "LIVE",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "synthetic": true,
+    "notes": [
+      "Response shape recorded from the public Open-Meteo forecast API documentation; all values are synthetic.",
+      "The response body is stored under the top-level 'response' key; the _fixture block carries provenance.",
+      "Coordinates are broad, representative operational points, not sensitive locations.",
+      "No personal data. Values are deterministic and must never be presented as live weather."
+    ],
+    "fixture_id": "open-meteo-protocol-multi-location-missing-v1",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-06T04:00:00Z"
+  },
+  "response": [
+    {
+      "latitude": -3.4653,
+      "longitude": -62.2159,
+      "generationtime_ms": 0.191,
+      "utc_offset_seconds": 0,
+      "timezone": "GMT",
+      "timezone_abbreviation": "GMT",
+      "elevation": 40.0,
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "precipitation": "mm",
+        "weather_code": "wmo code"
+      },
+      "hourly": {
+        "time": [
+          "2026-12-06T12:00",
+          "2026-12-06T13:00",
+          "2026-12-06T14:00",
+          "2026-12-06T15:00"
+        ],
+        "temperature_2m": [
+          25.4,
+          null,
+          24.9,
+          24.6
+        ],
+        "wind_speed_10m": [
+          3.8,
+          3.3,
+          3.0,
+          3.2
+        ],
+        "wind_gusts_10m": [
+          8.9,
+          8.1,
+          null,
+          7.8
+        ],
+        "precipitation": [
+          0.0,
+          0.0,
+          2.1,
+          null
+        ],
+        "weather_code": [
+          1,
+          2,
+          null,
+          3
+        ]
+      }
+    },
+    {
+      "latitude": 1.5533,
+      "longitude": 110.3592,
+      "generationtime_ms": 0.187,
+      "utc_offset_seconds": 0,
+      "timezone": "GMT",
+      "timezone_abbreviation": "GMT",
+      "elevation": 25.0,
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "precipitation": "mm",
+        "weather_code": "wmo code"
+      },
+      "hourly": {
+        "time": [
+          "2026-12-06T12:00",
+          "2026-12-06T13:00",
+          "2026-12-06T14:00",
+          "2026-12-06T15:00"
+        ],
+        "temperature_2m": [
+          26.5,
+          26.2,
+          25.9,
+          25.7
+        ],
+        "wind_speed_10m": [
+          2.2,
+          1.9,
+          1.6,
+          1.8
+        ],
+        "wind_gusts_10m": [
+          6.3,
+          5.8,
+          5.2,
+          5.5
+        ],
+        "precipitation": [
+          0.1,
+          0.5,
+          3.2,
+          6.9
+        ],
+        "weather_code": [
+          3,
+          51,
+          63,
+          65
+        ]
+      }
+    }
+  ]
+}

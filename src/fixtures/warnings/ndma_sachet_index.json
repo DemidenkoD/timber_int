@@ -1,0 +1,14 @@
+{
+  "_fixture": {
+    "source": "NDMA SACHET rss_india.xml index (HTML shape)",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-07T00:00:00Z",
+    "synthetic": true,
+    "label": "SYNTHETIC OFFICIAL-GRADE",
+    "notes": "Shape recorded from public API docs; values synthetic. No live provider data was used. Two valid CAP links plus one malformed link without an identifier.",
+    "attribution": "NDMA SACHET — Government of India"
+  },
+  "payload": "<html>\n<head><title>All India: CAP Disaster Alert Feeds (synthetic)</title></head>\n<body>\n<div class=\"Snippet\">\n  <dl>\n    <dd><a href=\"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=9000000000000001\">Synthetic avalanche warning for northern districts.</a></dd>\n    <dt><br><span class=\"comments\">Sun, 06 Dec 2026 09:37:39 GMT</span></dt>\n    <dd><a href=\"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=9000000000000002\">Synthetic flood warning for eastern districts.</a></dd>\n    <dt><br><span class=\"comments\">Sun, 06 Dec 2026 08:54:19 GMT</span></dt>\n    <dd><a href=\"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile\">Malformed synthetic entry without identifier.</a></dd>\n    <dd><a href=\"https://sachet.ndma.gov.in/cap_public_website/help\">Help (not a CAP entry)</a></dd>\n  </dl>\n</div>\n</body>\n</html>\n"
+}

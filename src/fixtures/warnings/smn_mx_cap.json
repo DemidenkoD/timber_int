@@ -1,0 +1,14 @@
+{
+  "_fixture": {
+    "source": "SMN/CONAGUA CAP document",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-07T00:00:00Z",
+    "synthetic": true,
+    "label": "SYNTHETIC OFFICIAL-GRADE",
+    "notes": "Shape recorded from public API docs; values synthetic. No live provider data was used. One CAP alert with polygon, onset and expiry.",
+    "attribution": "SMN/CONAGUA — Servicio Meteorológico Nacional (Mexico), CC BY 4.0"
+  },
+  "payload": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<alert xmlns=\"urn:oasis:names:tc:emergency:cap:1.2\">\n  <identifier>avisossmn-lluvias-SYNTH-001</identifier>\n  <sender>smn.conagua.gob.mx</sender>\n  <sent>2026-12-06T00:00:00-06:00</sent>\n  <status>Actual</status>\n  <msgType>Alert</msgType>\n  <info>\n    <language>es-MX</language>\n    <category>Met</category>\n    <event>Aviso de lluvias</event>\n    <urgency>Future</urgency>\n    <severity>Moderate</severity>\n    <certainty>Possible</certainty>\n    <effective>2026-12-06T00:00:00-06:00</effective>\n    <onset>2026-12-06T06:00:00-06:00</onset>\n    <expires>2026-12-06T18:00:00-06:00</expires>\n    <headline>Lluvias intensas sintéticas</headline>\n    <description>Precipitación sintética de 75 a 150 mm.</description>\n    <area>\n      <areaDesc>Golfo de México sintético</areaDesc>\n      <polygon>20.0,-96.0 21.0,-96.0 21.0,-95.0 20.0,-95.0 20.0,-96.0</polygon>\n    </area>\n  </info>\n</alert>\n"
+}

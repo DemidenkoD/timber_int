@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "mode": "LIVE",
+  "records": [
+    {
+      "seed_ref": "CTR-001",
+      "name": "VerdeOrigen Ltda",
+      "legal_name": "VerdeOrigen Comércio de Madeiras Ltda. (fictional)",
+      "country": "Brazil",
+      "languages": [
+        "pt-BR"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "SAM-AMZ",
+      "coverage_level": "PRIMARY",
+      "capabilities": [
+        "SALVAGE",
+        "TRANSPORT",
+        "MILLING"
+      ],
+      "restricted_material_qualified": true,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor approved for demo shortlists, including restricted-material work with additional authorised review."
+    },
+    {
+      "seed_ref": "CTR-002",
+      "name": "Andes Timber Collective",
+      "legal_name": "Andes Timber Collective S.A.C. (fictional)",
+      "country": "Peru",
+      "languages": [
+        "es-PE"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "SAM-AMZ",
+      "coverage_level": "SECONDARY",
+      "capabilities": [
+        "SALVAGE",
+        "STORAGE"
+      ],
+      "restricted_material_qualified": false,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor seeded for the demo; no real organisation or contact details."
+    },
+    {
+      "seed_ref": "CTR-003",
+      "name": "Selva Legal S.A.S.",
+      "legal_name": "Selva Legal S.A.S. (fictional)",
+      "country": "Colombia",
+      "languages": [
+        "es-CO"
+      ],
+      "approval_status": "PENDING",
+      "region_code": "SAM-AMZ",
+      "coverage_level": "SECONDARY",
+      "capabilities": [
+        "SALVAGE",
+        "EXPORT_DOCS"
+      ],
+      "restricted_material_qualified": false,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor with pending approvals; excluded from suggested shortlists until approved."
+    },
+    {
+      "seed_ref": "CTR-004",
+      "name": "Maderas del Golfo",
+      "legal_name": "Maderas del Golfo S.A. de C.V. (fictional)",
+      "country": "Mexico",
+      "languages": [
+        "es-MX"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "LAT-GULF",
+      "coverage_level": "PRIMARY",
+      "capabilities": [
+        "SALVAGE",
+        "TRANSPORT"
+      ],
+      "restricted_material_qualified": false,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor seeded for the demo; no real organisation or contact details."
+    },
+    {
+      "seed_ref": "CTR-005",
+      "name": "Belize Hardwood Partners",
+      "legal_name": "Belize Hardwood Partners Ltd. (fictional)",
+      "country": "Belize",
+      "languages": [
+        "en-BZ"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "LAT-GULF",
+      "coverage_level": "SECONDARY",
+      "capabilities": [
+        "SALVAGE",
+        "MILLING",
+        "EXPORT_DOCS"
+      ],
+      "restricted_material_qualified": true,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor approved for demo shortlists, including restricted-material work with additional authorised review."
+    },
+    {
+      "seed_ref": "CTR-006",
+      "name": "Cedro Maya S.A.",
+      "legal_name": "Cedro Maya S.A. (fictional)",
+      "country": "Guatemala",
+      "languages": [
+        "es-GT"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "LAT-GULF",
+      "coverage_level": "SECONDARY",
+      "capabilities": [
+        "SALVAGE",
+        "STORAGE"
+      ],
+      "restricted_material_qualified": false,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor seeded for the demo; no real organisation or contact details."
+    },
+    {
+      "seed_ref": "CTR-007",
+      "name": "Western Ghats Woodworks",
+      "legal_name": "Western Ghats Woodworks Pvt. Ltd. (fictional)",
+      "country": "India",
+      "languages": [
+        "en-IN"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "IND-WGH",
+      "coverage_level": "PRIMARY",
+      "capabilities": [
+        "SALVAGE",
+        "MILLING"
+      ],
+      "restricted_material_qualified": true,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor approved for demo shortlists, including restricted-material work with additional authorised review."
+    },
+    {
+      "seed_ref": "CTR-008",
+      "name": "Malabar Salvage Co.",
+      "legal_name": "Malabar Salvage Co. (fictional)",
+      "country": "India",
+      "languages": [
+        "ml-IN",
+        "en-IN"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "IND-WGH",
+      "coverage_level": "SECONDARY",
+      "capabilities": [
+        "SALVAGE",
+        "TRANSPORT"
+      ],
+      "restricted_material_qualified": false,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor seeded for the demo; no real organisation or contact details."
+    },
+    {
+      "seed_ref": "CTR-009",
+      "name": "Deccan Timber Associates",
+      "legal_name": "Deccan Timber Associates (fictional)",
+      "country": "India",
+      "languages": [
+        "hi-IN",
+        "en-IN"
+      ],
+      "approval_status": "SUSPENDED",
+      "region_code": "IND-WGH",
+      "coverage_level": "SECONDARY",
+      "capabilities": [
+        "SALVAGE"
+      ],
+      "restricted_material_qualified": false,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor currently suspended; excluded from suggested shortlists pending review."
+    },
+    {
+      "seed_ref": "CTR-010",
+      "name": "Yunnan Fine Woods",
+      "legal_name": "Yunnan Fine Woods Co. Ltd. (fictional)",
+      "country": "China",
+      "languages": [
+        "zh-CN"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "CHN-YUN",
+      "coverage_level": "PRIMARY",
+      "capabilities": [
+        "SALVAGE",
+        "MILLING"
+      ],
+      "restricted_material_qualified": true,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor approved for demo shortlists, including restricted-material work with additional authorised review."
+    },
+    {
+      "seed_ref": "CTR-011",
+      "name": "Guangxi Hardwood Guild",
+      "legal_name": "Guangxi Hardwood Guild (fictional)",
+      "country": "China",
+      "languages": [
+        "zh-CN"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "CHN-YUN",
+      "coverage_level": "SECONDARY",
+      "capabilities": [
+        "SALVAGE",
+        "STORAGE"
+      ],
+      "restricted_material_qualified": false,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor seeded for the demo; no real organisation or contact details."
+    },
+    {
+      "seed_ref": "CTR-012",
+      "name": "Pearl River Reclaimed Timber",
+      "legal_name": "Pearl River Reclaimed Timber Ltd. (fictional)",
+      "country": "China",
+      "languages": [
+        "zh-CN",
+        "en"
+      ],
+      "approval_status": "PENDING",
+      "region_code": "CHN-YUN",
+      "coverage_level": "SECONDARY",
+      "capabilities": [
+        "SALVAGE"
+      ],
+      "restricted_material_qualified": false,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor with pending approvals; excluded from suggested shortlists until approved."
+    },
+    {
+      "seed_ref": "CTR-013",
+      "name": "Nusantara Salvage",
+      "legal_name": "Nusantara Salvage PT (fictional)",
+      "country": "Indonesia",
+      "languages": [
+        "id-ID"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "SEA-ISL",
+      "coverage_level": "PRIMARY",
+      "capabilities": [
+        "SALVAGE",
+        "TRANSPORT"
+      ],
+      "restricted_material_qualified": false,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor seeded for the demo; no real organisation or contact details."
+    },
+    {
+      "seed_ref": "CTR-014",
+      "name": "Malaya Timber Recovery",
+      "legal_name": "Malaya Timber Recovery Sdn. Bhd. (fictional)",
+      "country": "Malaysia",
+      "languages": [
+        "ms-MY",
+        "en"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "SEA-ISL",
+      "coverage_level": "PRIMARY",
+      "capabilities": [
+        "SALVAGE",
+        "MILLING",
+        "EXPORT_DOCS"
+      ],
+      "restricted_material_qualified": true,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor approved for demo shortlists, including restricted-material work with additional authorised review."
+    },
+    {
+      "seed_ref": "CTR-015",
+      "name": "Mekong Wood Collective",
+      "legal_name": "Mekong Wood Collective (fictional)",
+      "country": "Thailand / Vietnam",
+      "languages": [
+        "th-TH",
+        "vi-VN",
+        "en"
+      ],
+      "approval_status": "APPROVED",
+      "region_code": "SEA-ISL",
+      "coverage_level": "SECONDARY",
+      "capabilities": [
+        "SALVAGE",
+        "STORAGE"
+      ],
+      "restricted_material_qualified": false,
+      "cooperation_history": {
+        "engagements": 0,
+        "on_time_deliveries": 0,
+        "disputes": 0,
+        "last_engagement": null,
+        "note": "Fictional seed record; no real trading history."
+      },
+      "notes": "Fictional contractor seeded for the demo; no real organisation or contact details."
+    }
+  ]
+}

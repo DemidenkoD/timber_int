@@ -1,0 +1,81 @@
+{
+  "_fixture": {
+    "source": "docs/specs/07-external-integrations.md §5.6 (normative event-type classification map)",
+    "version": 1,
+    "synthetic": true,
+    "label": "SYNTHETIC OFFICIAL-GRADE",
+    "attribution": "Classification vocabulary only; no provider payload is reproduced.",
+    "notes": "Data, not code (D-61). Keywords are already casefolded and accent-stripped; the resolver normalises the incoming alert_type the same way and the first matching row wins. Rows 1-6 are the only paths to IMPACTFUL for an official warning. An overlay provider is always forced to ADVISORY by the resolver, whatever this table says. A change is a new versioned fixture, never an inline edit (specs/07 §5.6)."
+  },
+  "version": 1,
+  "match_order": "first",
+  "rows": [
+    {
+      "rank": 1,
+      "keywords": ["cyclone", "hurricane", "typhoon", "ciclone", "tifon"],
+      "hazard_class": "STORM",
+      "impact_tier": "IMPACTFUL"
+    },
+    {
+      "rank": 2,
+      "keywords": ["thunderstorm", "tempestade", "tempestad", "ribut petir", "storm"],
+      "excludes": ["sand", "dust"],
+      "hazard_class": "STORM",
+      "impact_tier": "IMPACTFUL"
+    },
+    {
+      "rank": 3,
+      "keywords": [
+        "gale",
+        "strong wind",
+        "vendaval",
+        "vento forte",
+        "viento fuerte",
+        "angin kencang"
+      ],
+      "hazard_class": "WIND",
+      "impact_tier": "IMPACTFUL"
+    },
+    {
+      "rank": 4,
+      "keywords": ["flood", "enchente", "inundacion", "banjir", "flash flood"],
+      "hazard_class": "FLOOD",
+      "impact_tier": "IMPACTFUL"
+    },
+    {
+      "rank": 5,
+      "keywords": [
+        "intense rain",
+        "heavy rain",
+        "chuvas intensas",
+        "lluvias fuertes",
+        "hujan lebat"
+      ],
+      "hazard_class": "PRECIP",
+      "impact_tier": "IMPACTFUL"
+    },
+    {
+      "rank": 6,
+      "keywords": ["wildfire", "forest fire", "incendio"],
+      "hazard_class": "OTHER",
+      "impact_tier": "IMPACTFUL"
+    },
+    {
+      "rank": 7,
+      "keywords": ["rain", "lluvia", "chuva", "hujan", "drizzle"],
+      "hazard_class": "PRECIP",
+      "impact_tier": "ADVISORY"
+    },
+    {
+      "rank": 8,
+      "keywords": ["wind", "vento", "viento", "angin"],
+      "hazard_class": "WIND",
+      "impact_tier": "ADVISORY"
+    }
+  ],
+  "fallback": {
+    "hazard_class": "UNKNOWN",
+    "impact_tier": "ADVISORY",
+    "reason": "unmapped event type"
+  }
+}

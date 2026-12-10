@@ -1,0 +1,14 @@
+{
+  "_fixture": {
+    "source": "NDMA SACHET RSS variant",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-07T00:00:00Z",
+    "synthetic": true,
+    "label": "SYNTHETIC OFFICIAL-GRADE",
+    "notes": "Shape recorded from public API docs; values synthetic. No live provider data was used. One RSS item; exercises the XML branch of the SACHET adapter.",
+    "attribution": "NDMA SACHET — Government of India"
+  },
+  "payload": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:cap=\"urn:oasis:names:tc:emergency:cap:1.2\">\n  <channel>\n    <title>All India: CAP Disaster Alert Feeds (synthetic RSS variant)</title>\n    <link>https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml</link>\n    <language>en-IN</language>\n    <item>\n      <title>Synthetic cyclone alert</title>\n      <description>Synthetic description for the RSS variant.</description>\n      <link>https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=9000000000000003</link>\n      <guid>9000000000000003</guid>\n      <pubDate>Sun, 06 Dec 2026 10:00:00 GMT</pubDate>\n      <cap:event>Cyclone</cap:event>\n      <cap:severity>Severe</cap:severity>\n      <cap:areaDesc>Odisha coast</cap:areaDesc>\n    </item>\n  </channel>\n</rss>\n"
+}

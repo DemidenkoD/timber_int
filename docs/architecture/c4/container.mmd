@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph Browser
+    WEB[React + TypeScript + Vite + MapLibre]
+  end
+  subgraph Server
+    CADDY[Caddy]
+    API[FastAPI]
+    WORKER[Worker / APScheduler]
+    DB[(PostgreSQL + PostGIS)]
+    STORE[(Private document volume ADR-0009)]
+  end
+  WEB --> CADDY --> API
+  API --> DB
+  API --> STORE
+  WORKER --> DB
+  WORKER --> STORE
+  API --> EXT[External providers]
+  WORKER --> EXT

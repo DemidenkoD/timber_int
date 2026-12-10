@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "mode": "REPLAY",
+  "label": "SYNTHETIC seeded replay cases (D-67 coverage)",
+  "scenario_clock": "2026-12-06T00:30:00Z",
+  "records": [
+    {
+      "case_key": "REPLAY-S1-SAM-AMZ-001",
+      "region_code": "SAM-AMZ",
+      "title": "SYNTHETIC replay case — storm damage in SAM-AMZ",
+      "status": "DETECTED",
+      "priority_score": 55.0,
+      "confidence": 0.5,
+      "species_lines": [
+        {
+          "scientific_name": "Swietenia macrophylla",
+          "expected_volume_m3": 12.0
+        },
+        {
+          "scientific_name": "Hymenaea courbaril",
+          "expected_volume_m3": 8.0
+        }
+      ]
+    },
+    {
+      "case_key": "REPLAY-S1-LAT-GULF-001",
+      "region_code": "LAT-GULF",
+      "title": "SYNTHETIC replay case — storm damage in LAT-GULF",
+      "status": "DETECTED",
+      "priority_score": 50.0,
+      "confidence": 0.5,
+      "species_lines": [
+        {
+          "scientific_name": "Cedrela odorata",
+          "expected_volume_m3": 10.0
+        }
+      ]
+    },
+    {
+      "case_key": "REPLAY-S1-IND-WGH-001",
+      "region_code": "IND-WGH",
+      "title": "SYNTHETIC replay case — storm damage in IND-WGH",
+      "status": "DETECTED",
+      "priority_score": 60.0,
+      "confidence": 0.5,
+      "species_lines": [
+        {
+          "scientific_name": "Tectona grandis",
+          "expected_volume_m3": 30.0
+        }
+      ]
+    },
+    {
+      "case_key": "REPLAY-S1-CHN-YUN-001",
+      "region_code": "CHN-YUN",
+      "title": "SYNTHETIC replay case — storm damage in CHN-YUN",
+      "status": "DETECTED",
+      "priority_score": 45.0,
+      "confidence": 0.5,
+      "species_lines": [
+        {
+          "scientific_name": "Dalbergia odorifera",
+          "expected_volume_m3": 2.0
+        }
+      ]
+    },
+    {
+      "case_key": "REPLAY-S1-SEA-ISL-001",
+      "region_code": "SEA-ISL",
+      "title": "SYNTHETIC replay case — storm damage in SEA-ISL",
+      "status": "DETECTED",
+      "priority_score": 65.0,
+      "confidence": 0.5,
+      "species_lines": [
+        {
+          "scientific_name": "Intsia bijuga",
+          "expected_volume_m3": 15.0
+        }
+      ]
+    }
+  ]
+}

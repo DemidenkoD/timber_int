@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://timber-intelligence.local/contracts/ai-draft.schema.json",
+  "title": "ContractorCommunicationDraft",
+  "description": "Advisory outreach draft. Human edits, copies or simulates send. No autonomous delivery.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["channel", "language", "subject", "body", "evidence_refs", "uncertainties", "tone"],
+  "properties": {
+    "channel": {
+      "type": "string",
+      "enum": ["EMAIL", "SMS", "PHONE_SCRIPT"]
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+    },
+    "subject": {
+      "type": ["string", "null"],
+      "maxLength": 200
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "evidence_refs": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "type": "string", "pattern": "^[A-Z]{2,6}-[A-Za-z0-9._:-]+$" }
+    },
+    "uncertainties": {
+      "type": "array",
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+    },
+    "tone": {
+      "type": "string",
+      "enum": ["formal", "neutral", "friendly"]
+    }
+  }
+}

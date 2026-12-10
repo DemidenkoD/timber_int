@@ -1,0 +1,14 @@
+{
+  "_fixture": {
+    "source": "Generic CAP RSS shape",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-07T00:00:00Z",
+    "synthetic": true,
+    "label": "SYNTHETIC",
+    "notes": "Shape recorded from public API docs; values synthetic. No live provider data was used. One valid item plus two deliberately malformed items; a bad item must not abort the batch.",
+    "attribution": "Synthetic test feed; no provider attribution"
+  },
+  "payload": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:cap=\"urn:oasis:names:tc:emergency:cap:1.2\">\n  <channel>\n    <title>Synthetic malformed warning feed</title>\n    <language>en</language>\n    <item>\n      <title>Good synthetic warning</title>\n      <link>https://example.invalid/cap/good</link>\n      <guid>SYNTH-GOOD</guid>\n      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>\n      <cap:event>Flood</cap:event>\n      <cap:severity>Severe</cap:severity>\n    </item>\n    <item>\n      <title>Missing identifier synthetic warning</title>\n      <pubDate>not-a-date</pubDate>\n      <cap:event>Flood</cap:event>\n    </item>\n    <item>\n      <title></title>\n      <guid></guid>\n    </item>\n  </channel>\n</rss>\n"
+}

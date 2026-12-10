@@ -1,0 +1,71 @@
+{
+  "_fixture": {
+    "source": "Coverage registry gap marker",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-07T00:00:00Z",
+    "synthetic": true,
+    "label": "SYNTHETIC GAP MARKER",
+    "notes": "Shape recorded from public API docs; values synthetic. No live provider data was used. Explicit UNKNOWN/STALE gaps; never to be rendered as 'no hazard'.",
+    "attribution": "Timber Intelligence Platform coverage registry"
+  },
+  "gaps": [
+    {
+      "region_code": "SAM-AMZ",
+      "country": "Peru",
+      "provider_id": "senamhi_peru",
+      "status": "UNKNOWN",
+      "reason": "No machine-readable CAP/RSS feed was found; HTML only.",
+      "fixture": "src/fixtures/warnings/gap_coverage.json"
+    },
+    {
+      "region_code": "SAM-AMZ",
+      "country": "Bolivia",
+      "provider_id": "senamhi_bolivia",
+      "status": "UNKNOWN",
+      "reason": "Legacy CAP feed is dead (since 2018); HTML only.",
+      "fixture": "src/fixtures/warnings/gap_coverage.json"
+    },
+    {
+      "region_code": "SAM-AMZ",
+      "country": "Colombia",
+      "provider_id": "ideam_colombia",
+      "status": "UNKNOWN",
+      "reason": "Reachability unverified; optional P2 adapter.",
+      "fixture": "src/fixtures/warnings/gap_coverage.json"
+    },
+    {
+      "region_code": "LAT-GULF",
+      "country": "Guatemala",
+      "provider_id": "insivumeh_guatemala",
+      "status": "UNKNOWN",
+      "reason": "No CAP feed was found; HTML only.",
+      "fixture": "src/fixtures/warnings/gap_coverage.json"
+    },
+    {
+      "region_code": "LAT-GULF",
+      "country": "Honduras",
+      "provider_id": null,
+      "status": "UNKNOWN",
+      "reason": "No machine-readable CAP/RSS feed is registered for Honduras; coverage stays UNKNOWN until a feed is verified.",
+      "fixture": "src/fixtures/warnings/gap_coverage.json"
+    },
+    {
+      "region_code": "IND-WGH",
+      "country": "India",
+      "provider_id": "imd_cap",
+      "status": "STALE",
+      "reason": "IMD CAP feed is stale (last build 2026-09-27); NDMA SACHET is disaster-wide.",
+      "fixture": "src/fixtures/warnings/gap_coverage.json"
+    },
+    {
+      "region_code": "SEA-ISL",
+      "country": "Vietnam",
+      "provider_id": "nchmf_vietnam",
+      "status": "UNKNOWN",
+      "reason": "Feed is unreliable from test networks; fixture only.",
+      "fixture": "src/fixtures/warnings/gap_coverage.json"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant U as User
+  participant API as FastAPI
+  participant AI as AI Gateway
+  participant C as Cache
+  participant G as Gemini
+  U->>API: POST /ai/briefing
+  API->>API: auth + scope + AI enabled
+  API->>C: context_hash lookup
+  C-->>API: cached or miss
+  API->>AI: generate(task, minimized context)
+  AI->>G: attempt 1 (tier order)
+  G-->>AI: 429 / 5xx / invalid / valid
+  AI->>G: attempt 2..3 (bounded)
+  AI->>API: validated output + provenance
+  API->>C: store
+  API-->>U: advisory artifact
+  Note over AI: no paid fallback, no key rotation
+  Note over API: never mutates case state

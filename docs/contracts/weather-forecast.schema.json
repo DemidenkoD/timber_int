@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://timber-intelligence.local/contracts/weather-forecast.schema.json",
+  "title": "NormalizedWeatherForecast",
+  "description": "One hourly normalized forecast row for a monitoring point.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "point_id",
+    "provider",
+    "source_record_id",
+    "fetched_at",
+    "valid_from",
+    "valid_to",
+    "temperature_c",
+    "wind_speed_kmh",
+    "wind_gust_kmh",
+    "precipitation_mm",
+    "weather_code",
+    "ingestion_run_id",
+    "mode"
+  ],
+  "properties": {
+    "point_id": { "type": "string", "minLength": 1 },
+    "provider": { "type": "string", "enum": ["open-meteo"] },
+    "source_record_id": { "type": ["string", "null"] },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "valid_from": { "type": "string", "format": "date-time" },
+    "valid_to": { "type": "string", "format": "date-time" },
+    "temperature_c": { "type": ["number", "null"] },
+    "wind_speed_kmh": { "type": ["number", "null"], "minimum": 0 },
+    "wind_gust_kmh": { "type": ["number", "null"], "minimum": 0 },
+    "precipitation_mm": { "type": ["number", "null"], "minimum": 0 },
+    "weather_code": { "type": ["integer", "null"], "minimum": 0, "maximum": 99 },
+    "ingestion_run_id": { "type": "string", "minLength": 1 },
+    "mode": { "type": "string", "enum": ["LIVE", "REPLAY"] }
+  }
+}

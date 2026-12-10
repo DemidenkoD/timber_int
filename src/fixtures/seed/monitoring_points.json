@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "mode": "LIVE",
+  "records": [
+    {
+      "region_code": "SAM-AMZ",
+      "name": "Manaus",
+      "lat": -3.1,
+      "lon": -60.02,
+      "timezone": "America/Manaus",
+      "active": true
+    },
+    {
+      "region_code": "SAM-AMZ",
+      "name": "Belém",
+      "lat": -1.46,
+      "lon": -48.5,
+      "timezone": "America/Belem",
+      "active": true
+    },
+    {
+      "region_code": "SAM-AMZ",
+      "name": "Iquitos",
+      "lat": -3.75,
+      "lon": -73.25,
+      "timezone": "America/Lima",
+      "active": true
+    },
+    {
+      "region_code": "SAM-AMZ",
+      "name": "Pucallpa",
+      "lat": -8.38,
+      "lon": -74.55,
+      "timezone": "America/Lima",
+      "active": true
+    },
+    {
+      "region_code": "SAM-AMZ",
+      "name": "Leticia",
+      "lat": -4.21,
+      "lon": -69.94,
+      "timezone": "America/Bogota",
+      "active": true
+    },
+    {
+      "region_code": "SAM-AMZ",
+      "name": "Porto Velho",
+      "lat": -8.76,
+      "lon": -63.9,
+      "timezone": "America/Porto_Velho",
+      "active": true
+    },
+    {
+      "region_code": "LAT-GULF",
+      "name": "Villahermosa",
+      "lat": 17.99,
+      "lon": -92.93,
+      "timezone": "America/Mexico_City",
+      "active": true
+    },
+    {
+      "region_code": "LAT-GULF",
+      "name": "Campeche",
+      "lat": 19.84,
+      "lon": -90.53,
+      "timezone": "America/Merida",
+      "active": true
+    },
+    {
+      "region_code": "LAT-GULF",
+      "name": "Chetumal",
+      "lat": 18.5,
+      "lon": -88.3,
+      "timezone": "America/Cancun",
+      "active": true
+    },
+    {
+      "region_code": "LAT-GULF",
+      "name": "Coatzacoalcos",
+      "lat": 18.13,
+      "lon": -94.45,
+      "timezone": "America/Mexico_City",
+      "active": true
+    },
+    {
+      "region_code": "LAT-GULF",
+      "name": "Tapachula",
+      "lat": 14.9,
+      "lon": -92.26,
+      "timezone": "America/Mexico_City",
+      "active": true
+    },
+    {
+      "region_code": "LAT-GULF",
+      "name": "Flores",
+      "lat": 16.93,
+      "lon": -89.89,
+      "timezone": "America/Guatemala",
+      "active": true
+    },
+    {
+      "region_code": "IND-WGH",
+      "name": "Kochi",
+      "lat": 9.93,
+      "lon": 76.27,
+      "timezone": "Asia/Kolkata",
+      "active": true
+    },
+    {
+      "region_code": "IND-WGH",
+      "name": "Mangaluru",
+      "lat": 12.91,
+      "lon": 74.86,
+      "timezone": "Asia/Kolkata",
+      "active": true
+    },
+    {
+      "region_code": "IND-WGH",
+      "name": "Panaji",
+      "lat": 15.49,
+      "lon": 73.83,
+      "timezone": "Asia/Kolkata",
+      "active": true
+    },
+    {
+      "region_code": "IND-WGH",
+      "name": "Pune",
+      "lat": 18.52,
+      "lon": 73.86,
+      "timezone": "Asia/Kolkata",
+      "active": true
+    },
+    {
+      "region_code": "IND-WGH",
+      "name": "Bhopal",
+      "lat": 23.26,
+      "lon": 77.41,
+      "timezone": "Asia/Kolkata",
+      "active": true
+    },
+    {
+      "region_code": "IND-WGH",
+      "name": "Guwahati",
+      "lat": 26.14,
+      "lon": 91.74,
+      "timezone": "Asia/Kolkata",
+      "active": true
+    },
+    {
+      "region_code": "CHN-YUN",
+      "name": "Kunming",
+      "lat": 25.04,
+      "lon": 102.72,
+      "timezone": "Asia/Shanghai",
+      "active": true
+    },
+    {
+      "region_code": "CHN-YUN",
+      "name": "Jinghong",
+      "lat": 22.01,
+      "lon": 100.8,
+      "timezone": "Asia/Shanghai",
+      "active": true
+    },
+    {
+      "region_code": "CHN-YUN",
+      "name": "Nanning",
+      "lat": 22.82,
+      "lon": 108.32,
+      "timezone": "Asia/Shanghai",
+      "active": true
+    },
+    {
+      "region_code": "CHN-YUN",
+      "name": "Guilin",
+      "lat": 25.27,
+      "lon": 110.29,
+      "timezone": "Asia/Shanghai",
+      "active": true
+    },
+    {
+      "region_code": "CHN-YUN",
+      "name": "Wuzhou",
+      "lat": 23.48,
+      "lon": 111.28,
+      "timezone": "Asia/Shanghai",
+      "active": true
+    },
+    {
+      "region_code": "CHN-YUN",
+      "name": "Haikou",
+      "lat": 20.04,
+      "lon": 110.2,
+      "timezone": "Asia/Shanghai",
+      "active": true
+    },
+    {
+      "region_code": "SEA-ISL",
+      "name": "Jakarta",
+      "lat": -6.21,
+      "lon": 106.85,
+      "timezone": "Asia/Jakarta",
+      "active": true
+    },
+    {
+      "region_code": "SEA-ISL",
+      "name": "Pontianak",
+      "lat": -0.03,
+      "lon": 109.33,
+      "timezone": "Asia/Pontianak",
+      "active": true
+    },
+    {
+      "region_code": "SEA-ISL",
+      "name": "Kuching",
+      "lat": 1.55,
+      "lon": 110.34,
+      "timezone": "Asia/Kuching",
+      "active": true
+    },
+    {
+      "region_code": "SEA-ISL",
+      "name": "Kota Kinabalu",
+      "lat": 5.98,
+      "lon": 116.07,
+      "timezone": "Asia/Kota_Kinabalu",
+      "active": true
+    },
+    {
+      "region_code": "SEA-ISL",
+      "name": "Bangkok",
+      "lat": 13.76,
+      "lon": 100.5,
+      "timezone": "Asia/Bangkok",
+      "active": true
+    },
+    {
+      "region_code": "SEA-ISL",
+      "name": "Ho Chi Minh City",
+      "lat": 10.82,
+      "lon": 106.63,
+      "timezone": "Asia/Ho_Chi_Minh",
+      "active": true
+    }
+  ]
+}

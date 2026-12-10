@@ -1,0 +1,14 @@
+{
+  "_fixture": {
+    "source": "Malaysia MET data.gov.my /weather/warning",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-07T00:00:00Z",
+    "synthetic": true,
+    "label": "SYNTHETIC OFFICIAL-GRADE",
+    "notes": "Shape recorded from public API docs; values synthetic. No live provider data was used. Two warnings (one without valid_to) plus a 'No Advisory' sentinel that must be skipped.",
+    "attribution": "MET Malaysia / data.gov.my, CC BY 4.0"
+  },
+  "payload": "[{\"warning_issue\": {\"issued\": \"2026-12-06T19:00:00\", \"title_bm\": \"Amaran Angin Kencang\", \"title_en\": \"Strong Winds Warning\"}, \"valid_from\": \"2026-12-06T18:00:00\", \"valid_to\": \"2026-12-06T22:00:00\", \"heading_en\": \"Warning on Strong Wind and Rough Seas\", \"text_en\": \"Synthetic strong wind text for Malaysian waters.\", \"instruction_en\": \"Synthetic instruction.\", \"heading_bm\": \"Amaran Angin Kencang dan Laut Bergelora\", \"text_bm\": \"Teks angin kencang sintetik untuk perairan Malaysia.\", \"instruction_bm\": \"Arahan sintetik.\"}, {\"warning_issue\": {\"issued\": \"2026-12-06T20:15:00\", \"title_bm\": \"Amaran Ribut Petir\", \"title_en\": \"Thunderstorm Warning\"}, \"valid_from\": \"2026-12-06T20:00:00\", \"valid_to\": null, \"heading_en\": \"THUNDERSTORMS WARNING\", \"text_en\": \"Synthetic thunderstorm text.\", \"instruction_en\": \"Synthetic instruction.\", \"heading_bm\": \"AMARAN RIBUT PETIR\", \"text_bm\": \"Teks ribut petir sintetik.\", \"instruction_bm\": \"Arahan sintetik.\"}, {\"warning_issue\": {\"issued\": \"2026-12-06T17:30:00\", \"title_bm\": \"Tiada Nasihat\", \"title_en\": \"No Advisory\"}, \"valid_from\": null, \"valid_to\": null, \"heading_en\": \"No Advisory\", \"text_en\": \"No Advisory\", \"instruction_en\": \"\", \"heading_bm\": \"Tiada Nasihat\", \"text_bm\": \"Tiada Nasihat\", \"instruction_bm\": \"\"}]"
+}

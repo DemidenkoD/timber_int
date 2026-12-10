@@ -1,0 +1,32 @@
+# Staging override (D-21) — same images, same base Compose file, separate
+# project name, env file and volumes. Never use the local `.env` for staging.
+#
+# Usage from the repository root:
+#   cp .env.staging.example .env.staging    # fill unique secrets, chmod 600
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.staging.yml \
+#   ENV_FILE=.env.staging ./app.sh start
+#
+# See deploy/staging/README.md. HTTPS/domain remains OD-05.
+
+name: timber-intelligence-staging
+
+services:
+  db:
+    # The database is never reachable from the host in staging.
+    ports: !reset []
+
+  api:
+    environment:
+      APP_ENV: production
+      SEED_ADMIN: "true"
+    healthcheck:
+      interval: 20s
+      start_period: 30s
+
+  worker:
+    environment:
+      APP_ENV: production
+
+  caddy:
+    ports: !override
+      - "${APP_PORT:-80}:80"

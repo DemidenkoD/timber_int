@@ -1,0 +1,14 @@
+{
+  "_fixture": {
+    "source": "SMN/CONAGUA CAP document",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": null,
+    "synthetic": true,
+    "label": "SYNTHETIC OFFICIAL-GRADE",
+    "notes": "Shape recorded from public API docs; values synthetic. No live provider data was used. One CAP alert without expires or polygon; expiry must remain UNKNOWN.",
+    "attribution": "SMN/CONAGUA — Servicio Meteorológico Nacional (Mexico), CC BY 4.0"
+  },
+  "payload": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<alert xmlns=\"urn:oasis:names:tc:emergency:cap:1.2\">\n  <identifier>avisossmn-viento-SYNTH-002</identifier>\n  <sender>smn.conagua.gob.mx</sender>\n  <sent>2026-12-06T01:00:00-06:00</sent>\n  <status>Actual</status>\n  <msgType>Update</msgType>\n  <info>\n    <language>es-MX</language>\n    <category>Met</category>\n    <event>Aviso de viento</event>\n    <urgency>Expected</urgency>\n    <severity>Severe</severity>\n    <certainty>Likely</certainty>\n    <effective>2026-12-06T01:00:00-06:00</effective>\n    <headline>Viento sintético</headline>\n    <description>Rachas sintéticas.</description>\n    <area><areaDesc>Istmo sintético</areaDesc></area>\n  </info>\n</alert>\n"
+}

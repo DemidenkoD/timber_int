@@ -1,0 +1,1145 @@
+{
+  "version": 1,
+  "mode": "LIVE",
+  "records": [
+    {
+      "code": "MAH",
+      "scientific_name": "Swietenia macrophylla",
+      "common_names": [
+        "Big-leaf mahogany",
+        "Honduras mahogany"
+      ],
+      "family": "Meliaceae",
+      "description": "Large neotropical mahogany valued for stable, richly coloured heartwood.",
+      "uses": [
+        "furniture",
+        "veneer",
+        "cabinetry"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Vulnerable (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "CUB",
+      "scientific_name": "Swietenia mahagoni",
+      "common_names": [
+        "Cuban mahogany",
+        "West Indian mahogany"
+      ],
+      "family": "Meliaceae",
+      "description": "Caribbean and Mesoamerican mahogany with a long cabinetry tradition.",
+      "uses": [
+        "furniture",
+        "cabinetry",
+        "boatbuilding"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Critically Endangered (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "SPC",
+      "scientific_name": "Cedrela odorata",
+      "common_names": [
+        "Spanish cedar",
+        "Cedro"
+      ],
+      "family": "Meliaceae",
+      "description": "Aromatic neotropical cedar widely used in cabinetry and humidors.",
+      "uses": [
+        "furniture",
+        "cabinetry",
+        "veneer"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Vulnerable (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "CEB",
+      "scientific_name": "Cedrela fissilis",
+      "common_names": [
+        "Cedro",
+        "Cedro blanco"
+      ],
+      "family": "Meliaceae",
+      "description": "South American cedar used for joinery and interior applications.",
+      "uses": [
+        "furniture",
+        "joinery",
+        "veneer"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Endangered (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "RSW",
+      "scientific_name": "Dalbergia nigra",
+      "common_names": [
+        "Brazilian rosewood",
+        "Bahia rosewood"
+      ],
+      "family": "Fabaceae",
+      "description": "Brazilian rosewood historically used for fine instruments and veneers.",
+      "uses": [
+        "musical instruments",
+        "luxury furniture",
+        "veneer"
+      ],
+      "cites_appendix": "I",
+      "conservation_status": "Vulnerable (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "COC",
+      "scientific_name": "Dalbergia retusa",
+      "common_names": [
+        "Cocobolo",
+        "Granadillo"
+      ],
+      "family": "Fabaceae",
+      "description": "Central American rosewood with dramatic colour contrast.",
+      "uses": [
+        "decorative inlay",
+        "furniture",
+        "turnery"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Critically Endangered (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "HRW",
+      "scientific_name": "Dalbergia stevensonii",
+      "common_names": [
+        "Honduras rosewood",
+        "Guatemalan rosewood"
+      ],
+      "family": "Fabaceae",
+      "description": "Mesoamerican rosewood prized for percussion instruments.",
+      "uses": [
+        "musical instruments",
+        "furniture",
+        "decorative veneer"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Endangered (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "HUA",
+      "scientific_name": "Dalbergia odorifera",
+      "common_names": [
+        "Huanghuali",
+        "Scented rosewood"
+      ],
+      "family": "Fabaceae",
+      "description": "Chinese rosewood with a long furniture and carving tradition.",
+      "uses": [
+        "luxury furniture",
+        "joinery",
+        "traditional medicine"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Endangered (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "SIR",
+      "scientific_name": "Dalbergia cochinchinensis",
+      "common_names": [
+        "Siamese rosewood",
+        "Thailand rosewood"
+      ],
+      "family": "Fabaceae",
+      "description": "Southeast Asian rosewood used in high-value furniture.",
+      "uses": [
+        "furniture",
+        "decorative veneer",
+        "turnery"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Endangered (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "BUR",
+      "scientific_name": "Dalbergia oliveri",
+      "common_names": [
+        "Burmese rosewood",
+        "Tamalan"
+      ],
+      "family": "Fabaceae",
+      "description": "Mainland Southeast Asian rosewood used for furniture and veneer.",
+      "uses": [
+        "furniture",
+        "decorative veneer",
+        "turnery"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Endangered (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "IRW",
+      "scientific_name": "Dalbergia latifolia",
+      "common_names": [
+        "Indian rosewood",
+        "Blackwood"
+      ],
+      "family": "Fabaceae",
+      "description": "Indian rosewood used for furniture, joinery and musical instruments.",
+      "uses": [
+        "furniture",
+        "joinery",
+        "flooring"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Vulnerable (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "RSA",
+      "scientific_name": "Pterocarpus santalinus",
+      "common_names": [
+        "Red sandalwood",
+        "Red sanders"
+      ],
+      "family": "Fabaceae",
+      "description": "South Indian red sandalwood used sparingly for carvings and veneer.",
+      "uses": [
+        "accent veneer",
+        "carvings",
+        "decorative items"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Endangered (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "NAR",
+      "scientific_name": "Pterocarpus indicus",
+      "common_names": [
+        "Narra",
+        "Amboyna"
+      ],
+      "family": "Fabaceae",
+      "description": "Southeast Asian hardwood used for furniture and decorative veneer.",
+      "uses": [
+        "furniture",
+        "cabinetry",
+        "decorative veneer"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Endangered (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "AGR",
+      "scientific_name": "Aquilaria malaccensis",
+      "common_names": [
+        "Agarwood",
+        "Gaharu"
+      ],
+      "family": "Thymelaeaceae",
+      "description": "Resin-producing tree at the centre of the agarwood trade.",
+      "uses": [
+        "fragrance",
+        "resin",
+        "incense"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Vulnerable (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "GYR",
+      "scientific_name": "Gyrinops spp.",
+      "common_names": [
+        "Agarwood",
+        "Gaharu"
+      ],
+      "family": "Thymelaeaceae",
+      "description": "Agarwood-producing genus grouped at broad taxonomic resolution.",
+      "uses": [
+        "fragrance",
+        "resin",
+        "incense"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Not assessed as an aggregate (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "RAM",
+      "scientific_name": "Gonystylus spp.",
+      "common_names": [
+        "Ramin",
+        "Melawis"
+      ],
+      "family": "Thymelaeaceae",
+      "description": "Light-coloured Southeast Asian hardwood traded as ramin.",
+      "uses": [
+        "furniture",
+        "turnery",
+        "flooring"
+      ],
+      "cites_appendix": "II",
+      "conservation_status": "Not assessed as an aggregate (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "TEK",
+      "scientific_name": "Tectona grandis",
+      "common_names": [
+        "Teak",
+        "Tectona"
+      ],
+      "family": "Lamiaceae",
+      "description": "Durable tropical hardwood widely planted across Southeast Asia.",
+      "uses": [
+        "decking",
+        "furniture",
+        "construction"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Least Concern (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "MER",
+      "scientific_name": "Intsia bijuga",
+      "common_names": [
+        "Merbau",
+        "Kwila"
+      ],
+      "family": "Fabaceae",
+      "description": "Dense, weather-resistant Indo-Pacific hardwood used for decking.",
+      "uses": [
+        "outdoor decking",
+        "flooring",
+        "furniture"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Vulnerable (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "MRN",
+      "scientific_name": "Shorea spp.",
+      "common_names": [
+        "Meranti",
+        "Balau"
+      ],
+      "family": "Dipterocarpaceae",
+      "description": "Diverse dipterocarp group traded under broad meranti and balau names.",
+      "uses": [
+        "construction",
+        "plywood",
+        "furniture"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Not assessed as an aggregate (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "KER",
+      "scientific_name": "Dipterocarpus spp.",
+      "common_names": [
+        "Keruing",
+        "Gurjun"
+      ],
+      "family": "Dipterocarpaceae",
+      "description": "Dipterocarp group used for structural and utility applications.",
+      "uses": [
+        "construction",
+        "plywood",
+        "furniture"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Not assessed as an aggregate (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "SAN",
+      "scientific_name": "Santalum album",
+      "common_names": [
+        "Indian sandalwood",
+        "Chandan"
+      ],
+      "family": "Santalaceae",
+      "description": "Aromatic sandalwood used for carvings and incense.",
+      "uses": [
+        "carvings",
+        "incense",
+        "decorative items"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Vulnerable (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "EBY",
+      "scientific_name": "Diospyros ebenum",
+      "common_names": [
+        "Ceylon ebony",
+        "Kaluwara"
+      ],
+      "family": "Ebenaceae",
+      "description": "Dense black ebony traditionally used for carvings and instruments.",
+      "uses": [
+        "carvings",
+        "musical instruments",
+        "luxury furniture"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Not assessed (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "NAN",
+      "scientific_name": "Phoebe zhennan",
+      "common_names": [
+        "Nanmu",
+        "Zhennan"
+      ],
+      "family": "Lauraceae",
+      "description": "Chinese timber used historically for feature panels and construction.",
+      "uses": [
+        "feature panels",
+        "furniture",
+        "construction"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Not listed in CITES; nationally protected in China (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "CAM",
+      "scientific_name": "Cinnamomum camphora",
+      "common_names": [
+        "Camphor",
+        "Camphor laurel"
+      ],
+      "family": "Lauraceae",
+      "description": "Aromatic tree also used for camphor oil and general timber.",
+      "uses": [
+        "furniture",
+        "cabinetry",
+        "camphor oil"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Least Concern (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "CMA",
+      "scientific_name": "Toona sinensis",
+      "common_names": [
+        "Chinese mahogany",
+        "Chinese toon"
+      ],
+      "family": "Meliaceae",
+      "description": "Chinese hardwood often compared with mahogany in furniture work.",
+      "uses": [
+        "furniture",
+        "joinery",
+        "construction"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Least Concern (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "RUB",
+      "scientific_name": "Hevea brasiliensis",
+      "common_names": [
+        "Rubberwood",
+        "Para rubber"
+      ],
+      "family": "Euphorbiaceae",
+      "description": "Rubber tree whose plantation wood is widely used after latex production.",
+      "uses": [
+        "furniture",
+        "flooring",
+        "plywood"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Least Concern (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "BAL",
+      "scientific_name": "Ochroma pyramidale",
+      "common_names": [
+        "Balsa"
+      ],
+      "family": "Malvaceae",
+      "description": "Very light neotropical hardwood used for models and composites.",
+      "uses": [
+        "model making",
+        "insulation",
+        "crafts"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Least Concern (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "JAT",
+      "scientific_name": "Hymenaea courbaril",
+      "common_names": [
+        "Jatoba",
+        "Brazilian cherry"
+      ],
+      "family": "Fabaceae",
+      "description": "Dense neotropical hardwood with a cherry-like appearance.",
+      "uses": [
+        "flooring",
+        "furniture",
+        "construction"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Least Concern (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "IPE",
+      "scientific_name": "Handroanthus spp.",
+      "common_names": [
+        "Ipe",
+        "Lapacho"
+      ],
+      "family": "Bignoniaceae",
+      "description": "Durable neotropical hardwood group widely used for exterior decking.",
+      "uses": [
+        "decking",
+        "flooring",
+        "outdoor construction"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Not assessed as an aggregate (verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "code": "BRN",
+      "scientific_name": "Bertholletia excelsa",
+      "common_names": [
+        "Brazil nut",
+        "Para nut"
+      ],
+      "family": "Lecythidaceae",
+      "description": "Large Amazonian tree harvested for nuts and, secondarily, timber.",
+      "uses": [
+        "furniture",
+        "construction",
+        "non-timber forest products"
+      ],
+      "cites_appendix": null,
+      "conservation_status": "Vulnerable (IUCN, verify)",
+      "source_refs": [
+        {
+          "source": "CITES Appendices (via Species+)",
+          "url": "https://cites.org/eng/app/appendices.php",
+          "accessed_at": "2026-12-06",
+          "note": "CITES status is informational, dated and must be verified against Species+/CITES and national law."
+        },
+        {
+          "source": "Kew Plants of the World Online / WCVP",
+          "url": "https://powo.science.kew.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Broad regional distribution only; no occurrence coordinates or commercial-availability claim."
+        },
+        {
+          "source": "IUCN Red List",
+          "url": "https://www.iucnredlist.org/",
+          "accessed_at": "2026-12-06",
+          "note": "Conservation status is informational and may lag national assessments; verify before reliance."
+        }
+      ],
+      "last_reviewed_at": "2026-12-01T00:00:00Z"
+    }
+  ]
+}

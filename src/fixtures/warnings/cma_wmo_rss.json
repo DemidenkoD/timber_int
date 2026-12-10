@@ -1,0 +1,14 @@
+{
+  "_fixture": {
+    "source": "CMA via WMO SWIC CAP RSS",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-07T00:00:00Z",
+    "synthetic": true,
+    "label": "SYNTHETIC OFFICIAL-GRADE",
+    "notes": "Shape recorded from public API docs; values synthetic. No live provider data was used. Three county items, two of them duplicates; Chinese text is preserved verbatim.",
+    "attribution": "CMA — China Meteorological Administration via WMO SWIC"
+  },
+  "payload": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<rss xmlns:cap=\"urn:oasis:names:tc:emergency:cap:1.1\" version=\"2.0\">\n  <channel>\n    <title>Latest Official Public alerts for China Meteorological Administration (synthetic)</title>\n    <link>https://severeweather.wmo.int/v2/cap-alerts/cn-cma-xx/rss.xml</link>\n    <language>zh-CN</language>\n    <item>\n      <title>灵丘县气象台发布大雾黄色预警</title>\n      <description>预计未来24小时可能出现能见度低于500米的雾。</description>\n      <link>https://severeweather.wmo.int/v2/cap-alerts/cn-cma-xx/2026/12/06/00-aaaa.xml</link>\n      <pubDate>Sun, 06 Dec 2026 00:10:00 +0000</pubDate>\n      <guid isPermaLink=\"false\">SYNTH-CN-001</guid>\n      <cap:event>Dense fog</cap:event>\n      <cap:severity>Moderate</cap:severity>\n      <cap:areaDesc>灵丘县</cap:areaDesc>\n    </item>\n    <item>\n      <title>印江县气象台发布大风蓝色预警</title>\n      <description>预计未来24小时平均风力可达6级。</description>\n      <link>https://severeweather.wmo.int/v2/cap-alerts/cn-cma-xx/2026/12/06/01-bbbb.xml</link>\n      <pubDate>Sun, 06 Dec 2026 00:20:00 +0000</pubDate>\n      <guid isPermaLink=\"false\">SYNTH-CN-002</guid>\n      <cap:event>Strong winds</cap:event>\n      <cap:severity>Minor</cap:severity>\n      <cap:areaDesc>印江县</cap:areaDesc>\n    </item>\n    <item>\n      <title>灵丘县气象台发布大雾黄色预警（重复聚合项）</title>\n      <description>重复的县级条目，用于验证 capurl/areadesc 聚合。</description>\n      <link>https://severeweather.wmo.int/v2/cap-alerts/cn-cma-xx/2026/12/06/00-aaaa.xml</link>\n      <pubDate>Sun, 06 Dec 2026 00:30:00 +0000</pubDate>\n      <guid isPermaLink=\"false\">SYNTH-CN-001</guid>\n      <cap:event>Dense fog</cap:event>\n      <cap:severity>Moderate</cap:severity>\n      <cap:areaDesc>灵丘县</cap:areaDesc>\n    </item>\n  </channel>\n</rss>\n"
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "mode": "LIVE",
+  "id_namespace": "6f1c4a2e-8b1d-5e6f-9a70-2d3c4b5a6e7f",
+  "reviewed_at": "2026-12-01T00:00:00Z",
+  "expected_counts": {
+    "regions": 5,
+    "monitoring_points": 30,
+    "timber_species": 30,
+    "species_distributions": 38,
+    "regulatory_restrictions": 16,
+    "contractors": 15,
+    "contractor_regions": 15,
+    "contractor_capabilities": 31,
+    "procurement_demands": 13
+  },
+  "notes": [
+    "All LIVE seed records use deterministic uuid5 ids over a fixed namespace and natural keys.",
+    "Region geometries are broad operational approximations, not legal boundaries.",
+    "CITES and conservation data is informational, dated and must be verified.",
+    "Demand #4 uses IND-WGH as its primary region; SEA-ISL is descriptive only (A-11).",
+    "Contractors 3, 9 and 12 are PENDING/SUSPENDED so shortlist negative paths stay exercisable.",
+    "Species distribution habitat/susceptibility/salvage profiles are demo-curated broad reference data (D-67/D-69), never an ecological, commercial or legal claim.",
+    "Demands are ledger rows: scope, period and period_start are explicit; one GLOBAL 2027 row has no region (D-62).",
+    "One APPROVED + SALVAGE + restricted-material-qualified contractor exists in every region for the D-67 coverage floor."
+  ]
+}

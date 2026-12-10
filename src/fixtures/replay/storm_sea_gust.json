@@ -1,0 +1,72 @@
+{
+  "_fixture": {
+    "open_meteo_protocol": true,
+    "label": "SYNTHETIC",
+    "source": "open-meteo",
+    "provider": "Open-Meteo",
+    "endpoint": "https://api.open-meteo.com/v1/forecast",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "synthetic": true,
+    "notes": [
+      "Deterministic REPLAY storm fixture for scenario S1/S2 (T1-19); no live call is ever made.",
+      "One location only so the fixture maps to a single narrowed monitoring point.",
+      "Gusts exceed the seeded REPLAY SEA-GUST-01 threshold (90 km/h) for six contiguous hours."
+    ],
+    "fixture_id": "replay-storm-sea-gust-v1",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-06T06:00:00Z"
+  },
+  "response": [
+    {
+      "latitude": 1.55,
+      "longitude": 110.34,
+      "generationtime_ms": 0.181,
+      "utc_offset_seconds": 0,
+      "timezone": "GMT",
+      "timezone_abbreviation": "GMT",
+      "elevation": 24.0,
+      "current_units": {
+        "time": "iso8601",
+        "interval": "seconds",
+        "temperature_2m": "°C",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "precipitation": "mm",
+        "weather_code": "wmo code"
+      },
+      "current": {
+        "time": "2026-12-06T00:00",
+        "interval": 900,
+        "temperature_2m": 26.4,
+        "wind_speed_10m": 68.2,
+        "wind_gusts_10m": 96.1,
+        "precipitation": 0.0,
+        "weather_code": 18
+      },
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "precipitation": "mm",
+        "weather_code": "wmo code"
+      },
+      "hourly": {
+        "time": [
+          "2026-12-06T00:00",
+          "2026-12-06T01:00",
+          "2026-12-06T02:00",
+          "2026-12-06T03:00",
+          "2026-12-06T04:00",
+          "2026-12-06T05:00"
+        ],
+        "temperature_2m": [26.4, 26.1, 25.8, 25.6, 26.0, 26.9],
+        "wind_speed_10m": [68.2, 74.5, 81.3, 79.6, 71.4, 66.2],
+        "wind_gusts_10m": [96.1, 104.8, 118.3, 112.7, 101.2, 97.4],
+        "precipitation": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        "weather_code": [18, 19, 19, 18, 17, 17]
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://timber-intelligence.local/contracts/weather-warning.schema.json",
+  "title": "NormalizedWeatherWarning",
+  "description": "Official or official-grade warning. Geometry is optional; missing geometry is PARTIAL, not dropped.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider",
+    "source_record_id",
+    "alert_type",
+    "severity",
+    "urgency",
+    "certainty",
+    "headline",
+    "description",
+    "area_geojson",
+    "valid_from",
+    "valid_to",
+    "status",
+    "cap_url",
+    "language",
+    "fetched_at",
+    "ingestion_run_id",
+    "mode"
+  ],
+  "properties": {
+    "provider": { "type": "string", "minLength": 1 },
+    "source_record_id": { "type": "string", "minLength": 1 },
+    "alert_type": { "type": "string", "minLength": 1 },
+    "severity": {
+      "type": "string",
+      "enum": ["Minor", "Moderate", "Severe", "Extreme", "Unknown"]
+    },
+    "urgency": {
+      "type": "string",
+      "enum": ["Immediate", "Expected", "Future", "Past", "Unknown"]
+    },
+    "certainty": {
+      "type": "string",
+      "enum": ["Observed", "Likely", "Possible", "Unlikely", "Unknown"]
+    },
+    "headline": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "description": { "type": "string", "maxLength": 8000 },
+    "area_geojson": {
+      "type": ["object", "null"],
+      "description": "GeoJSON geometry or Feature; null when the provider supplies no area."
+    },
+    "valid_from": { "type": ["string", "null"], "format": "date-time" },
+    "valid_to": { "type": ["string", "null"], "format": "date-time" },
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "UPDATED", "CANCELLED", "EXPIRED"]
+    },
+    "cap_url": { "type": ["string", "null"], "format": "uri" },
+    "language": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "ingestion_run_id": { "type": "string", "minLength": 1 },
+    "mode": { "type": "string", "enum": ["LIVE", "REPLAY"] }
+  }
+}

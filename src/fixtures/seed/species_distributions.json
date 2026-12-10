@@ -1,0 +1,842 @@
+{
+  "version": 1,
+  "mode": "LIVE",
+  "records": [
+    {
+      "scientific_name": "Swietenia macrophylla",
+      "region_code": "SAM-AMZ",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland tropical forest on well-drained soils; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "MEDIUM",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Good salvage potential for wind-thrown stems where access and legality are confirmed."
+    },
+    {
+      "scientific_name": "Swietenia macrophylla",
+      "region_code": "LAT-GULF",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland tropical forest on well-drained soils; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "MEDIUM",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Good salvage potential for wind-thrown stems where access and legality are confirmed."
+    },
+    {
+      "scientific_name": "Swietenia mahagoni",
+      "region_code": "LAT-GULF",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Seasonally dry tropical forest and coastal woodland; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "MEDIUM",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential; small stature and scattered occurrence limit recovery."
+    },
+    {
+      "scientific_name": "Cedrela odorata",
+      "region_code": "SAM-AMZ",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid and seasonally dry tropical forest, often in secondary growth; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Good salvage potential after storm damage, but light wood degrades quickly if left."
+    },
+    {
+      "scientific_name": "Cedrela odorata",
+      "region_code": "LAT-GULF",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid and seasonally dry tropical forest, often in secondary growth; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Good salvage potential after storm damage, but light wood degrades quickly if left."
+    },
+    {
+      "scientific_name": "Cedrela fissilis",
+      "region_code": "SAM-AMZ",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland and submontane tropical forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Good salvage potential after storm damage, but light wood degrades quickly if left."
+    },
+    {
+      "scientific_name": "Dalbergia nigra",
+      "region_code": "SAM-AMZ",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland Atlantic forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "LOW",
+        "PRECIP": "MEDIUM",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Limited salvage potential; high protection and scattered occurrence constrain recovery."
+    },
+    {
+      "scientific_name": "Dalbergia retusa",
+      "region_code": "LAT-GULF",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Seasonally dry tropical forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "LOW",
+        "PRECIP": "MEDIUM",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential; dense wood survives storm damage relatively well."
+    },
+    {
+      "scientific_name": "Dalbergia stevensonii",
+      "region_code": "LAT-GULF",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland tropical forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "MEDIUM",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential; dense wood survives storm damage relatively well."
+    },
+    {
+      "scientific_name": "Dalbergia odorifera",
+      "region_code": "CHN-YUN",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Seasonally dry tropical forest and woodland; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "MEDIUM",
+        "FIRE": "MEDIUM"
+      },
+      "salvage_suitability": "Limited salvage potential; high protection and small stems constrain recovery."
+    },
+    {
+      "scientific_name": "Dalbergia cochinchinensis",
+      "region_code": "SEA-ISL",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Seasonally dry tropical forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Limited salvage potential; dense wood but protected and scattered."
+    },
+    {
+      "scientific_name": "Dalbergia oliveri",
+      "region_code": "SEA-ISL",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Mixed deciduous tropical forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential; dense wood survives storm damage relatively well."
+    },
+    {
+      "scientific_name": "Dalbergia latifolia",
+      "region_code": "IND-WGH",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Monsoon deciduous forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "MEDIUM"
+      },
+      "salvage_suitability": "Moderate salvage potential after wind and flood damage where access is lawful."
+    },
+    {
+      "scientific_name": "Pterocarpus santalinus",
+      "region_code": "IND-WGH",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Dry deciduous forest and scrub; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "LOW",
+        "PRECIP": "MEDIUM",
+        "FIRE": "HIGH"
+      },
+      "salvage_suitability": "Limited salvage potential; slow growth, small stems and high protection constrain recovery."
+    },
+    {
+      "scientific_name": "Pterocarpus indicus",
+      "region_code": "SEA-ISL",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Coastal and riparian tropical forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Good salvage potential after storm damage where access is lawful."
+    },
+    {
+      "scientific_name": "Aquilaria malaccensis",
+      "region_code": "SEA-ISL",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland tropical forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Limited salvage potential; resin value and protection constrain recovery."
+    },
+    {
+      "scientific_name": "Gyrinops spp.",
+      "region_code": "SEA-ISL",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland tropical forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Limited salvage potential; resin value and protection constrain recovery."
+    },
+    {
+      "scientific_name": "Gonystylus spp.",
+      "region_code": "SEA-ISL",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Peat swamp and humid lowland forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "HIGH",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Limited salvage potential; soft wood and protected status constrain recovery."
+    },
+    {
+      "scientific_name": "Tectona grandis",
+      "region_code": "IND-WGH",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Monsoon deciduous forest and established plantations; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "HIGH"
+      },
+      "salvage_suitability": "Good salvage potential for wind-thrown and fire-damaged stems where access is lawful."
+    },
+    {
+      "scientific_name": "Tectona grandis",
+      "region_code": "SEA-ISL",
+      "presence_status": "CULTIVATED",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Monsoon deciduous forest and established plantations; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "HIGH"
+      },
+      "salvage_suitability": "Good salvage potential for wind-thrown and fire-damaged stems where access is lawful."
+    },
+    {
+      "scientific_name": "Intsia bijuga",
+      "region_code": "SEA-ISL",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Coastal and lowland tropical forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Good salvage potential after storm damage where access is lawful."
+    },
+    {
+      "scientific_name": "Shorea spp.",
+      "region_code": "SEA-ISL",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland and hill dipterocarp forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "MEDIUM"
+      },
+      "salvage_suitability": "Moderate salvage potential; large stems survive storm damage but degrade if left."
+    },
+    {
+      "scientific_name": "Dipterocarpus spp.",
+      "region_code": "SEA-ISL",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland and riparian dipterocarp forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential; large stems survive storm damage but degrade if left."
+    },
+    {
+      "scientific_name": "Santalum album",
+      "region_code": "IND-WGH",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Dry deciduous forest and scrub; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "LOW",
+        "PRECIP": "LOW",
+        "FIRE": "MEDIUM"
+      },
+      "salvage_suitability": "Limited salvage potential; small stems and protection constrain recovery."
+    },
+    {
+      "scientific_name": "Diospyros ebenum",
+      "region_code": "IND-WGH",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Dry evergreen and deciduous forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "LOW",
+        "PRECIP": "MEDIUM",
+        "FIRE": "MEDIUM"
+      },
+      "salvage_suitability": "Limited salvage potential; slow growth and protection constrain recovery."
+    },
+    {
+      "scientific_name": "Phoebe zhennan",
+      "region_code": "CHN-YUN",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid evergreen broadleaf forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential after storm and flood damage where access is lawful."
+    },
+    {
+      "scientific_name": "Cinnamomum camphora",
+      "region_code": "CHN-YUN",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Subtropical evergreen broadleaf forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential after storm damage where access is lawful."
+    },
+    {
+      "scientific_name": "Toona sinensis",
+      "region_code": "CHN-YUN",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Montane and subtropical broadleaf forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Good salvage potential after storm damage where access is lawful."
+    },
+    {
+      "scientific_name": "Hevea brasiliensis",
+      "region_code": "SAM-AMZ",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland tropical forest and established plantations; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential; wind-thrown plantation stems are commonly recovered."
+    },
+    {
+      "scientific_name": "Hevea brasiliensis",
+      "region_code": "SEA-ISL",
+      "presence_status": "INTRODUCED",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland tropical forest and established plantations; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential; wind-thrown plantation stems are commonly recovered."
+    },
+    {
+      "scientific_name": "Ochroma pyramidale",
+      "region_code": "SAM-AMZ",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland tropical forest and disturbed gaps; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "MEDIUM",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Limited salvage potential; very light wood degrades quickly."
+    },
+    {
+      "scientific_name": "Ochroma pyramidale",
+      "region_code": "LAT-GULF",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland tropical forest and disturbed gaps; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "MEDIUM",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Limited salvage potential; very light wood degrades quickly."
+    },
+    {
+      "scientific_name": "Hymenaea courbaril",
+      "region_code": "SAM-AMZ",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Seasonally dry and humid tropical forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "LOW",
+        "PRECIP": "MEDIUM",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Good salvage potential; dense durable wood survives storm damage."
+    },
+    {
+      "scientific_name": "Handroanthus spp.",
+      "region_code": "SAM-AMZ",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Seasonally dry tropical forest and savanna woodland; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "LOW",
+        "PRECIP": "MEDIUM",
+        "FIRE": "MEDIUM"
+      },
+      "salvage_suitability": "Moderate salvage potential; dense durable wood survives storm damage."
+    },
+    {
+      "scientific_name": "Bertholletia excelsa",
+      "region_code": "SAM-AMZ",
+      "presence_status": "NATIVE",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid terra firme Amazonian forest; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "MEDIUM",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential; large emergent stems but protected and scattered."
+    },
+    {
+      "scientific_name": "Hevea brasiliensis",
+      "region_code": "IND-WGH",
+      "presence_status": "CULTIVATED",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Humid lowland tropical forest and established plantations; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "LOW"
+      },
+      "salvage_suitability": "Moderate salvage potential; wind-thrown plantation stems are commonly recovered."
+    },
+    {
+      "scientific_name": "Tectona grandis",
+      "region_code": "CHN-YUN",
+      "presence_status": "CULTIVATED",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Monsoon deciduous forest and established plantations; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "HIGH",
+        "STORM": "HIGH",
+        "FLOOD": "MEDIUM",
+        "PRECIP": "HIGH",
+        "FIRE": "HIGH"
+      },
+      "salvage_suitability": "Good salvage potential for wind-thrown and fire-damaged stems where access is lawful."
+    },
+    {
+      "scientific_name": "Santalum album",
+      "region_code": "CHN-YUN",
+      "presence_status": "CULTIVATED",
+      "provenance": {
+        "source": "Kew Plants of the World Online / WCVP (curated reference)",
+        "url": "https://powo.science.kew.org/",
+        "accessed_at": "2026-12-06",
+        "resolution": "region",
+        "note": "Broad regional presence only; not a commercial-availability or legal-eligibility claim."
+      },
+      "last_reviewed_at": "2026-12-01T00:00:00Z",
+      "habitat": "Dry deciduous forest and scrub; broad regional summary only.",
+      "hazard_susceptibility": {
+        "WIND": "MEDIUM",
+        "STORM": "MEDIUM",
+        "FLOOD": "LOW",
+        "PRECIP": "LOW",
+        "FIRE": "MEDIUM"
+      },
+      "salvage_suitability": "Limited salvage potential; small stems and protection constrain recovery."
+    }
+  ]
+}

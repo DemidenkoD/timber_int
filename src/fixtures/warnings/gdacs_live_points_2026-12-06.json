@@ -1,0 +1,2116 @@
+{
+  "_fixture": {
+    "source": "GDACS geteventlist SEARCH (recorded live response)",
+    "mode": "LIVE",
+    "fetched_at": "2026-12-06T22:17:11Z",
+    "valid_from": "2022-09-21T00:00:00Z",
+    "valid_to": "2026-12-04T00:00:00Z",
+    "synthetic": false,
+    "label": "RECORDED LIVE SAMPLE — GDACS POINT EVENTS",
+    "notes": "Observed public GDACS response fetched 2026-12-06; not synthetic. This is an observed sample of the provider's SEARCH page, kept for point-assignment regression tests. A same-day re-fetch returned the identical payload (source_payload_sha256); valid_from/valid_to are the min fromdate and max todate of the 76 events. No keys or personal data.",
+    "attribution": "GDACS — Global Disaster Alert and Coordination System. Disaster overlay only; not an official meteorological warning."
+  },
+  "source": "GDACS (Global Disaster Alert and Coordination System)",
+  "source_url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ,TC,FL,VO,DR,WF&pagesize=100&page=1",
+  "attribution": "GDACS — Global Disaster Alert and Coordination System. Disaster overlay only; not an official meteorological warning.",
+  "mode": "LIVE",
+  "fetched_at": "2026-12-06T22:17:11Z",
+  "eventlist": "EQ,TC,FL,VO,DR,WF",
+  "page": 1,
+  "page_size": 100,
+  "feature_count": 76,
+  "source_payload_sha256": "50f62e8535a3265b8299f14ffde4b16bee03c2ecb01134b8dbfbc7939000256f",
+  "id_note": "Feature.id is the adapter source_record_id: {eventtype}-{eventid}-{episodeid}",
+  "geometry_note": "Provider-reported Point in GeoJSON [lon, lat] order; the provider bbox is degenerate and is never promoted to an area.",
+  "refetch_note": "A 2026-12-06 re-fetch of source_url returned the identical payload (same sha256).",
+  "measured_assignment": {
+    "recipe": "ST_Multi(ST_SimplifyPreserveTopology(ST_Buffer(geometry, 0.75), 0.15)) on src/fixtures/seed/regions.json, SRID 4326",
+    "predicate": "ST_Intersects(region.geometry, ST_SetSRID(ST_MakePoint(lon, lat), 4326)) via app.warnings.assignment.assign_region",
+    "measured_at": "2026-12-06",
+    "assigned_total": 17,
+    "unassigned_total": 59,
+    "assignments": {
+      "CHN-YUN": [
+        "EQ-1541314-1706481",
+        "TC-1001281-13"
+      ],
+      "IND-WGH": [
+        "EQ-1526507-1690089",
+        "FL-1104121-22",
+        "FL-1104124-1",
+        "TC-1001326-6",
+        "TC-1001345-10",
+        "TC-1001346-10"
+      ],
+      "LAT-GULF": [
+        "DR-1027449-15"
+      ],
+      "SAM-AMZ": [
+        "DR-1023877-15",
+        "EQ-1552752-1719805",
+        "EQ-1557236-1724218",
+        "FL-1103757-25"
+      ],
+      "SEA-ISL": [
+        "EQ-1546617-1712368",
+        "FL-1103633-19",
+        "FL-1103663-1",
+        "VO-1000148-2"
+      ]
+    }
+  },
+  "events": [
+    {
+      "type": "Feature",
+      "id": "DR-1023877-15",
+      "bbox": [
+        -66.243,
+        7.036,
+        -66.243,
+        7.036
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.243,
+          7.036
+        ]
+      },
+      "properties": {
+        "eventtype": "DR",
+        "name": "Drought in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+        "eventid": 1023877,
+        "episodeid": 15,
+        "fromdate": "2022-09-21T00:00:00",
+        "todate": "2026-12-04T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DR-1027450-14",
+      "bbox": [
+        39.5,
+        6.5,
+        39.5,
+        6.5
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.5,
+          6.5
+        ]
+      },
+      "properties": {
+        "eventtype": "DR",
+        "name": "Drought in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Eritrea, Ethiopia, Kenya, Rwanda, Sudan, South Sudan, Chad, Tanzania, Uganda",
+        "eventid": 1027450,
+        "episodeid": 14,
+        "fromdate": "2026-05-21T00:00:00",
+        "todate": "2026-11-25T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Eritrea, Ethiopia, Kenya, Rwanda, Sudan, South Sudan, Chad, Tanzania, Uganda"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DR-1027449-15",
+      "bbox": [
+        -95.161,
+        18.296,
+        -95.161,
+        18.296
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.161,
+          18.296
+        ]
+      },
+      "properties": {
+        "eventtype": "DR",
+        "name": "Drought in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
+        "eventid": 1027449,
+        "episodeid": 15,
+        "fromdate": "2026-04-21T00:00:00",
+        "todate": "2026-11-25T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DR-1018332-28",
+      "bbox": [
+        14.216,
+        47.431,
+        14.216,
+        47.431
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.216,
+          47.431
+        ]
+      },
+      "properties": {
+        "eventtype": "DR",
+        "name": "Drought in Albania, Austria, Bosnia  and  Herzegovina, Belgium, Bulgaria, Belarus, Switzerland, Czech Republic, Germany, Denmark, Spain, France, Croatia, Hungary, Ireland, Italy, Liechtenstein, Luxembourg, Montenegro, Poland, Romania, Serbia, Sweden, Slovenia, Slovakia, Ukraine, ",
+        "eventid": 1018332,
+        "episodeid": 28,
+        "fromdate": "2025-12-21T00:00:00",
+        "todate": "2026-11-25T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Albania, Austria, Bosnia & Herzegovina, Belgium, Bulgaria, Belarus, Switzerland, Czech Republic, Germany, Denmark, Spain, France, Croatia, Hungary, Ireland, Italy, Liechtenstein, Luxembourg, Montenegro, Poland, Romania, Serbia, Sweden, Slovenia, Slovakia, Ukraine, "
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001346-10",
+      "bbox": [
+        80.2,
+        15.8,
+        80.2,
+        15.8
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2,
+          15.8
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone MURASU-26",
+        "eventid": 1001346,
+        "episodeid": 10,
+        "fromdate": "2026-11-01T00:00:00",
+        "todate": "2026-11-03T06:00:00",
+        "alertlevel": "Red",
+        "country": "India"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001345-10",
+      "bbox": [
+        81.8,
+        16.4,
+        81.8,
+        16.4
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          81.8,
+          16.4
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone ARNAB-26",
+        "eventid": 1001345,
+        "episodeid": 10,
+        "fromdate": "2026-10-26T00:00:00",
+        "todate": "2026-10-28T06:00:00",
+        "alertlevel": "Red",
+        "country": "India"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001338-46",
+      "bbox": [
+        127.4,
+        31.2,
+        127.4,
+        31.2
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.4,
+          31.2
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone CHAMPI-26",
+        "eventid": 1001338,
+        "episodeid": 46,
+        "fromdate": "2026-10-14T12:00:00",
+        "todate": "2026-10-25T18:00:00",
+        "alertlevel": "Red",
+        "country": "Philippines, Guam, Northern Mariana Islands, Japan, China, South Korea"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1573141-1741837",
+      "bbox": [
+        93.7797,
+        32.3805,
+        93.7797,
+        32.3805
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.7797,
+          32.3805
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in China",
+        "eventid": 1573141,
+        "episodeid": 1741837,
+        "fromdate": "2026-10-22T14:33:40",
+        "todate": "2026-10-22T14:33:40",
+        "alertlevel": "Orange",
+        "country": "China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001335-38",
+      "bbox": [
+        -110.3,
+        21.5,
+        -110.3,
+        21.5
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -110.3,
+          21.5
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone SIMON-26",
+        "eventid": 1001335,
+        "episodeid": 38,
+        "fromdate": "2026-10-07T15:00:00",
+        "todate": "2026-10-16T21:00:00",
+        "alertlevel": "Orange",
+        "country": "México"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001334-20",
+      "bbox": [
+        -84.0,
+        37.5,
+        -84.0,
+        37.5
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.0,
+          37.5
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone ISAIAS-26",
+        "eventid": 1001334,
+        "episodeid": 20,
+        "fromdate": "2026-10-06T21:00:00",
+        "todate": "2026-10-11T15:00:00",
+        "alertlevel": "Orange",
+        "country": "United States"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VO-1000152-1",
+      "bbox": [
+        123.132,
+        10.412,
+        123.132,
+        10.412
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.132,
+          10.412
+        ]
+      },
+      "properties": {
+        "eventtype": "VO",
+        "name": "Eruption  Kanlaon",
+        "eventid": 1000152,
+        "episodeid": 1,
+        "fromdate": "2026-10-10T05:58:00",
+        "todate": "2026-10-10T05:58:00",
+        "alertlevel": "Orange",
+        "country": "Philippines"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1570339-1738684",
+      "bbox": [
+        -80.769,
+        7.5868,
+        -80.769,
+        7.5868
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.769,
+          7.5868
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Panama",
+        "eventid": 1570339,
+        "episodeid": 1738684,
+        "fromdate": "2026-10-09T17:56:06",
+        "todate": "2026-10-09T17:56:06",
+        "alertlevel": "Orange",
+        "country": "Panama"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VO-1000151-1",
+      "bbox": [
+        120.9975,
+        14.0106,
+        120.9975,
+        14.0106
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.9975,
+          14.0106
+        ]
+      },
+      "properties": {
+        "eventtype": "VO",
+        "name": "Eruption  Taal",
+        "eventid": 1000151,
+        "episodeid": 1,
+        "fromdate": "2026-10-08T10:29:00",
+        "todate": "2026-10-08T10:29:00",
+        "alertlevel": "Orange",
+        "country": "Philippines"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1570077-1738390",
+      "bbox": [
+        168.1889,
+        -15.5411,
+        168.1889,
+        -15.5411
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.1889,
+          -15.5411
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Vanuatu",
+        "eventid": 1570077,
+        "episodeid": 1738390,
+        "fromdate": "2026-10-08T09:00:07",
+        "todate": "2026-10-08T09:00:07",
+        "alertlevel": "Orange",
+        "country": "Vanuatu"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1104121-22",
+      "bbox": [
+        78.6099,
+        11.3324,
+        78.6099,
+        11.3324
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.6099,
+          11.3324
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in India",
+        "eventid": 1104121,
+        "episodeid": 22,
+        "fromdate": "2026-08-09T01:00:00",
+        "todate": "2026-10-07T01:00:00",
+        "alertlevel": "Orange",
+        "country": "India"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001325-38",
+      "bbox": [
+        -108.0,
+        30.5,
+        -108.0,
+        30.5
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -108.0,
+          30.5
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone POLO-26",
+        "eventid": 1001325,
+        "episodeid": 38,
+        "fromdate": "2026-09-21T03:00:00",
+        "todate": "2026-09-30T03:00:00",
+        "alertlevel": "Red",
+        "country": "Mexico"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DR-1027465-9",
+      "bbox": [
+        32.075,
+        -1.214,
+        32.075,
+        -1.214
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.075,
+          -1.214
+        ]
+      },
+      "properties": {
+        "eventtype": "DR",
+        "name": "Drought in Burundi, Democratic Republic of Congo, Kenya, Rwanda, Tanzania, Uganda",
+        "eventid": 1027465,
+        "episodeid": 9,
+        "fromdate": "2026-05-21T00:00:00",
+        "todate": "2026-09-30T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Burundi, Democratic Republic of Congo, Kenya, Rwanda, Tanzania, Uganda"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1104081-20",
+      "bbox": [
+        108.4812,
+        31.2958,
+        108.4812,
+        31.2958
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.4812,
+          31.2958
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in China",
+        "eventid": 1104081,
+        "episodeid": 20,
+        "fromdate": "2026-07-31T01:00:00",
+        "todate": "2026-09-27T01:00:00",
+        "alertlevel": "Orange",
+        "country": "China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001326-6",
+      "bbox": [
+        83.7,
+        18.1,
+        83.7,
+        18.1
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.7,
+          18.1
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone ONE-26",
+        "eventid": 1001326,
+        "episodeid": 6,
+        "fromdate": "2026-09-22T18:00:00",
+        "todate": "2026-09-24T00:00:00",
+        "alertlevel": "Orange",
+        "country": "India"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VO-1000148-2",
+      "bbox": [
+        105.4233,
+        -6.1009,
+        105.4233,
+        -6.1009
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.4233,
+          -6.1009
+        ]
+      },
+      "properties": {
+        "eventtype": "VO",
+        "name": "Eruption  Krakatau",
+        "eventid": 1000148,
+        "episodeid": 2,
+        "fromdate": "2026-09-04T21:00:00",
+        "todate": "2026-09-05T14:30:00",
+        "alertlevel": "Orange",
+        "country": "Indonesia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001305-47",
+      "bbox": [
+        117.4,
+        23.8,
+        117.4,
+        23.8
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.4,
+          23.8
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone SAUDEL-26",
+        "eventid": 1001305,
+        "episodeid": 47,
+        "fromdate": "2026-08-18T12:00:00",
+        "todate": "2026-09-03T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Japan, China, Northern Mariana Islands"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1104124-1",
+      "bbox": [
+        85.3649,
+        27.2953,
+        85.3649,
+        27.2953
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.3649,
+          27.2953
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in Nepal",
+        "eventid": 1104124,
+        "episodeid": 1,
+        "fromdate": "2026-08-26T01:00:00",
+        "todate": "2026-09-01T14:00:00",
+        "alertlevel": "Red",
+        "country": "Nepal"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1562260-1729706",
+      "bbox": [
+        105.229,
+        29.2752,
+        105.229,
+        29.2752
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.229,
+          29.2752
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in China",
+        "eventid": 1562260,
+        "episodeid": 1729706,
+        "fromdate": "2026-08-28T05:13:35",
+        "todate": "2026-08-28T05:13:35",
+        "alertlevel": "Orange",
+        "country": "China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1104123-4",
+      "bbox": [
+        117.0123,
+        25.0767,
+        117.0123,
+        25.0767
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0123,
+          25.0767
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in China",
+        "eventid": 1104123,
+        "episodeid": 4,
+        "fromdate": "2026-08-22T01:00:00",
+        "todate": "2026-08-26T01:00:00",
+        "alertlevel": "Orange",
+        "country": "China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1030252-40",
+      "bbox": [
+        21.1671,
+        44.8678,
+        21.1671,
+        44.8678
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.1671,
+          44.8678
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Serbia",
+        "eventid": 1030252,
+        "episodeid": 40,
+        "fromdate": "2026-08-05T00:00:00",
+        "todate": "2026-08-25T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Serbia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1030534-5",
+      "bbox": [
+        6.0772,
+        50.5262,
+        6.0772,
+        50.5262
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.0772,
+          50.5262
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Belgium",
+        "eventid": 1030534,
+        "episodeid": 5,
+        "fromdate": "2026-08-14T00:00:00",
+        "todate": "2026-08-17T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Belgium"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1030410-23",
+      "bbox": [
+        -0.7181,
+        42.4725,
+        -0.7181,
+        42.4725
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7181,
+          42.4725
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Spain",
+        "eventid": 1030410,
+        "episodeid": 23,
+        "fromdate": "2026-08-10T00:00:00",
+        "todate": "2026-08-17T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Spain"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1558059-1725109",
+      "bbox": [
+        121.3517,
+        -8.3101,
+        121.3517,
+        -8.3101
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3517,
+          -8.3101
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Indonesia",
+        "eventid": 1558059,
+        "episodeid": 1725109,
+        "fromdate": "2026-08-14T21:58:21",
+        "todate": "2026-08-14T21:58:21",
+        "alertlevel": "Red",
+        "country": "Indonesia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1557236-1724218",
+      "bbox": [
+        -76.2422,
+        4.8436,
+        -76.2422,
+        4.8436
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.2422,
+          4.8436
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Colombia",
+        "eventid": 1557236,
+        "episodeid": 1724218,
+        "fromdate": "2026-08-10T12:34:28",
+        "todate": "2026-08-10T12:34:28",
+        "alertlevel": "Red",
+        "country": "Colombia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001297-55",
+      "bbox": [
+        120.6,
+        27.9,
+        120.6,
+        27.9
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.6,
+          27.9
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone DOLPHIN-26",
+        "eventid": 1001297,
+        "episodeid": 55,
+        "fromdate": "2026-07-27T00:00:00",
+        "todate": "2026-08-09T12:00:00",
+        "alertlevel": "Orange",
+        "country": "Marshall Islands, Japan, China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1556215-1723078",
+      "bbox": [
+        125.276,
+        5.1812,
+        125.276,
+        5.1812
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.276,
+          5.1812
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Philippines",
+        "eventid": 1556215,
+        "episodeid": 1723078,
+        "fromdate": "2026-08-05T04:14:06",
+        "todate": "2026-08-05T04:14:06",
+        "alertlevel": "Orange",
+        "country": "Philippines"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029987-18",
+      "bbox": [
+        23.2591,
+        38.122,
+        23.2591,
+        38.122
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.2591,
+          38.122
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Greece",
+        "eventid": 1029987,
+        "episodeid": 18,
+        "fromdate": "2026-07-31T00:00:00",
+        "todate": "2026-08-05T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Greece"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029958-4",
+      "bbox": [
+        24.4625,
+        35.1684,
+        24.4625,
+        35.1684
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.4625,
+          35.1684
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Greece",
+        "eventid": 1029958,
+        "episodeid": 4,
+        "fromdate": "2026-07-30T00:00:00",
+        "todate": "2026-08-01T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Greece"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029628-32",
+      "bbox": [
+        -1.0329,
+        44.8463,
+        -1.0329,
+        44.8463
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.0329,
+          44.8463
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in France",
+        "eventid": 1029628,
+        "episodeid": 32,
+        "fromdate": "2026-07-22T00:00:00",
+        "todate": "2026-08-01T00:00:00",
+        "alertlevel": "Red",
+        "country": "France"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1104051-4",
+      "bbox": [
+        110.9725,
+        30.8276,
+        110.9725,
+        30.8276
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.9725,
+          30.8276
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in China",
+        "eventid": 1104051,
+        "episodeid": 4,
+        "fromdate": "2026-07-25T01:00:00",
+        "todate": "2026-07-31T01:00:00",
+        "alertlevel": "Red",
+        "country": "China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029794-15",
+      "bbox": [
+        -0.2541,
+        39.8863,
+        -0.2541,
+        39.8863
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2541,
+          39.8863
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Spain",
+        "eventid": 1029794,
+        "episodeid": 15,
+        "fromdate": "2026-07-25T00:00:00",
+        "todate": "2026-07-30T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Spain"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029643-22",
+      "bbox": [
+        -4.5405,
+        40.3594,
+        -4.5405,
+        40.3594
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.5405,
+          40.3594
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Spain",
+        "eventid": 1029643,
+        "episodeid": 22,
+        "fromdate": "2026-07-22T00:00:00",
+        "todate": "2026-07-30T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Spain"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029649-11",
+      "bbox": [
+        8.5428,
+        36.261,
+        8.5428,
+        36.261
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.5428,
+          36.261
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Tunisia",
+        "eventid": 1029649,
+        "episodeid": 11,
+        "fromdate": "2026-07-21T00:00:00",
+        "todate": "2026-07-29T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1554552-1721238",
+      "bbox": [
+        130.7217,
+        32.6817,
+        130.7217,
+        32.6817
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.7217,
+          32.6817
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Japan",
+        "eventid": 1554552,
+        "episodeid": 1721238,
+        "fromdate": "2026-07-28T07:27:15",
+        "todate": "2026-07-28T07:27:15",
+        "alertlevel": "Orange",
+        "country": "Japan"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1554510-1721184",
+      "bbox": [
+        99.5198,
+        35.3685,
+        99.5198,
+        35.3685
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.5198,
+          35.3685
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in China",
+        "eventid": 1554510,
+        "episodeid": 1721184,
+        "fromdate": "2026-07-28T03:16:08",
+        "todate": "2026-07-28T03:16:08",
+        "alertlevel": "Orange",
+        "country": "China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001294-13",
+      "bbox": [
+        114.5,
+        22.9,
+        114.5,
+        22.9
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.5,
+          22.9
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone NOUL-26",
+        "eventid": 1001294,
+        "episodeid": 13,
+        "fromdate": "2026-07-23T06:00:00",
+        "todate": "2026-07-26T00:00:00",
+        "alertlevel": "Orange",
+        "country": "China, Philippines"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029540-9",
+      "bbox": [
+        -3.0589,
+        41.1147,
+        -3.0589,
+        41.1147
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.0589,
+          41.1147
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Spain",
+        "eventid": 1029540,
+        "episodeid": 9,
+        "fromdate": "2026-07-18T00:00:00",
+        "todate": "2026-07-25T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Spain"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1552752-1719805",
+      "bbox": [
+        -75.3034,
+        -12.1036,
+        -75.3034,
+        -12.1036
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.3034,
+          -12.1036
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Peru",
+        "eventid": 1552752,
+        "episodeid": 1719805,
+        "fromdate": "2026-07-19T02:24:35",
+        "todate": "2026-07-19T02:24:35",
+        "alertlevel": "Orange",
+        "country": "Peru"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VO-1000144-1",
+      "bbox": [
+        123.685,
+        13.257,
+        123.685,
+        13.257
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.685,
+          13.257
+        ]
+      },
+      "properties": {
+        "eventtype": "VO",
+        "name": "Eruption  Mayon",
+        "eventid": 1000144,
+        "episodeid": 1,
+        "fromdate": "2026-07-16T01:59:00",
+        "todate": "2026-07-16T01:59:00",
+        "alertlevel": "Orange",
+        "country": "Philippines"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1103933-18",
+      "bbox": [
+        103.2791,
+        35.7003,
+        103.2791,
+        35.7003
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.2791,
+          35.7003
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in China",
+        "eventid": 1103933,
+        "episodeid": 18,
+        "fromdate": "2026-06-06T01:00:00",
+        "todate": "2026-07-14T01:00:00",
+        "alertlevel": "Orange",
+        "country": "China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029489-3",
+      "bbox": [
+        2.5494,
+        48.375,
+        2.5494,
+        48.375
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.5494,
+          48.375
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in France",
+        "eventid": 1029489,
+        "episodeid": 3,
+        "fromdate": "2026-07-12T00:00:00",
+        "todate": "2026-07-14T00:00:00",
+        "alertlevel": "Orange",
+        "country": "France"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001279-44",
+      "bbox": [
+        120.4,
+        28.7,
+        120.4,
+        28.7
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.4,
+          28.7
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone BAVI-26",
+        "eventid": 1001279,
+        "episodeid": 44,
+        "fromdate": "2026-07-01T00:00:00",
+        "todate": "2026-07-11T18:00:00",
+        "alertlevel": "Red",
+        "country": "Guam, Northern Mariana Islands, Japan, Taiwan, China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029448-4",
+      "bbox": [
+        -2.0012,
+        37.1805,
+        -2.0012,
+        37.1805
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.0012,
+          37.1805
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Spain",
+        "eventid": 1029448,
+        "episodeid": 4,
+        "fromdate": "2026-07-09T00:00:00",
+        "todate": "2026-07-11T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Spain"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029331-7",
+      "bbox": [
+        2.5677,
+        42.6724,
+        2.5677,
+        42.6724
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.5677,
+          42.6724
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in France",
+        "eventid": 1029331,
+        "episodeid": 7,
+        "fromdate": "2026-07-04T00:00:00",
+        "todate": "2026-07-08T00:00:00",
+        "alertlevel": "Orange",
+        "country": "France"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1029260-11",
+      "bbox": [
+        -8.2824,
+        40.6204,
+        -8.2824,
+        40.6204
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.2824,
+          40.6204
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Portugal",
+        "eventid": 1029260,
+        "episodeid": 11,
+        "fromdate": "2026-07-02T00:00:00",
+        "todate": "2026-07-08T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Portugal"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001281-13",
+      "bbox": [
+        107.9,
+        21.6,
+        107.9,
+        21.6
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.9,
+          21.6
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone MAYSAK-26",
+        "eventid": 1001281,
+        "episodeid": 13,
+        "fromdate": "2026-07-01T18:00:00",
+        "todate": "2026-07-04T18:00:00",
+        "alertlevel": "Orange",
+        "country": "Viet Nam, China, Laos"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1548668-1714645",
+      "bbox": [
+        125.1965,
+        5.2392,
+        125.1965,
+        5.2392
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.1965,
+          5.2392
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Philippines",
+        "eventid": 1548668,
+        "episodeid": 1714645,
+        "fromdate": "2026-06-26T11:34:41",
+        "todate": "2026-06-26T11:34:41",
+        "alertlevel": "Orange",
+        "country": "Philippines"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1548377-1714328",
+      "bbox": [
+        -68.5139,
+        10.453,
+        -68.5139,
+        10.453
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.5139,
+          10.453
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Venezuela",
+        "eventid": 1548377,
+        "episodeid": 1714328,
+        "fromdate": "2026-06-24T22:05:12",
+        "todate": "2026-06-24T22:05:12",
+        "alertlevel": "Red",
+        "country": "Venezuela"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1548473-1714423",
+      "bbox": [
+        -68.5277,
+        10.436,
+        -68.5277,
+        10.436
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.5277,
+          10.436
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Venezuela",
+        "eventid": 1548473,
+        "episodeid": 1714423,
+        "fromdate": "2026-06-24T22:04:32",
+        "todate": "2026-06-24T22:04:32",
+        "alertlevel": "Red",
+        "country": "Venezuela"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1546719-1712478",
+      "bbox": [
+        95.4028,
+        37.8888,
+        95.4028,
+        37.8888
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.4028,
+          37.8888
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in China",
+        "eventid": 1546719,
+        "episodeid": 1712478,
+        "fromdate": "2026-06-16T09:06:55",
+        "todate": "2026-06-16T09:06:55",
+        "alertlevel": "Orange",
+        "country": "China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1546617-1712368",
+      "bbox": [
+        120.2301,
+        -1.1312,
+        120.2301,
+        -1.1312
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.2301,
+          -1.1312
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Indonesia",
+        "eventid": 1546617,
+        "episodeid": 1712368,
+        "fromdate": "2026-06-16T03:27:44",
+        "todate": "2026-06-16T03:27:44",
+        "alertlevel": "Orange",
+        "country": "Indonesia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1544720-1710268",
+      "bbox": [
+        125.0469,
+        5.5918,
+        125.0469,
+        5.5918
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.0469,
+          5.5918
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Philippines",
+        "eventid": 1544720,
+        "episodeid": 1710268,
+        "fromdate": "2026-06-07T23:37:40",
+        "todate": "2026-06-07T23:37:40",
+        "alertlevel": "Orange",
+        "country": "Philippines"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1541314-1706481",
+      "bbox": [
+        109.2073,
+        24.4799,
+        109.2073,
+        24.4799
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.2073,
+          24.4799
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in China",
+        "eventid": 1541314,
+        "episodeid": 1706481,
+        "fromdate": "2026-05-18T13:44:26",
+        "todate": "2026-05-18T13:44:26",
+        "alertlevel": "Orange",
+        "country": "China"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VO-1000140-1",
+      "bbox": [
+        127.8783,
+        1.6992,
+        127.8783,
+        1.6992
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.8783,
+          1.6992
+        ]
+      },
+      "properties": {
+        "eventtype": "VO",
+        "name": "Eruption  Dukono",
+        "eventid": 1000140,
+        "episodeid": 1,
+        "fromdate": "2026-05-08T09:10:00",
+        "todate": "2026-05-08T09:10:00",
+        "alertlevel": "Orange",
+        "country": "Indonesia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1536386-1701063",
+      "bbox": [
+        143.0462,
+        39.9532,
+        143.0462,
+        39.9532
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          143.0462,
+          39.9532
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Japan",
+        "eventid": 1536386,
+        "episodeid": 1701063,
+        "fromdate": "2026-04-20T07:53:00",
+        "todate": "2026-04-20T07:53:00",
+        "alertlevel": "Orange",
+        "country": "Japan"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DR-1018327-13",
+      "bbox": [
+        -60.785,
+        -34.19,
+        -60.785,
+        -34.19
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.785,
+          -34.19
+        ]
+      },
+      "properties": {
+        "eventtype": "DR",
+        "name": "Drought in Argentina, Uruguay",
+        "eventid": 1018327,
+        "episodeid": 13,
+        "fromdate": "2025-11-21T00:00:00",
+        "todate": "2026-04-20T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Argentina, Uruguay"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001270-44",
+      "bbox": [
+        156.1,
+        28.7,
+        156.1,
+        28.7
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          156.1,
+          28.7
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone SINLAKU-26",
+        "eventid": 1001270,
+        "episodeid": 44,
+        "fromdate": "2026-04-09T00:00:00",
+        "todate": "2026-04-19T18:00:00",
+        "alertlevel": "Red",
+        "country": "Northern Mariana Islands, Guam"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1103815-1",
+      "bbox": [
+        63.9466,
+        32.1032,
+        63.9466,
+        32.1032
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          63.9466,
+          32.1032
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in Afghanistan",
+        "eventid": 1103815,
+        "episodeid": 1,
+        "fromdate": "2026-03-25T01:00:00",
+        "todate": "2026-04-14T01:00:00",
+        "alertlevel": "Orange",
+        "country": "Afghanistan"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1103757-25",
+      "bbox": [
+        -70.5265,
+        -9.0479,
+        -70.5265,
+        -9.0479
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.5265,
+          -9.0479
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in Brazil",
+        "eventid": 1103757,
+        "episodeid": 25,
+        "fromdate": "2026-02-03T01:00:00",
+        "todate": "2026-03-31T01:00:00",
+        "alertlevel": "Orange",
+        "country": "Brazil"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DR-1017863-32",
+      "bbox": [
+        43.899,
+        2.053,
+        43.899,
+        2.053
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.899,
+          2.053
+        ]
+      },
+      "properties": {
+        "eventtype": "DR",
+        "name": "Drought in Kenya, Somalia",
+        "eventid": 1017863,
+        "episodeid": 32,
+        "fromdate": "2025-05-21T00:00:00",
+        "todate": "2026-03-30T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Kenya, Somalia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VO-1000138-1",
+      "bbox": [
+        123.132,
+        10.412,
+        123.132,
+        10.412
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.132,
+          10.412
+        ]
+      },
+      "properties": {
+        "eventtype": "VO",
+        "name": "Eruption  Kanlaon",
+        "eventid": 1000138,
+        "episodeid": 1,
+        "fromdate": "2026-03-15T10:54:00",
+        "todate": "2026-03-15T10:54:00",
+        "alertlevel": "Orange",
+        "country": "Philippines"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1103798-1",
+      "bbox": [
+        37.2621,
+        6.1701,
+        37.2621,
+        6.1701
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.2621,
+          6.1701
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in Ethiopia",
+        "eventid": 1103798,
+        "episodeid": 1,
+        "fromdate": "2026-03-09T01:00:00",
+        "todate": "2026-03-11T01:00:00",
+        "alertlevel": "Orange",
+        "country": "Ethiopia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1103784-6",
+      "bbox": [
+        28.7062,
+        -0.5646,
+        28.7062,
+        -0.5646
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.7062,
+          -0.5646
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in Democratic Republic of Congo",
+        "eventid": 1103784,
+        "episodeid": 6,
+        "fromdate": "2026-02-11T01:00:00",
+        "todate": "2026-03-05T01:00:00",
+        "alertlevel": "Orange",
+        "country": "Democratic Republic of Congo"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EQ-1526507-1690089",
+      "bbox": [
+        89.1394,
+        22.4513,
+        89.1394,
+        22.4513
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          89.1394,
+          22.4513
+        ]
+      },
+      "properties": {
+        "eventtype": "EQ",
+        "name": "Earthquake in Bangladesh",
+        "eventid": 1526507,
+        "episodeid": 1690089,
+        "fromdate": "2026-02-27T07:52:24",
+        "todate": "2026-02-27T07:52:24",
+        "alertlevel": "Orange",
+        "country": "Bangladesh"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001256-47",
+      "bbox": [
+        41.6,
+        -35.63,
+        41.6,
+        -35.63
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6,
+          -35.63
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone GEZANI-26",
+        "eventid": 1001256,
+        "episodeid": 47,
+        "fromdate": "2026-02-06T00:00:00",
+        "todate": "2026-02-18T12:00:00",
+        "alertlevel": "Red",
+        "country": "Madagascar, Mozambique"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TC-1001254-24",
+      "bbox": [
+        54.85,
+        -23.41,
+        54.85,
+        -23.41
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          54.85,
+          -23.41
+        ]
+      },
+      "properties": {
+        "eventtype": "TC",
+        "name": "Tropical Cyclone FYTIA-26",
+        "eventid": 1001254,
+        "episodeid": 24,
+        "fromdate": "2026-01-29T12:00:00",
+        "todate": "2026-02-04T06:00:00",
+        "alertlevel": "Orange",
+        "country": "Madagascar"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1103694-1",
+      "bbox": [
+        34.7383,
+        -20.1562,
+        34.7383,
+        -20.1562
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.7383,
+          -20.1562
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in Mozambique",
+        "eventid": 1103694,
+        "episodeid": 1,
+        "fromdate": "2025-12-22T01:00:00",
+        "todate": "2026-01-26T01:00:00",
+        "alertlevel": "Orange",
+        "country": "Mozambique"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WF-1027016-19",
+      "bbox": [
+        -72.9302,
+        -36.7946,
+        -72.9302,
+        -36.7946
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.9302,
+          -36.7946
+        ]
+      },
+      "properties": {
+        "eventtype": "WF",
+        "name": "Forest fires in Chile",
+        "eventid": 1027016,
+        "episodeid": 19,
+        "fromdate": "2026-01-17T00:00:00",
+        "todate": "2026-01-25T00:00:00",
+        "alertlevel": "Orange",
+        "country": "Chile"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1103735-1",
+      "bbox": [
+        29.3959,
+        -23.4735,
+        29.3959,
+        -23.4735
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.3959,
+          -23.4735
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in Mozambique, South Africa, Zimbabwe",
+        "eventid": 1103735,
+        "episodeid": 1,
+        "fromdate": "2026-01-19T12:00:00",
+        "todate": "2026-01-19T12:00:00",
+        "alertlevel": "Orange",
+        "country": "Mozambique, South Africa, Zimbabwe"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1103633-19",
+      "bbox": [
+        117.1462,
+        -8.7893,
+        117.1462,
+        -8.7893
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1462,
+          -8.7893
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in Indonesia",
+        "eventid": 1103633,
+        "episodeid": 19,
+        "fromdate": "2025-11-17T01:00:00",
+        "todate": "2026-01-03T01:00:00",
+        "alertlevel": "Orange",
+        "country": "Indonesia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FL-1103663-1",
+      "bbox": [
+        100.5684,
+        13.8284,
+        100.5684,
+        13.8284
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.5684,
+          13.8284
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "name": "Flood in Malaysia, Thailand",
+        "eventid": 1103663,
+        "episodeid": 1,
+        "fromdate": "2025-12-12T13:00:00",
+        "todate": "2025-12-12T13:00:00",
+        "alertlevel": "Orange",
+        "country": "Malaysia, Thailand"
+      }
+    }
+  ]
+}

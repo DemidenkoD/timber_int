@@ -1,0 +1,130 @@
+name: timber-intelligence
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-timber}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-timber}
+      POSTGRES_DB: ${POSTGRES_DB:-timber}
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - max_connections=25
+      - -c
+      - work_mem=8MB
+      - -c
+      - effective_cache_size=768MB
+    ports:
+      # Localhost only, for `make test` / Alembic from the host.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-timber} -d ${POSTGRES_DB:-timber}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    shm_size: 128mb
+    mem_limit: 768m
+    cpus: 0.40
+    restart: unless-stopped
+    logging: *default-logging
+
+  api:
+    build: ./src/backend
+    env_file: ${ENV_FILE:-.env}
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-timber}:${POSTGRES_PASSWORD:-timber}@db:5432/${POSTGRES_DB:-timber}
+      STORAGE_PATH: /data/storage
+      FIXTURES_DIR: /fixtures
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/live', timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    volumes:
+      - storage:/data/storage
+      - ./src/fixtures:/fixtures:ro
+    mem_limit: 640m
+    cpus: 0.80
+    init: true
+    restart: unless-stopped
+    logging: *default-logging
+
+  worker:
+    build: ./src/backend
+    command: ["python", "-m", "app.worker.main"]
+    # The image-level healthcheck probes the API port, which this process does
+    # not serve; it made the worker permanently "unhealthy" while its jobs ran.
+    # Liveness here means the scheduler process is still the container's PID 1.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys;sys.exit(0 if b'app.worker.main' in open('/proc/1/cmdline','rb').read() else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    env_file: ${ENV_FILE:-.env}
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-timber}:${POSTGRES_PASSWORD:-timber}@db:5432/${POSTGRES_DB:-timber}
+      STORAGE_PATH: /data/storage
+      FIXTURES_DIR: /fixtures
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - storage:/data/storage
+      - ./src/fixtures:/fixtures:ro
+    mem_limit: 512m
+    cpus: 0.65
+    init: true
+    restart: unless-stopped
+    logging: *default-logging
+
+  web:
+    build: ./src/frontend
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    mem_limit: 64m
+    cpus: 0.10
+    restart: unless-stopped
+    logging: *default-logging
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    mem_limit: 96m
+    cpus: 0.05
+    restart: unless-stopped
+    logging: *default-logging
+
+volumes:
+  pgdata:
+  storage:

@@ -1,0 +1,32 @@
+[
+  {
+    "username": "demo-sam-amz",
+    "display_name": "Amazon Basin Demo Specialist",
+    "roles": ["SPECIALIST"],
+    "region_code": "SAM-AMZ"
+  },
+  {
+    "username": "demo-lat-gulf",
+    "display_name": "Gulf of Mexico Demo Specialist",
+    "roles": ["SPECIALIST"],
+    "region_code": "LAT-GULF"
+  },
+  {
+    "username": "demo-ind-wgh",
+    "display_name": "Western Ghats Demo Specialist",
+    "roles": ["SPECIALIST"],
+    "region_code": "IND-WGH"
+  },
+  {
+    "username": "demo-chn-yun",
+    "display_name": "Yunnan Demo Specialist",
+    "roles": ["SPECIALIST"],
+    "region_code": "CHN-YUN"
+  },
+  {
+    "username": "demo-sea-isl",
+    "display_name": "Southeast Asia Demo Specialist",
+    "roles": ["SPECIALIST"],
+    "region_code": "SEA-ISL"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "_fixture": {
+    "source": "INMET /avisos/ativos",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-07T00:00:00Z",
+    "synthetic": true,
+    "label": "SYNTHETIC OFFICIAL-GRADE",
+    "notes": "Shape recorded from public API docs; values synthetic. No live provider data was used. Two active/polygon records plus one future/expired record; one record deliberately lacks a polygon.",
+    "attribution": "INMET — Instituto Nacional de Meteorologia (Brazil)"
+  },
+  "payload": "{\"hoje\": [{\"id\": 90001, \"id_aviso\": 90001, \"id_sequencia\": 1, \"id_condicao_severa\": 38, \"codigo\": \"urn:oid:2.49.0.0.76.0.2026.90001.1\", \"referencia\": null, \"data_inicio\": \"2026-12-06T00:00:00.000Z\", \"hora_inicio\": \"00:01\", \"data_fim\": \"2026-12-06T00:00:00.000Z\", \"hora_fim\": \"23:59\", \"poligono\": \"{\\\"type\\\": \\\"Polygon\\\", \\\"coordinates\\\": [[[-62.0, -3.0], [-61.0, -3.0], [-61.0, -2.0], [-62.0, -2.0], [-62.0, -3.0]]]}\", \"encerrado\": false, \"alterado\": false, \"descricao\": \"Tempestade\", \"severidade\": \"Perigo Potencial\", \"aviso_cor\": \"#FFFE00\", \"riscos\": [\"Chuva entre 20 e 30 mm/h e ventos intensos sintéticos.\"], \"instrucoes\": [\"Evite áreas abertas durante as rajadas.\"], \"estados\": \"Amazonas, Pará\"}, {\"id\": 90002, \"id_aviso\": 90002, \"id_sequencia\": 1, \"codigo\": \"urn:oid:2.49.0.0.76.0.2026.90002.1\", \"referencia\": \"urn:oid:2.49.0.0.76.0.2026.90002.0\", \"data_inicio\": \"2026-12-06T00:00:00.000Z\", \"hora_inicio\": \"00:01\", \"data_fim\": \"2026-12-06T00:00:00.000Z\", \"hora_fim\": \"23:59\", \"poligono\": null, \"encerrado\": false, \"alterado\": true, \"descricao\": \"Vendaval\", \"severidade\": \"Perigo\", \"aviso_cor\": \"#FFA500\", \"riscos\": [\"Ventos intensos sintéticos.\"], \"instrucoes\": [], \"estados\": \"Amazonas\"}], \"futuro\": [{\"id\": 90003, \"id_aviso\": 90003, \"id_sequencia\": 1, \"codigo\": \"urn:oid:2.49.0.0.76.0.2026.90003.1\", \"referencia\": null, \"data_inicio\": \"2026-12-07T00:00:00.000Z\", \"hora_inicio\": \"00:01\", \"data_fim\": \"2026-12-07T00:00:00.000Z\", \"hora_fim\": \"23:59\", \"poligono\": null, \"encerrado\": true, \"alterado\": false, \"descricao\": \"Chuvas Intensas\", \"severidade\": \"Grande Perigo\", \"aviso_cor\": \"#FF0000\", \"riscos\": [\"Chuva intensa sintética.\"], \"instrucoes\": [\"Siga as orientações da Defesa Civil.\"], \"estados\": \"Pará\"}]}"
+}

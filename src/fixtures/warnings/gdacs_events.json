@@ -1,0 +1,14 @@
+{
+  "_fixture": {
+    "source": "GDACS geteventlist SEARCH",
+    "mode": "REPLAY",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-07T00:00:00Z",
+    "synthetic": true,
+    "label": "SYNTHETIC DISASTER-OVERLAY",
+    "notes": "Shape recorded from public API docs; values synthetic. No live provider data was used. Polygon, degenerate point bbox (missing geometry) and valid bbox cases.",
+    "attribution": "GDACS — Global Disaster Alert and Coordination System"
+  },
+  "payload": "{\"type\": \"FeatureCollection\", \"features\": [{\"type\": \"Feature\", \"bbox\": [-60.0, -10.0, -58.0, -8.0], \"geometry\": {\"type\": \"Polygon\", \"coordinates\": [[[-60.0, -10.0], [-58.0, -10.0], [-58.0, -8.0], [-60.0, -8.0], [-60.0, -10.0]]]}, \"properties\": {\"eventtype\": \"TC\", \"eventid\": 900001, \"episodeid\": 1, \"eventname\": \"Synthetic Cyclone\", \"name\": \"Synthetic tropical cyclone\", \"description\": \"Synthetic cyclone description.\", \"htmldescription\": \"Synthetic cyclone description.\", \"alertlevel\": \"Orange\", \"fromdate\": \"2026-12-05T00:00:00\", \"todate\": \"2026-12-07T00:00:00\", \"country\": \"Synthetic Coast\", \"iso3\": \"XXX\", \"iscurrent\": true, \"url\": {\"report\": \"https://www.gdacs.org/report.aspx?eventid=900001\"}}}, {\"type\": \"Feature\", \"bbox\": [-70.0, 5.0, -70.0, 5.0], \"geometry\": {\"type\": \"Point\", \"coordinates\": [-70.0, 5.0]}, \"properties\": {\"eventtype\": \"FL\", \"eventid\": 900002, \"episodeid\": 2, \"eventname\": \"Synthetic Flood\", \"name\": \"Synthetic flood\", \"description\": \"Synthetic flood description.\", \"alertlevel\": \"Red\", \"fromdate\": \"2026-12-01T00:00:00\", \"todate\": \"2026-12-04T00:00:00\", \"country\": \"Synthetic Basin\", \"iso3\": \"YYY\", \"iscurrent\": false, \"url\": {\"report\": \"https://www.gdacs.org/report.aspx?eventid=900002\"}}}, {\"type\": \"Feature\", \"bbox\": [0.0, 0.0, 1.0, 1.0], \"geometry\": {\"type\": \"Point\", \"coordinates\": [0.5, 0.5]}, \"properties\": {\"eventtype\": \"EQ\", \"eventid\": 900003, \"episodeid\": 3, \"eventname\": \"Synthetic Earthquake\", \"name\": \"Synthetic earthquake\", \"description\": \"Synthetic earthquake description.\", \"alertlevel\": \"Green\", \"fromdate\": \"2026-12-05T00:00:00\", \"todate\": \"2026-12-10T00:00:00\", \"country\": \"Synthetic Ridge\", \"iso3\": \"ZZZ\", \"iscurrent\": true, \"url\": {\"report\": \"https://www.gdacs.org/report.aspx?eventid=900003\"}}}]}"
+}

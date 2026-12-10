@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Timber Intelligence">
+  <rect width="64" height="64" rx="14" fill="#0b1220"/>
+  <path d="M32 10 20.5 27h6L17 44h30L37.5 27h6L32 10Z" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M32 44v10M26 54h12" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

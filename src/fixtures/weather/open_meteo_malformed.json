@@ -1,0 +1,163 @@
+{
+  "_fixture": {
+    "open_meteo_protocol": true,
+    "label": "SYNTHETIC",
+    "source": "open-meteo",
+    "provider": "Open-Meteo",
+    "endpoint": "https://api.open-meteo.com/v1/forecast",
+    "mode": "LIVE",
+    "fetched_at": "2026-12-06T00:05:00Z",
+    "synthetic": true,
+    "notes": [
+      "Response shape recorded from the public Open-Meteo forecast API documentation; all values are synthetic.",
+      "Deliberately malformed: the first location has hourly.time as a string instead of a list, to exercise structured invalid_payload handling.",
+      "No personal data. Values are deterministic and must never be presented as live weather."
+    ],
+    "fixture_id": "open-meteo-protocol-malformed-v1",
+    "valid_from": "2026-12-06T00:00:00Z",
+    "valid_to": "2026-12-06T06:00:00Z"
+  },
+  "response": [
+    {
+      "latitude": -3.4653,
+      "longitude": -62.2159,
+      "generationtime_ms": 0.184,
+      "utc_offset_seconds": 0,
+      "timezone": "GMT",
+      "timezone_abbreviation": "GMT",
+      "elevation": 40.0,
+      "current_units": {
+        "time": "iso8601",
+        "interval": "seconds",
+        "temperature_2m": "\u00b0C",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "precipitation": "mm",
+        "weather_code": "wmo code"
+      },
+      "current": {
+        "time": "2026-12-06T00:00",
+        "interval": 900,
+        "temperature_2m": 26.1,
+        "wind_speed_10m": 8.2,
+        "wind_gusts_10m": 18.4,
+        "precipitation": 0.0,
+        "weather_code": 1
+      },
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "\u00b0C",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "precipitation": "mm",
+        "weather_code": "wmo code"
+      },
+      "hourly": {
+        "time": "not-a-list",
+        "temperature_2m": [
+          26.1,
+          25.8,
+          25.2,
+          24.9
+        ],
+        "wind_speed_10m": [
+          8.2,
+          7.9,
+          7.4,
+          7.1
+        ],
+        "wind_gusts_10m": [
+          18.4,
+          17.2,
+          16.8,
+          16.1
+        ],
+        "precipitation": [
+          0.0,
+          0.2,
+          null,
+          0.0
+        ],
+        "weather_code": [
+          1,
+          2,
+          null,
+          3
+        ]
+      }
+    },
+    {
+      "latitude": 1.5533,
+      "longitude": 110.3592,
+      "generationtime_ms": 0.179,
+      "utc_offset_seconds": 0,
+      "timezone": "GMT",
+      "timezone_abbreviation": "GMT",
+      "elevation": 25.0,
+      "current_units": {
+        "time": "iso8601",
+        "interval": "seconds",
+        "temperature_2m": "\u00b0C",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "precipitation": "mm",
+        "weather_code": "wmo code"
+      },
+      "current": {
+        "time": "2026-12-06T00:00",
+        "interval": 900,
+        "temperature_2m": 26.1,
+        "wind_speed_10m": 8.2,
+        "wind_gusts_10m": 18.4,
+        "precipitation": 0.0,
+        "weather_code": 1
+      },
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "\u00b0C",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "precipitation": "mm",
+        "weather_code": "wmo code"
+      },
+      "hourly": {
+        "time": [
+          "2026-12-06T00:00",
+          "2026-12-06T01:00",
+          "2026-12-06T02:00",
+          "2026-12-06T03:00"
+        ],
+        "temperature_2m": [
+          26.1,
+          25.8,
+          25.2,
+          24.9
+        ],
+        "wind_speed_10m": [
+          8.2,
+          7.9,
+          7.4,
+          7.1
+        ],
+        "wind_gusts_10m": [
+          18.4,
+          17.2,
+          16.8,
+          16.1
+        ],
+        "precipitation": [
+          0.0,
+          0.2,
+          null,
+          0.0
+        ],
+        "weather_code": [
+          1,
+          2,
+          null,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Never ship secrets or local state into an image.
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials/
+
+# Python caches and local virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+coverage.xml
+
+# Local data
+storage/
+data/
+*.sqlite
+*.db
+*.log
+
+# Docs / dev-only files
+tests/
+Dockerfile
+.dockerignore
