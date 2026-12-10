@@ -1,0 +1,119 @@
+1
+00:00:00,000 --> 00:00:06,727
+[1 / 6 · Map & Weather Alarms] Timber Intelligence Platform — deterministic weather alerts and lawful timber acquisition.
+
+2
+00:00:06,727 --> 00:00:10,730
+[1 / 6 · Map & Weather Alarms] Signing in as the Amazon Regional Specialist.
+
+3
+00:00:10,730 --> 00:00:18,123
+[1 / 6 · Map & Weather Alarms] The Amazon map displays official warning zones, internal weather alerts, and active cases.
+
+4
+00:00:18,123 --> 00:00:25,330
+[1 / 6 · Map & Weather Alarms] Selecting an active storm warning zooms the map and opens its full impact assessment.
+
+5
+00:00:25,330 --> 00:00:33,513
+[1 / 6 · Map & Weather Alarms] The inspector pairs warning geometry with candidate timber species and global stockpile targets.
+
+6
+00:00:33,513 --> 00:00:40,348
+[2 / 6 · Create Case] Opening Create case from the regional acquisition bar to launch a new salvage case.
+
+7
+00:00:40,348 --> 00:00:48,299
+[2 / 6 · Create Case] Adding Swietenia macrophylla (12 m³ expected) and a clear acquisition reason.
+
+8
+00:00:48,299 --> 00:00:57,782
+[2 / 6 · Create Case] Case AMZ-MAH-0105 is created in OPEN status. Opening the case workspace.
+
+9
+00:00:57,782 --> 00:01:06,847
+[3 / 6 · Assign Contractor] Case detail brings together priority scoring, species lines, contractor matching, and compliance.
+
+10
+00:01:06,847 --> 00:01:14,333
+[3 / 6 · Assign Contractor] The deterministic shortlist ranks approved regional contractors and explains any exclusions.
+
+11
+00:01:14,333 --> 00:01:19,497
+[3 / 6 · Assign Contractor] Assigning approved contractor #1 VerdeOrigen Ltda.
+
+12
+00:01:19,497 --> 00:01:27,726
+[3 / 6 · Assign Contractor] Logging contractor outreach — the server requires contact evidence before moving to IN_PROGRESS.
+
+13
+00:01:27,726 --> 00:01:35,258
+[4 / 6 · Compliance & Progress] Compliance is a hard gate: all core evidence items must pass before transport is allowed.
+
+14
+00:01:35,258 --> 00:01:40,004
+[4 / 6 · Compliance & Progress] The server computed PASSED on the core compliance checklist.
+
+15
+00:01:40,004 --> 00:01:44,239
+[4 / 6 · Compliance & Progress] Advancing the case from OPEN to IN_PROGRESS.
+
+16
+00:01:44,239 --> 00:01:53,769
+[4 / 6 · Compliance & Progress] Segregation of duties: the case owner cannot confirm transport — an independent manager must approve.
+
+17
+00:01:53,769 --> 00:02:00,326
+[5 / 6 · Transport Confirmation] Signing in as an independent Acquisition Manager to confirm transport.
+
+18
+00:02:00,326 --> 00:02:06,326
+[5 / 6 · Transport Confirmation] Recording purchase-order confirmation and moving the case to IN_TRANSPORT.
+
+19
+00:02:06,326 --> 00:02:16,970
+[5 / 6 · Transport Confirmation] Case AMZ-MAH-0105 is now IN_TRANSPORT — 12 m³ is counted as On the road globally.
+
+20
+00:02:16,970 --> 00:02:22,180
+[6 / 6 · Close & Global Stockpile] Switching to China to close an incoming IN_TRANSPORT shipment.
+
+21
+00:02:22,180 --> 00:02:32,777
+[6 / 6 · Close & Global Stockpile] Opening active transport case CHN-HUA-0080 (Dalbergia odorifera).
+
+22
+00:02:32,777 --> 00:02:38,081
+[6 / 6 · Close & Global Stockpile] Recording 3 m³ received and closing the case as finished.
+
+23
+00:02:38,081 --> 00:02:46,681
+[6 / 6 · Close & Global Stockpile] Case CHN-HUA-0080 is now CLOSED with SUCCESS outcome and immutable audit history.
+
+24
+00:02:46,681 --> 00:02:54,446
+[6 / 6 · Close & Global Stockpile] Opening Global reporting to verify how both cases updated the live Global Stockpile.
+
+25
+00:02:54,446 --> 00:03:04,997
+[6 / 6 · Close & Global Stockpile] Global stockpile tracks Desired, In stock, On the road, Potential, and remaining To acquire volume.
+
+26
+00:03:04,997 --> 00:03:13,876
+[6 / 6 · Close & Global Stockpile] Swietenia macrophylla now reflects 36 m³ On the road from confirmed transport cases.
+
+27
+00:03:13,876 --> 00:03:22,384
+[6 / 6 · Close & Global Stockpile] Dalbergia odorifera moved from On the road into In stock (3 m³) upon closure.
+
+28
+00:03:22,384 --> 00:03:29,777
+[6 / 6 · Close & Global Stockpile] Managers can inspect movement history and record audited production consumption per species.
+
+29
+00:03:29,777 --> 00:03:36,334
+[6 / 6 · Close & Global Stockpile] Every stockpile and case action is recorded in the read-only global change log.
+
+30
+00:03:36,334 --> 00:03:48,689
+[Demo Complete] End-to-end flow complete: alarms, case creation, contractor award, transport, closure, and global stockpile.
