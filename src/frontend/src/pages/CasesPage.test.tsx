@@ -179,6 +179,20 @@ describe('CasesPage queue', () => {
     ]);
   });
 
+  it('explains the deterministic priority formula from the Priority header', async () => {
+    stubFetch({});
+    renderPage();
+    await screen.findByRole('link', { name: 'AMZ-MAH-0001' });
+
+    // D-86: the explanation is absent until the ? is opened.
+    expect(screen.queryByText(/Σ\(all weights\)/)).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'About Priority' }));
+    expect(screen.getByText(/Σ\(all weights\)/)).toBeVisible();
+    expect(screen.getByText(/from the global stockpile/)).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByText(/Σ\(all weights\)/)).toBeNull();
+  });
+
   it('names the stockpile as global context and never links to the retired demands path', async () => {
     stubFetch({});
     renderPage();

@@ -124,7 +124,7 @@ export function HelpTip({ label, children, className }: HelpTipProps) {
           id={helpId}
           data-testid="help-tip"
           className={cn(
-            'absolute top-full z-30 mt-1.5 w-max max-w-[min(26rem,calc(100vw-2rem))] rounded-md border border-slate-300 bg-white p-2.5 text-[11px] leading-relaxed text-slate-700 shadow-lg',
+            'absolute top-full z-30 mt-1.5 w-max max-w-[min(26rem,calc(100vw-2rem))] rounded-md border border-slate-300 bg-white p-2.5 text-[11px] normal-case leading-relaxed tracking-normal text-slate-700 shadow-lg',
             alignRight ? 'right-0' : 'left-0',
           )}
         >

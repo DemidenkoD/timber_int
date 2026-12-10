@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { ModeBadge } from '@/components/ui/ModeBadges';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Panel } from '@/components/ui/Panel';
+import { HelpTip } from '@/components/ui/HelpTip';
 import { RefreshIcon } from '@/components/ui/icons';
 import {
   EmptyState,
@@ -504,7 +505,21 @@ function CaseLedgerTable({ items, regionCode, mode }: CaseLedgerTableProps) {
             <th scope="col" className="px-2 py-2 font-semibold">Case</th>
             <th scope="col" className="px-2 py-2 font-semibold">Outcome</th>
             <th scope="col" className="px-2 py-2 font-semibold">Status</th>
-            <th scope="col" className="px-2 py-2 font-semibold">Priority</th>
+            <th scope="col" className="px-2 py-2 font-semibold">
+              <span className="inline-flex items-center gap-1">
+                Priority
+                <HelpTip label="Priority">
+                  Deterministic priority-v2 score, 0–100. Each present factor —
+                  severity, urgency, stock gap, freshness — is normalised to 0–1
+                  and weighted; score = 100 × Σ(weight × normalised) ÷ Σ(all
+                  weights). A missing factor adds nothing and lowers confidence =
+                  Σ(present weights) ÷ Σ(all weights), so the state can be
+                  COMPUTED, PARTIAL or UNKNOWN. Stock gap = to_acquire ÷ desired,
+                  clamped 0–1, from the global stockpile. The server computes it;
+                  the browser never re-derives.
+                </HelpTip>
+              </span>
+            </th>
             <th scope="col" className="px-2 py-2 font-semibold">Assigned contractor</th>
             <th scope="col" className="px-2 py-2 font-semibold">Species lines</th>
             <th scope="col" className="px-2 py-2 font-semibold">Stockpile gap</th>
