@@ -1,26 +1,17 @@
 """Priority-weight schema at head: v0.3 column rename and constraints (ADR-0020 §5.3).
 
-The v0.2 ``test_migration_0005`` round-trip downgraded through ``0005``. That is
-no longer possible because ``0011`` is forward-only, so this module now asserts
-the *current* schema produced by the real chain and the ``0011`` downgrade
-refusal. The dedicated demand-retirement migration module covers the rest of
-``0011`` (duplicate preflight, drops, blob reset, notification cleanup).
+Asserts the *current* schema produced by the single T1-85 baseline. The retired
+``0005``/``0011`` revision round-trips were deleted with the collapsed chain; the
+column rename and the CHECK/unique/index/foreign-key shapes remain real schema.
 """
 
 from __future__ import annotations
 
 import uuid
-from pathlib import Path
 
 import pytest
 import sqlalchemy as sa
-from alembic import command
-from alembic.config import Config
-from alembic.script import ScriptDirectory
 from sqlalchemy.engine import Engine
-
-BACKEND_DIR = Path(__file__).resolve().parents[3] / "src" / "backend"
-PREVIOUS = "0010_stockpile_five_state"
 
 CHECK_NAMES = {
     "ck_priority_weight_versions_mode",
@@ -31,23 +22,6 @@ CHECK_NAMES = {
 INDEX_NAME = "ix_priority_weight_versions_mode_effective_from"
 UNIQUE_NAME = "uq_priority_weight_versions_mode_version"
 FK_NAME = "fk_priority_weight_versions_created_by_users"
-
-
-def _config() -> Config:
-    config = Config(str(BACKEND_DIR / "alembic.ini"))
-    config.set_main_option("script_location", str(BACKEND_DIR / "migrations"))
-    return config
-
-
-def _head(config: Config) -> str:
-    head = ScriptDirectory.from_config(config).get_current_head()
-    assert head is not None
-    return head
-
-
-def _revision(engine: Engine) -> str:
-    with engine.connect() as connection:
-        return connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one()
 
 
 def _columns(engine: Engine) -> dict[str, dict[str, object]]:
@@ -97,7 +71,6 @@ def _count(engine: Engine) -> int:
 
 
 def test_stock_gap_column_replaces_the_demand_weight(engine: Engine) -> None:
-    assert _revision(engine) == _head(_config())
     columns = _columns(engine)
     assert "stock_gap_weight" in columns
     assert "demand_priority_weight" not in columns
@@ -129,13 +102,6 @@ def test_stock_gap_column_replaces_the_demand_weight(engine: Engine) -> None:
         ).scalar_one()
     assert "stock_gap_weight" in definition
     assert "demand_priority_weight" not in definition
-
-
-def test_0011_downgrade_refuses_unconditionally(engine: Engine, alembic_env) -> None:
-    before = _revision(engine)
-    with pytest.raises(RuntimeError, match="IRREVERSIBLE_DEMAND_RETIREMENT"):
-        command.downgrade(_config(), PREVIOUS)
-    assert _revision(engine) == before
 
 
 def test_sum_and_unique_constraints_are_enforced(engine: Engine) -> None:

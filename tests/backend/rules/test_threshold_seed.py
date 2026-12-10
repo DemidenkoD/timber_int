@@ -141,12 +141,19 @@ def test_load_seed_keeps_counts_and_loads_thresholds(
 ) -> None:
     result = load_seed(db, fixtures_dir=seed_fixtures_dir)
     db.commit()
-    assert result.total == 180  # 13 retired demand rows (T1-72 restates the seed)
+    # v0.3 dataset: stockpiles + movements replaced the retired demand rows.
+    assert result.total == sum(result.counts.values())
+    assert result.counts["species_stockpiles"] == 11
+    assert result.counts["stockpile_movements"] == 1
+    assert result.counts["seeded_cases"] == 8
+    assert "demands" not in result.counts
     assert _count(db) == 9
 
     reset = reset_seed(db, fixtures_dir=seed_fixtures_dir)
     db.commit()
-    assert reset.total == 180  # 13 retired demand rows (T1-72 restates the seed)
+    assert reset.total == sum(reset.counts.values())
+    assert reset.counts["species_stockpiles"] == 11
+    assert reset.counts["seeded_cases"] == 8
     assert _count(db) == 0
 
 

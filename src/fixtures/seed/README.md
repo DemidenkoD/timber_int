@@ -16,7 +16,8 @@ single operator account is seeded separately by `app.auth.seed` (T1-04), and
 | `species_distributions.json` | 38 | Region-level presence only (no occurrence coordinates) plus the D-67 habitat/susceptibility/salvage profile |
 | `regulatory_restrictions.json` | 16 | CITES Appendix I/II rows plus one Chinese national protection row |
 | `contractors.json` | 15 | Fictional contractors, three per region; one restricted-material-qualified `APPROVED`/`SALVAGE` contractor per region |
-| `demands.json` | 13 | Twelve `ACTIVE` and one `PAUSED` ledger row (D-23); each states `scope`, `period` and `period_start`, including one `GLOBAL` row |
+| `stockpiles.json` | 11 + 1 | One global per-species target row (D-89) plus one signed `PRODUCTION_USE` movement (D-90) |
+| `cases.json` | 8 | Two `CLOSED`, two `IN_TRANSPORT`, two `IN_PROGRESS` and two `OPEN` LIVE cases (D-92), each with a species line and the supporting review/communication |
 
 Every file has `"mode": "LIVE"`. Replay fixtures belong in `src/fixtures/replay`
 (T1-19) and must never reuse these ids.
@@ -69,17 +70,20 @@ or drop the volume (`./app.sh reset`), before re-seeding.
   (`PENDING`), 9 (`SUSPENDED`) and 12 (`PENDING`) stay non-eligible so the
   shortlist negative paths remain testable. Contractors 5 and 14 hold the
   restricted-material qualification for the additional authorised review path.
-- **Demand priorities:** `HIGH = 5`, `MEDIUM = 3`, `LOW = 1`, matching the
-  bounded 1..5 model constraint. Demand #4 is seeded with `IND-WGH` as its
-  primary region; `secondary_region_codes: ["SEA-ISL"]` records the descriptive
-  second region until a multi-region demand model is approved (A-11).
-- **Order ledger (D-62):** every row states `scope`, `period` and `period_start`
-  explicitly; `period_start` is the first day of the period. One `GLOBAL` row
-  has `region_code: null` and is never summed with regional rows. Every region
-  has at least two `ACTIVE` m³ rows.
-- **Only `ACTIVE` demands correlate (BR-04):** the one `PAUSED` demand
-  (*Cedrela fissilis*, 8 m³, `SAM-AMZ`) exists specifically to prove that a
-  paused demand never creates a case, including when region and species match.
+- **Stockpile (D-89/D-90):** exactly one global row per `(mode, species)`; only
+  `desired_m3` is stored. `in_stock_m3`, `on_the_road_m3`, `potential_m3` and
+  `to_acquire_m3` are derived from the seeded cases and the signed movement
+  ledger. One `PRODUCTION_USE` movement consumes 4 m³ of *Phoebe zhennan*, so
+  `in_stock = CLOSED acquired + Σ signed` is visible on a fresh database.
+- **LIVE cases (D-92/D-95):** eight deterministic cases — two `CLOSED` with
+  acquired volumes, two `IN_TRANSPORT` with a passing review and confirmation,
+  two `IN_PROGRESS` with an owner and a logged contractor communication but no
+  passing review, and two `OPEN` — spread across all five regions, eight distinct
+  monitoring points and eight species. The `Cedrela fissilis` close is the
+  `to_acquire = 0` negative-correlation path.
+- **Candidate species stay positive:** every species used by an `OPEN` or
+  `IN_PROGRESS` case keeps `to_acquire_m3 > 0` so the correlation pipeline
+  remains demonstrable; `potential_m3` is shown but never subtracted.
 
 ## Case display codes (D-81, T1-57)
 

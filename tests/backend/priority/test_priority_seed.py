@@ -74,14 +74,19 @@ def test_fixture_rejects_a_sum_outside_tolerance(tmp_path: Path) -> None:
 def test_seed_loader_adds_weights_without_changing_counts(db_session: Session) -> None:
     first = load_seed(db_session, fixtures_dir=SEED_DIR)
     db_session.commit()
-    assert first.total == 180  # 13 retired demand rows (T1-72 restates the seed)
+    # v0.3 dataset: stockpiles + movements replaced the retired demand rows.
+    assert first.total == sum(first.counts.values())
+    assert first.counts["species_stockpiles"] == 11
+    assert first.counts["stockpile_movements"] == 1
+    assert first.counts["seeded_cases"] == 8
+    assert "demands" not in first.counts
     assert _count(db_session) == 2
     assert _modes(db_session) == {"LIVE", "REPLAY"}
 
     # A re-run is idempotent on (mode, version).
     second = load_seed(db_session, fixtures_dir=SEED_DIR)
     db_session.commit()
-    assert second.total == 180  # 13 retired demand rows (T1-72 restates the seed)
+    assert second.total == sum(second.counts.values())
     assert _count(db_session) == 2
 
     reset_seed(db_session, fixtures_dir=SEED_DIR)

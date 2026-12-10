@@ -1,9 +1,12 @@
-"""Builders shared by the T1-41 acceptance tests (AC-24…AC-28).
+"""Builders shared by the v0.3 acceptance tests (AC-24…AC-28, AC-30…AC-32).
 
 Explicit, small inserts only: the acceptance layer drives the public API and
 pins the AC wording, so each test controls its own regions, knowledge-base
-rows, orders, alerts and cases. Nothing here calls an internal derivation to
-produce an expected value — the assertions come from the spec.
+rows, stockpile rows, alerts and cases. Nothing here calls an internal
+derivation to produce an expected value — the assertions come from the spec.
+
+There is no demand/order builder: the stockpile is the only procurement ledger
+(D-89), and ``make_stockpile`` / ``make_movement`` replace it.
 """
 
 from __future__ import annotations
@@ -19,19 +22,23 @@ from tests.support.case_reference import next_case_reference
 from app.auth.permissions import CASE_OPEN
 from app.auth.tokens import create_access_token
 from app.integrations.warnings.registry import DEFAULT_REGISTRY
-from app.models.cases import AcquisitionOpportunity, CaseSpeciesLine
+from app.models.cases import (
+    AcquisitionOpportunity,
+    CaseSpeciesLine,
+    Communication,
+    ComplianceReview,
+)
 from app.models.contractors import Contractor, ContractorRegion
-from app.models.demand import ProcurementDemand
 from app.models.enums import (
     ApprovalStatus,
+    CommunicationChannel,
+    CommunicationDirection,
+    ComplianceDecision,
     CoverageLevel,
-    DemandScope,
-    DemandStatus,
     HazardClass,
     ImpactTier,
     Mode,
     OpportunityStatus,
-    OrderPeriod,
     PresenceStatus,
     RegionLevel,
     WarningStatus,
@@ -43,17 +50,24 @@ from app.models.reference import (
     TimberSpecies,
 )
 from app.models.rules import RuleComparator, RuleMetric, RuleThreshold
+from app.models.stockpile import SpeciesStockpile, StockpileMovement, StockpileMovementKind
 from app.models.system import AuditLog, User
 from app.models.weather import AlertKind, IngestionRun, WeatherAlert
+from app.workflow import checklist
 
 API = "/api/v1"
+
+#: The v1 core checklist codes, all ``VALID``: a passing C-05 review group.
+PASSING_REVIEW_ITEMS: list[dict[str, Any]] = [
+    {"item": code, "status": "VALID", "note": "Fictional evidence reviewed"}
+    for code in checklist.CORE_ITEMS
+]
 
 #: The scenario instant every fixture is anchored to. It is deliberately far
 #: from the wall clock so a wall-clock leak is visible, and it is passed as an
 #: explicit ``as_of`` to LIVE workspace reads (D-66).
 NOW = datetime(2026, 5, 15, 12, 0, tzinfo=UTC)
 AS_OF = NOW.isoformat()
-PERIOD_START = date(2026, 5, 1)
 
 MULTIPOLYGON_WKT = "SRID=4326;MULTIPOLYGON (((-60 0, -59 0, -59 1, -60 1, -60 0)))"
 
@@ -136,53 +150,55 @@ def make_distribution(
     return distribution
 
 
-def first_of_period(period: OrderPeriod, value: date) -> date:
-    if period is OrderPeriod.QUARTER:
-        return date(value.year, ((value.month - 1) // 3) * 3 + 1, 1)
-    if period is OrderPeriod.YEAR:
-        return date(value.year, 1, 1)
-    return value.replace(day=1)
-
-
-def make_demand(
+def make_stockpile(
     session: Session,
-    *,
     species: TimberSpecies,
-    region: Region | None = None,
-    scope: DemandScope = DemandScope.REGIONAL,
-    period: OrderPeriod = OrderPeriod.MONTH,
-    period_start: date | None = None,
-    quantity: float | str = 100,
-    unit: str = "m³",
-    status: DemandStatus = DemandStatus.ACTIVE,
-    target_date: date = date(2027, 1, 31),
-    mode: Mode | None = None,
-    intended_use: str = "Fictional demo procurement order",
-) -> ProcurementDemand:
-    region_id = region.id if region is not None else None
-    if scope is DemandScope.REGIONAL and region_id is None:
-        raise ValueError("a REGIONAL demand needs a region")
-    if scope is DemandScope.GLOBAL and region_id is not None:
-        raise ValueError("a GLOBAL demand must not carry a region")
-    resolved_mode = mode if mode is not None else (region.mode if region else Mode.LIVE)
-    demand = ProcurementDemand(
+    *,
+    desired_m3: float | str = 0,
+    mode: Mode = Mode.LIVE,
+) -> SpeciesStockpile:
+    """One global row per ``(mode, species)``; only ``desired_m3`` is stored."""
+
+    stockpile = SpeciesStockpile(
         id=uuid.uuid4(),
-        mode=resolved_mode,
-        region_id=region_id,
-        scope=scope,
-        period=period,
-        period_start=period_start or first_of_period(period, target_date),
+        mode=mode,
         species_id=species.id,
-        intended_use=intended_use,
-        priority=3,
-        quantity=quantity,
-        unit=unit,
-        target_date=target_date,
-        status=status,
+        desired_m3=desired_m3,
     )
-    session.add(demand)
+    session.add(stockpile)
     session.flush()
-    return demand
+    return stockpile
+
+
+def make_movement(
+    session: Session,
+    stockpile: SpeciesStockpile,
+    *,
+    actor: User,
+    quantity_m3: float | str = -1,
+    kind: StockpileMovementKind = StockpileMovementKind.PRODUCTION_USE,
+    reason: str = "Fictional production use",
+    note: str | None = None,
+    reversal_of_id: uuid.UUID | None = None,
+    created_at: datetime = NOW,
+) -> StockpileMovement:
+    """One append-only movement; signed, mode-scoped and never edited."""
+
+    movement = StockpileMovement(
+        id=uuid.uuid4(),
+        mode=stockpile.mode,
+        stockpile_id=stockpile.id,
+        quantity_m3=quantity_m3,
+        kind=kind,
+        reason=reason,
+        note=note,
+        reversal_of_id=reversal_of_id,
+        actor_id=actor.id,
+        created_at=created_at,
+    )
+    session.add(movement)
+    session.flush()
+    return movement
 
 
 def make_contractor(
@@ -454,18 +470,31 @@ def make_case(
     session: Session,
     *,
     region: Region,
-    status: OpportunityStatus = OpportunityStatus.UNDER_REVIEW,
+    status: OpportunityStatus = OpportunityStatus.OPEN,
     mode: Mode | None = None,
     case_key: str | None = None,
     title: str = "Fictional acquisition case",
+    point_id: uuid.UUID | None = None,
+    owner_id: uuid.UUID | None = None,
     acquired_volume_m3: float | None = None,
     effort_hours: float | None = None,
     closed_at: datetime | None = None,
+    closure_reason: str | None = None,
+    confirmation_reference: str | None = None,
+    confirmed_at: date | None = None,
     awarded_contractor_id: uuid.UUID | None = None,
     created_at: datetime = NOW,
     priority_score: float = 0.0,
     version: int = 1,
 ) -> AcquisitionOpportunity:
+    """A case fixture at one of the five states (D-91).
+
+    ``point_id`` is the D-95 representative point; ``NULL`` is an explicit
+    location ``UNKNOWN``. ``confirmation_reference``/``confirmed_at`` are the
+    D-98 transport confirmation, required only by ``IN_PROGRESS →
+    IN_TRANSPORT`` and never invented.
+    """
+
     case = AcquisitionOpportunity(
         id=uuid.uuid4(),
         mode=mode if mode is not None else region.mode,
@@ -473,16 +502,21 @@ def make_case(
         dedup_key=f"dedup-{uuid.uuid4().hex}",
         title=title,
         region_id=region.id,
+        point_id=point_id,
         reference=next_case_reference(
             session, region, mode=mode if mode is not None else region.mode
         ),
         status=status,
+        owner_id=owner_id,
         priority_score=priority_score,
         priority_components={},
         confidence=0.0,
         acquired_volume_m3=acquired_volume_m3,
         effort_hours=effort_hours,
         closed_at=closed_at,
+        closure_reason=closure_reason,
+        confirmation_reference=confirmation_reference,
+        confirmed_at=confirmed_at,
         awarded_contractor_id=awarded_contractor_id,
         version=version,
         created_at=created_at,
@@ -498,7 +532,6 @@ def make_line(
     case: AcquisitionOpportunity,
     *,
     species: TimberSpecies,
-    demand: ProcurementDemand | None = None,
     expected_volume_m3: float | None = None,
     acquired_volume_m3: float | None = None,
     created_at: datetime = NOW,
@@ -508,7 +541,6 @@ def make_line(
         id=line_id or uuid.uuid4(),
         opportunity_id=case.id,
         species_id=species.id,
-        demand_id=None if demand is None else demand.id,
         expected_volume_m3=expected_volume_m3,
         acquired_volume_m3=acquired_volume_m3,
         unit="m³",
@@ -518,6 +550,70 @@ def make_line(
     session.add(line)
     session.flush()
     return line
+
+
+def make_communication(
+    session: Session,
+    case: AcquisitionOpportunity,
+    *,
+    created_by: User,
+    summary: str = "Fictional contractor outreach call",
+    occurred_at: datetime = NOW,
+    contractor_id: uuid.UUID | None = None,
+) -> Communication:
+    """One logged contractor contact: the ``OPEN → IN_PROGRESS`` evidence."""
+
+    communication = Communication(
+        id=uuid.uuid4(),
+        mode=case.mode,
+        opportunity_id=case.id,
+        contractor_id=contractor_id,
+        channel=CommunicationChannel.PHONE,
+        direction=CommunicationDirection.OUTBOUND,
+        occurred_at=occurred_at,
+        summary=summary,
+        created_by=created_by.id,
+        created_at=occurred_at,
+    )
+    session.add(communication)
+    session.flush()
+    return communication
+
+
+def make_review(
+    session: Session,
+    case: AcquisitionOpportunity,
+    *,
+    items: list[dict[str, Any]] | None = None,
+    reviewer: User | None = None,
+    decision: ComplianceDecision | None = None,
+    created_at: datetime = NOW,
+    checklist_version: str = "v1",
+) -> ComplianceReview:
+    """A v1 compliance review group; the default items are all core-VALID.
+
+    The decision defaults to the server's derivation from the items, so a
+    fixture with the three core codes ``VALID`` is ``PASSED`` without the test
+    spelling it out. The ``IN_PROGRESS → IN_TRANSPORT`` gate reads the latest
+    group, so this is the C-05 evidence the transport edge needs.
+    """
+
+    stored_items = items if items is not None else PASSING_REVIEW_ITEMS
+    review = ComplianceReview(
+        id=uuid.uuid4(),
+        opportunity_id=case.id,
+        checklist_version=checklist_version,
+        items=stored_items,
+        decision=(
+            decision if decision is not None else checklist.evaluate_items(stored_items).decision
+        ),
+        reviewer_id=reviewer.id if reviewer is not None else None,
+        created_at=created_at,
+        mode=case.mode,
+    )
+    session.add(review)
+    session.flush()
+    return review
 
 
 def set_case_status(
@@ -588,23 +684,24 @@ __all__ = [
     "AS_OF",
     "NOW",
     "OVERLAY_PROVIDER",
-    "PERIOD_START",
     "audit_rows",
     "auth_headers",
     "cover_contractor",
-    "first_of_period",
     "make_case",
+    "make_communication",
     "make_contractor",
-    "make_demand",
     "make_distribution",
     "make_ingestion_run",
     "make_internal_alert",
     "make_line",
     "make_monitoring_point",
+    "make_movement",
     "make_official_alert",
     "make_overlay_alert",
     "make_region",
+    "make_review",
     "make_species",
+    "make_stockpile",
     "make_threshold",
     "make_user",
     "reload_case",

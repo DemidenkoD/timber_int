@@ -92,6 +92,36 @@ def contractor_capability_seed_id(
     return seed_id("contractor_capability", _key(name, capability), mode=mode)
 
 
+def stockpile_seed_id(scientific_name: str, *, mode: Mode | str = SEED_MODE) -> uuid.UUID:
+    """Deterministic stockpile id for one ``(mode, species)`` row (D-89)."""
+
+    return seed_id("species_stockpile", scientific_name, mode=mode)
+
+
+def stockpile_movement_seed_id(movement_key: str, *, mode: Mode | str = SEED_MODE) -> uuid.UUID:
+    return seed_id("stockpile_movement", movement_key, mode=mode)
+
+
+def seeded_case_seed_id(case_key: str, *, mode: Mode | str = SEED_MODE) -> uuid.UUID:
+    """Deterministic id of one seeded LIVE case (D-92)."""
+
+    return seed_id("seeded_case", case_key, mode=mode)
+
+
+def communication_seed_id(case_key: str, *, mode: Mode | str = SEED_MODE) -> uuid.UUID:
+    return seed_id("seeded_communication", case_key, mode=mode)
+
+
+def compliance_review_seed_id(case_key: str, *, mode: Mode | str = SEED_MODE) -> uuid.UUID:
+    return seed_id("seeded_compliance_review", case_key, mode=mode)
+
+
+def user_seed_id(username: str, *, mode: Mode | str = SEED_MODE) -> uuid.UUID:
+    """Deterministic id of the fictional seed actor (not a login credential)."""
+
+    return seed_id("seed_user", username, mode=mode)
+
+
 def replay_case_seed_id(case_key: str, *, mode: Mode | str = Mode.REPLAY) -> uuid.UUID:
     return seed_id("replay_case", case_key, mode=mode)
 
@@ -106,6 +136,8 @@ __all__ = [
     "SEED_MODE",
     "SEED_NAMESPACE",
     "case_species_line_seed_id",
+    "communication_seed_id",
+    "compliance_review_seed_id",
     "contractor_capability_seed_id",
     "contractor_region_seed_id",
     "contractor_seed_id",
@@ -115,5 +147,9 @@ __all__ = [
     "replay_case_seed_id",
     "restriction_seed_id",
     "seed_id",
+    "seeded_case_seed_id",
     "species_seed_id",
+    "stockpile_movement_seed_id",
+    "stockpile_seed_id",
+    "user_seed_id",
 ]

@@ -75,6 +75,7 @@ from app.models.cases import (
 from app.models.enums import ActorType, Mode
 from app.models.priority import PriorityWeightVersion
 from app.models.rules import RuleThreshold
+from app.models.stockpile import StockpileMovement
 from app.models.system import AuditLog, Notification
 from app.models.weather import IngestionRun, WarningVersion, WeatherAlert, WeatherForecast
 from app.seed.loader import default_seed_fixtures_dir, load_seed, reset_seed
@@ -89,6 +90,10 @@ REPLAY_DISABLED = "REPLAY_DISABLED"
 #: through the REPLAY opportunity ids instead.
 #: ``case_species_lines`` / ``case_notes`` are deleted before their case because
 #: the FKs are RESTRICT.
+#: ``stockpile_movements`` is both scenario data (a demo consumption) and a
+#: deterministic seed row; a REPLAY reset clears every REPLAY movement first so
+#: the ``RESTRICT`` stockpile delete in ``reset_seed`` cannot be blocked, then
+#: ``load_seed`` re-seeds the demo ledger (D-89/D-90).
 SCENARIO_DELETE_ORDER: tuple[tuple[str, Any], ...] = (
     ("opportunity_alerts", OpportunityAlert),
     ("communications", Communication),
@@ -97,6 +102,7 @@ SCENARIO_DELETE_ORDER: tuple[tuple[str, Any], ...] = (
     ("compliance_reviews", ComplianceReview),
     ("case_species_lines", CaseSpeciesLine),
     ("acquisition_opportunities", AcquisitionOpportunity),
+    ("stockpile_movements", StockpileMovement),
     ("warning_versions", WarningVersion),
     ("weather_alerts", WeatherAlert),
     ("weather_forecasts", WeatherForecast),
@@ -120,6 +126,7 @@ REPLAY_VERSIONED_PURGE_TABLES: tuple[tuple[str, Any], ...] = (
 NON_SCENARIO_MODE_TABLES: dict[str, str] = {
     "regions": "re-seeded by reset_seed(mode=REPLAY) under deterministic ids",
     "contractors": "re-seeded by reset_seed(mode=REPLAY) under deterministic ids",
+    "species_stockpiles": "re-seeded by reset_seed(mode=REPLAY) under deterministic ids",
 }
 
 #: Upper bound mirrors ``audit_logs.request_id`` (``varchar(128)``).
@@ -389,7 +396,11 @@ def reset_replay(
     replay_documents_path = _replay_documents_dir(storage_path)
     deleted.update(_purge_replay_versioned_seed_rows(session))
     reset_result = reset_seed(session, fixtures_dir=resolved_dir, mode=Mode.REPLAY)
-    deleted.update(reset_result.counts)
+    # Accumulate rather than overwrite: a table can appear in both the scenario
+    # purge and the deterministic reset (``stockpile_movements``), and the audit
+    # row should report the true deleted total.
+    for key, value in reset_result.counts.items():
+        deleted[key] = deleted.get(key, 0) + value
 
     # 2. Re-seed the same dataset in the REPLAY namespace at the scenario clock.
     seeded_result = load_seed(session, fixtures_dir=resolved_dir, mode=Mode.REPLAY)

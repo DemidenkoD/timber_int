@@ -1,25 +1,25 @@
 # Replay scenario fixtures (T1-19)
 
-Two deterministic descriptors over the checked-in seed dataset. They are
-references, not copies: the 30-species catalogue, 30 points and 15 contractors
-live only in `src/fixtures/seed/` and are loaded into the `REPLAY` namespace by
+One deterministic descriptor over the checked-in seed dataset. It is a
+reference, not a copy: the catalogue, points and contractors live only in
+`src/fixtures/seed/` and are loaded into the `REPLAY` namespace by
 `app.seed.loader.load_seed(..., mode="REPLAY")`.
 
-| File | Scenario | Demand toggle | Expected |
-|---|---|---|---|
-| `s1_active_demand.json` | S1 positive | matching SEA-ISL demands `ACTIVE` | storm ingestion + correlation create cases |
-| `s2_paused_demand.json` | S2 negative (AC-06) | matching SEA-ISL demands `PAUSED` | alert stays visible, no case created |
+| File | Scenario | Expected |
+|---|---|---|
+| `s1_storm.json` | S1 storm over SEA-ISL | storm ingestion + correlation create one `OPEN` REPLAY case from the stock gap |
 
 `seeded_cases.json` is the D-67 coverage baseline: five clearly labelled
-`SYNTHETIC` open REPLAY cases, one per region, with a natural species line where
-an `ACTIVE` REPLAY order exists. `python -m app.seed load` seeds them after both
-namespaces; a `POST /replay/reset` purges them with the rest of the REPLAY
-scenario and does **not** recreate them, so the S1/S2 case counts above stay
-unchanged.
+`SYNTHETIC` open REPLAY cases, one per region, each with a natural species line.
+`python -m app.seed load` seeds them after both namespaces; a
+`POST /replay/reset` purges them with the rest of the REPLAY scenario and does
+**not** recreate them, so the S1 case count above stays unchanged.
 
 `storm_sea_gust.json` is one synthetic Open-Meteo-shaped response at the Kuching
 point. Its wind gusts exceed the seeded REPLAY `SEA-GUST-01` threshold (90 km/h)
-for six contiguous hours, so the rule engine merges them into one alert.
+for six contiguous hours, so the rule engine merges them into one alert. The
+candidate species are the REPLAY stockpile rows whose `to_acquire_m3 > 0`
+(ADR-0020 §3.6): one hazard is one case, with the matching species as lines.
 
 Every scenario uses the same scenario clock (`2026-12-06T00:30:00Z`) and only
 the `REPLAY` namespace. No fixture triggers an external call; `LIVE` rows are

@@ -1,13 +1,18 @@
-"""AC-27 — Global reporting scope and read-only users (D-60/D-65/D-70).
+"""AC-27 — Global reporting scope and read-only users (D-60/D-65/D-70/D-94).
 
 Pins the acceptance wording:
 
 * admin and manager see all regions; a specialist sees the union of permitted
   regions with ``scope_complete=false`` and the exact coverage note;
-* every overview row carries a ``region_id`` key (null exactly for a ``GLOBAL``
-  order row; a contractor summary carries ``coverage_regions[]`` instead);
+* every overview row carries a ``region_id`` key (a contractor summary carries
+  ``coverage_regions[]`` instead), while the stockpile block is explicitly
+  global and carries no region id;
 * an empty or out-of-scope selection is ``200`` with an explicit reason;
 * every ``/overview/*`` path is GET-only (a non-GET is ``405``);
+* ``GET /changes`` is ``ADMIN``/``MANAGER``-only and global: a specialist is
+  ``403`` before any row resolves;
+* the stockpile is the only global writer, and Overview/Regions/Cases reads
+  stay read-only;
 * a read-only account gets ``403`` on ``POST /cases`` and ``201`` after the
   admin grants ``CASE_OPEN``;
 * user administration is admin-only before id/payload resolution, audited, and
@@ -19,7 +24,6 @@ from __future__ import annotations
 import json
 import logging
 import uuid
-from datetime import date
 
 from acceptance_support import (
     API,
@@ -29,14 +33,14 @@ from acceptance_support import (
     cover_contractor,
     make_case,
     make_contractor,
-    make_demand,
     make_region,
     make_species,
+    make_stockpile,
     make_user,
 )
 from sqlalchemy.orm import Session
 
-from app.models.enums import DemandScope, OpportunityStatus
+from app.models.enums import OpportunityStatus
 from app.overview.service import (
     NOTE_COMPLETE,
     NOTE_EMPTY,
@@ -48,7 +52,6 @@ OVERVIEW_PATHS = (
     "/overview/overview",
     "/overview/regions",
     "/overview/cases",
-    "/overview/orders",
     "/overview/contractors",
     f"/overview/contractors/{uuid.uuid4()}",
 )
@@ -135,10 +138,10 @@ def test_empty_scope_is_200_with_an_explicit_reason(client, db_session: Session)
     assert scope["coverage_note"] == NOTE_EMPTY
 
     # Rows are empty, never an all-clear.
-    orders = _get(client, no_scope, "/overview/orders", as_of=AS_OF)
-    assert orders.status_code == 200, orders.text
-    assert orders.json()["count"] == 0
-    assert orders.json()["scope"]["coverage_note"] == NOTE_EMPTY
+    cases = _get(client, no_scope, "/overview/cases", as_of=AS_OF)
+    assert cases.status_code == 200, cases.text
+    assert cases.json()["count"] == 0
+    assert cases.json()["scope"]["coverage_note"] == NOTE_EMPTY
 
 
 def test_out_of_scope_region_filter_is_empty_and_explicit(client, db_session: Session) -> None:
@@ -147,7 +150,7 @@ def test_out_of_scope_region_filter_is_empty_and_explicit(client, db_session: Se
     response = _get(
         client,
         specialist,
-        "/overview/orders",
+        "/overview/cases",
         region_id=str(regions[2].id),
         as_of=AS_OF,
     )
@@ -159,7 +162,7 @@ def test_out_of_scope_region_filter_is_empty_and_explicit(client, db_session: Se
 
 
 # ---------------------------------------------------------------------------
-# Row attribution
+# Row attribution and the global stock block
 # ---------------------------------------------------------------------------
 
 
@@ -167,23 +170,8 @@ def test_every_overview_row_carries_region_attribution(client, db_session: Sessi
     region = make_region(db_session, "AAA")
     admin = make_user(db_session, roles=["admin"], region_ids=["*"])
     species = make_species(db_session, "Swietenia macrophylla")
-    make_demand(
-        db_session,
-        species=species,
-        region=region,
-        quantity=100,
-        unit="m³",
-        period_start=_month_start(),
-    )
-    make_demand(
-        db_session,
-        species=species,
-        scope=DemandScope.GLOBAL,
-        quantity=500,
-        unit="m³",
-        period_start=_month_start(),
-    )
-    make_case(db_session, region=region, status=OpportunityStatus.UNDER_REVIEW)
+    make_stockpile(db_session, species, desired_m3=100)
+    make_case(db_session, region=region, status=OpportunityStatus.OPEN)
     contractor = make_contractor(db_session, "Fictional Timber Co")
     cover_contractor(db_session, contractor, region)
     db_session.commit()
@@ -196,13 +184,6 @@ def test_every_overview_row_carries_region_attribution(client, db_session: Sessi
     assert cases and all("region_id" in row for row in cases)
     assert {row["region_id"] for row in cases} == {str(region.id)}
 
-    orders = _get(client, admin, "/overview/orders", as_of=AS_OF).json()["items"]
-    assert orders and all("region_id" in row for row in orders)
-    regional = [row for row in orders if row["scope"] == "REGIONAL"]
-    global_rows = [row for row in orders if row["scope"] == "GLOBAL"]
-    assert regional and all(row["region_id"] == str(region.id) for row in regional)
-    assert global_rows and all(row["region_id"] is None for row in global_rows)
-
     contractors = _get(client, admin, "/overview/contractors", as_of=AS_OF).json()["items"]
     assert contractors
     for row in contractors:
@@ -212,9 +193,23 @@ def test_every_overview_row_carries_region_attribution(client, db_session: Sessi
         assert row["coverage_regions"]
         assert all("id" in coverage for coverage in row["coverage_regions"])
 
-
-def _month_start() -> date:
-    return date(2026, 5, 1)
+    # D-89/D-93: the stockpile block is explicitly global — one server roll-up
+    # with no region id and a species-with-gap count, never a regional figure.
+    overview = _get(client, admin, "/overview/overview", as_of=AS_OF).json()
+    stock = overview["stock"]
+    assert "region_id" not in stock
+    assert set(stock) >= {
+        "species_count",
+        "species_with_gap",
+        "desired_m3",
+        "in_stock_m3",
+        "on_the_road_m3",
+        "potential_m3",
+        "to_acquire_m3",
+    }
+    assert stock["species_count"] == 1
+    assert overview["kpis"]["stock_species_with_gap"] == 1
+    assert "orders" not in overview, "the v0.2 order block is retired, not kept beside it"
 
 
 # ---------------------------------------------------------------------------
@@ -233,6 +228,44 @@ def test_every_overview_path_is_get_only(client, db_session: Session) -> None:
             assert response.status_code == 405, (
                 f"{method.upper()} {path} must be 405, got {response.status_code}"
             )
+
+
+# ---------------------------------------------------------------------------
+# Change log scope (D-94)
+# ---------------------------------------------------------------------------
+
+
+def test_change_log_is_global_and_admin_manager_only(client, db_session: Session) -> None:
+    region = make_region(db_session, "AAA")
+    admin = make_user(db_session, roles=["admin"], region_ids=["*"])
+    manager = make_user(db_session, roles=["manager"], region_ids=[region.id])
+    specialist = make_user(db_session, roles=["specialist"], region_ids=[region.id])
+    case = make_case(db_session, region=region, status=OpportunityStatus.OPEN)
+    db_session.commit()
+
+    # A domain change in the stream, then the two permitted reads.
+    changed = client.patch(
+        f"{API}/cases/{case.id}",
+        json={"title": "Fictional renamed case", "version": case.version},
+        headers=auth_headers(manager),
+    )
+    assert changed.status_code in {200, 404, 405}, changed.text
+
+    for user in (admin, manager):
+        response = _get(client, user, "/changes")
+        assert response.status_code == 200, response.text
+        body = response.json()
+        # Global: the admin and the region-scoped manager see the same stream.
+        assert "items" in body and "count" in body
+        assert all(not row["action"].startswith("auth.") for row in body["items"]), (
+            "authentication/session events never appear in the change log"
+        )
+        assert "offset" not in body or "next_offset" in body
+
+    # A specialist is refused before any row resolves, even with a filter.
+    denied = _get(client, specialist, "/changes", entity_type="case")
+    assert denied.status_code == 403, denied.text
+    assert "items" not in denied.json()
 
 
 # ---------------------------------------------------------------------------

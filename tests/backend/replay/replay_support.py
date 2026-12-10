@@ -1,4 +1,4 @@
-"""Helpers for driving the T1-19 replay scenarios (S1/S2).
+"""Helpers for driving the replay scenario (T1-19, S1 storm).
 
 Everything here is deterministic and offline: the replay dataset comes from the
 checked-in fixtures, the storm comes from a checked-in Open-Meteo-shaped fixture
@@ -30,15 +30,16 @@ from app.models import (
     ContractorRegion,
     MonitoringPoint,
     PriorityWeightVersion,
-    ProcurementDemand,
     Region,
     RegulatoryRestriction,
     RuleThreshold,
     SpeciesDistribution,
+    SpeciesStockpile,
+    StockpileMovement,
     TimberSpecies,
 )
 from app.models.cases import AcquisitionOpportunity
-from app.models.enums import DemandStatus, Mode
+from app.models.enums import Mode
 from app.models.weather import WeatherAlert
 from app.replay.service import (
     ReplayResetResult,
@@ -47,8 +48,7 @@ from app.replay.service import (
 )
 from app.worker.pipeline_job import PipelineOutcome, run_post_ingest_pipeline
 
-S1_FILENAME = "s1_active_demand.json"
-S2_FILENAME = "s2_paused_demand.json"
+SCENARIO_FILENAME = "s1_storm.json"
 
 #: Default scenario clock shared by both descriptors (parsed from JSON too).
 DEFAULT_SCENARIO_CLOCK = datetime(2026, 12, 6, 0, 30, tzinfo=UTC)
@@ -60,12 +60,11 @@ DEFAULT_TEST_STORAGE = Path(tempfile.mkdtemp(prefix="t119-replay-storage-"))
 
 @dataclass(frozen=True, slots=True)
 class ScenarioRun:
-    """Everything one S1/S2 run produced (including the toggle count)."""
+    """Everything one replay scenario run produced."""
 
     descriptor: dict[str, Any]
     clock: datetime
     region_id: uuid.UUID
-    toggled_demands: int
     ingested: Any
     outcome: PipelineOutcome
 
@@ -150,32 +149,6 @@ def replay_point(session: Session, region_id, name: str) -> MonitoringPoint:
     return point
 
 
-def apply_demand_toggle(
-    session: Session,
-    *,
-    region_code: str,
-    species_names: list[str],
-    status: str,
-) -> int:
-    """Set REPLAY demands for ``species_names`` in one region to ``status``."""
-
-    region = replay_region(session, region_code)
-    resolved_status = DemandStatus(status)
-    demands = session.scalars(
-        select(ProcurementDemand)
-        .join(TimberSpecies, TimberSpecies.id == ProcurementDemand.species_id)
-        .where(
-            ProcurementDemand.mode == Mode.REPLAY,
-            ProcurementDemand.region_id == region.id,
-            TimberSpecies.scientific_name.in_(species_names),
-        )
-    ).all()
-    for demand in demands:
-        demand.status = resolved_status
-    session.flush()
-    return len(demands)
-
-
 def ingest_storm(
     session_factory: sessionmaker[Session],
     *,
@@ -227,7 +200,7 @@ def run_scenario(
     filename: str,
     actor: CurrentUser | None = None,
 ) -> ScenarioRun:
-    """Reset, apply the descriptor toggles, ingest the storm and run the pipeline."""
+    """Reset, ingest the storm and run the pipeline at the scenario clock."""
 
     descriptor = load_scenario(replay_fixtures_dir, filename)
     clock = scenario_clock_of(descriptor)
@@ -238,13 +211,6 @@ def run_scenario(
             seed_fixtures_dir=seed_fixtures_dir,
             clock=clock,
             actor=actor,
-        )
-        toggle = descriptor["demand_toggle"]
-        toggled = apply_demand_toggle(
-            session,
-            region_code=toggle["region_code"],
-            species_names=list(toggle["species"]),
-            status=toggle["status"],
         )
         session.commit()
     # Mirror the route: purge files only after the DB reset has committed.
@@ -267,7 +233,6 @@ def run_scenario(
         descriptor=descriptor,
         clock=clock,
         region_id=region_id,
-        toggled_demands=toggled,
         ingested=ingested,
         outcome=outcome,
     )
@@ -303,8 +268,11 @@ def seed_snapshot(session: Session) -> dict[str, list[str]]:
                 ContractorCapability.contractor_id.in_(replay_contractors)
             )
         ),
-        "procurement_demands": ids(
-            select(ProcurementDemand.id).where(ProcurementDemand.mode == Mode.REPLAY)
+        "species_stockpiles": ids(
+            select(SpeciesStockpile.id).where(SpeciesStockpile.mode == Mode.REPLAY)
+        ),
+        "stockpile_movements": ids(
+            select(StockpileMovement.id).where(StockpileMovement.mode == Mode.REPLAY)
         ),
         "rule_thresholds": ids(select(RuleThreshold.id).where(RuleThreshold.mode == Mode.REPLAY)),
         "priority_weight_versions": ids(
@@ -359,11 +327,9 @@ def replay_alerts(session: Session) -> list[WeatherAlert]:
 __all__ = [
     "DEFAULT_SCENARIO_CLOCK",
     "DEFAULT_TEST_STORAGE",
-    "S1_FILENAME",
-    "S2_FILENAME",
+    "SCENARIO_FILENAME",
     "ScenarioRun",
     "admin_actor",
-    "apply_demand_toggle",
     "catalogue_row",
     "catalogue_state",
     "ingest_storm",

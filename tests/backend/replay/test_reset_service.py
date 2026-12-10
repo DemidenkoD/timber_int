@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 
 import pytest
 from geoalchemy2.elements import WKTElement
@@ -29,17 +29,17 @@ from app.models import (
     MonitoringPoint,
     Notification,
     PriorityWeightVersion,
-    ProcurementDemand,
     Region,
     RegulatoryRestriction,
     RuleThreshold,
     SpeciesDistribution,
+    SpeciesStockpile,
+    StockpileMovement,
     TimberSpecies,
 )
 from app.models.enums import (
     ActorType,
     ApprovalStatus,
-    DemandStatus,
     Mode,
     OpportunityStatus,
     PresenceStatus,
@@ -65,7 +65,9 @@ EXPECTED_DATASET_COUNTS = {
     "contractors": 15,
     "contractor_regions": 15,
     "contractor_capabilities": 31,
-    "procurement_demands": 13,
+    "species_stockpiles": 11,
+    "stockpile_movements": 1,
+    "seeded_cases": 8,
 }
 
 NOW = datetime(2026, 12, 6, 0, 30, tzinfo=UTC)
@@ -124,17 +126,11 @@ def _seed_live_rows(session: Session) -> dict[str, uuid.UUID]:
         presence_status=PresenceStatus.NATIVE,
         provenance={"source": "test"},
     )
-    demand = ProcurementDemand(
+    stockpile = SpeciesStockpile(
         id=uuid.uuid4(),
         mode=Mode.LIVE,
-        region_id=region.id,
         species_id=species.id,
-        intended_use="Live demand",
-        priority=3,
-        quantity=1,
-        unit="m3",
-        target_date=date(2027, 1, 1),
-        status=DemandStatus.ACTIVE,
+        desired_m3=7,
     )
     threshold = RuleThreshold(
         id=uuid.uuid4(),
@@ -160,7 +156,7 @@ def _seed_live_rows(session: Session) -> dict[str, uuid.UUID]:
         version=1,
         severity_weight=0.3,
         urgency_weight=0.3,
-        demand_priority_weight=0.2,
+        stock_gap_weight=0.2,
         freshness_weight=0.2,
         effective_from=datetime(2026, 1, 1, tzinfo=UTC),
         created_by=None,
@@ -173,7 +169,7 @@ def _seed_live_rows(session: Session) -> dict[str, uuid.UUID]:
         dedup_key="live-case-dedup",
         title="Live case",
         region_id=region.id,
-        status=OpportunityStatus.DETECTED,
+        status=OpportunityStatus.OPEN,
         priority_score=0,
         priority_components={},
         confidence=0,
@@ -184,7 +180,7 @@ def _seed_live_rows(session: Session) -> dict[str, uuid.UUID]:
     session.add_all([user, region, species, contractor])
     session.flush()
     case.reference = next_case_reference(session, region, mode=Mode.LIVE)
-    session.add_all([distribution, demand, threshold, weight, case])
+    session.add_all([distribution, stockpile, threshold, weight, case])
     session.flush()
     notification = Notification(
         id=uuid.uuid4(),
@@ -217,7 +213,7 @@ def _seed_live_rows(session: Session) -> dict[str, uuid.UUID]:
         "species": species.id,
         "contractor": contractor.id,
         "distribution": distribution.id,
-        "demand": demand.id,
+        "stockpile": stockpile.id,
         "threshold": threshold.id,
         "weight": weight.id,
         "case": case.id,
@@ -252,7 +248,7 @@ def test_reset_seeds_replay_and_never_touches_live_rows(session_factory, seed_fi
         session.commit()
 
     assert result.seeded == EXPECTED_DATASET_COUNTS
-    assert result.total_seeded == 193
+    assert result.total_seeded == 200
     assert result.scenario_now == DEFAULT_SCENARIO_CLOCK
 
     with session_factory() as session:
@@ -261,7 +257,7 @@ def test_reset_seeds_replay_and_never_touches_live_rows(session_factory, seed_fi
         assert session.get(Contractor, live_ids["contractor"]) is not None
         assert session.get(TimberSpecies, live_ids["species"]) is not None
         assert session.get(SpeciesDistribution, live_ids["distribution"]) is not None
-        assert session.get(ProcurementDemand, live_ids["demand"]) is not None
+        assert session.get(SpeciesStockpile, live_ids["stockpile"]) is not None
         assert session.get(RuleThreshold, live_ids["threshold"]) is not None
         assert session.get(PriorityWeightVersion, live_ids["weight"]) is not None
         assert session.get(AcquisitionOpportunity, live_ids["case"]) is not None
@@ -272,8 +268,10 @@ def test_reset_seeds_replay_and_never_touches_live_rows(session_factory, seed_fi
         assert _count_mode(session, Region, Mode.LIVE) == 1
         assert _count_mode(session, Contractor, Mode.REPLAY) == 15
         assert _count_mode(session, Contractor, Mode.LIVE) == 1
-        assert _count_mode(session, ProcurementDemand, Mode.REPLAY) == 13
-        assert _count_mode(session, ProcurementDemand, Mode.LIVE) == 1
+        # Stockpiles are re-seeded (never purged) by a REPLAY reset, so the
+        # REPLAY namespace has its own 11 rows and the LIVE one survives.
+        assert _count_mode(session, SpeciesStockpile, Mode.REPLAY) == 11
+        assert _count_mode(session, SpeciesStockpile, Mode.LIVE) == 1
         assert (
             session.scalar(
                 select(func.count())
@@ -356,14 +354,14 @@ def test_replay_reset_coexists_with_a_loaded_live_seed(session_factory, seed_fix
         live_before = {
             "regions": _count_mode(session, Region, Mode.LIVE),
             "contractors": _count_mode(session, Contractor, Mode.LIVE),
-            "demands": _count_mode(session, ProcurementDemand, Mode.LIVE),
+            "stockpiles": _count_mode(session, SpeciesStockpile, Mode.LIVE),
             "species": session.scalar(select(func.count()).select_from(TimberSpecies)),
             "restrictions": session.scalar(select(func.count()).select_from(RegulatoryRestriction)),
         }
     assert live_before == {
         "regions": 5,
         "contractors": 15,
-        "demands": 13,
+        "stockpiles": 11,
         "species": 30,
         "restrictions": 16,
     }
@@ -375,7 +373,7 @@ def test_replay_reset_coexists_with_a_loaded_live_seed(session_factory, seed_fix
     with session_factory() as session:
         assert _count_mode(session, Region, Mode.LIVE) == 5
         assert _count_mode(session, Contractor, Mode.LIVE) == 15
-        assert _count_mode(session, ProcurementDemand, Mode.LIVE) == 13
+        assert _count_mode(session, SpeciesStockpile, Mode.LIVE) == 11
         assert _count_mode(session, Region, Mode.REPLAY) == 5
         # Shared catalogue is reused, not duplicated.
         assert session.scalar(select(func.count()).select_from(TimberSpecies)) == 30
@@ -484,7 +482,7 @@ def test_reset_deletes_replay_scenario_rows_before_reseeding(
             title="Replay scenario case",
             region_id=region.id,
             reference=next_case_reference(session, region, mode=Mode.REPLAY),
-            status=OpportunityStatus.DETECTED,
+            status=OpportunityStatus.OPEN,
             priority_score=0,
             priority_components={},
             confidence=0,
@@ -501,9 +499,15 @@ def test_reset_deletes_replay_scenario_rows_before_reseeding(
         session.commit()
 
     assert result.deleted["acquisition_opportunities"] == 1
+    # The seeded REPLAY demo movement is purged before its stockpile row: the
+    # scenario delete clears ``stockpile_movements`` and ``reset_seed`` then
+    # deletes/re-creates ``species_stockpiles`` (D-89/D-90, RESTRICT edge).
+    assert result.deleted["stockpile_movements"] == 1
     with session_factory() as session:
         assert session.get(AcquisitionOpportunity, case_id) is None
         assert _count_mode(session, AcquisitionOpportunity, Mode.REPLAY) == 0
+        assert _count_mode(session, StockpileMovement, Mode.REPLAY) == 1
+        assert _count_mode(session, SpeciesStockpile, Mode.REPLAY) == 11
 
 
 def test_reset_records_one_replay_audit_row(session_factory, seed_fixtures_dir) -> None:

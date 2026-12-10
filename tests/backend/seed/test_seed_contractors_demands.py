@@ -1,4 +1,4 @@
-"""Fictional contractors and procurement demand seed rows (T1-03, P1-08/P1-09)."""
+"""Fictional contractor seed rows (T1-03, P1-08)."""
 
 from __future__ import annotations
 

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "scenario": "S1",
+  "label": "S1: a SEA-ISL storm meets a seeded stock gap, so correlation creates one REPLAY case",
+  "mode": "REPLAY",
+  "scenario_clock": "2026-12-06T00:30:00Z",
+  "base_dataset": {
+    "fixtures": "src/fixtures/seed",
+    "mode": "REPLAY",
+    "note": "The checked-in dataset is loaded in the REPLAY namespace; this descriptor names only the storm."
+  },
+  "storm": {
+    "fixture": "storm_sea_gust.json",
+    "region_code": "SEA-ISL",
+    "point_name": "Kuching",
+    "metric": "WIND_GUST",
+    "threshold_rule_id": "SEA-GUST-01"
+  },
+  "expect": {
+    "mode": "REPLAY",
+    "cases_created": 1,
+    "case_status": "OPEN",
+    "case_species": ["Intsia bijuga", "Aquilaria malaccensis", "Tectona grandis"],
+    "live_cases": 0,
+    "alert_rule_id": "SEA-GUST-01",
+    "note": "BR-04/ADR-0020: the candidate species are the REPLAY stock rows with to_acquire_m3 > 0; one hazard is one case with the species as lines."
+  }
+}

@@ -1,6 +1,6 @@
-"""S1 positive and S2 negative (AC-06) replay scenarios (T1-19).
+"""The S1 storm replay scenario (T1-19, AC-06/AC-17).
 
-Both scenarios run against the real migrated PostGIS schema, the checked-in seed
+The scenario runs against the real migrated PostGIS schema, the checked-in seed
 dataset loaded in the REPLAY namespace and the checked-in storm fixture. Nothing
 here reads the wall clock or calls a provider.
 """
@@ -11,8 +11,7 @@ from datetime import UTC, datetime
 
 import pytest
 from replay_support import (
-    S1_FILENAME,
-    S2_FILENAME,
+    SCENARIO_FILENAME,
     catalogue_state,
     live_cases,
     replay_alerts,
@@ -26,17 +25,20 @@ from sqlalchemy.orm import Session
 from app.models import (
     AcquisitionOpportunity,
     AuditLog,
+    CaseSpeciesLine,
     Contractor,
     IngestionRun,
     Notification,
     PriorityWeightVersion,
-    ProcurementDemand,
     Region,
     RuleThreshold,
+    SpeciesStockpile,
+    StockpileMovement,
+    TimberSpecies,
     WeatherAlert,
     WeatherForecast,
 )
-from app.models.enums import IngestionStatus, Mode
+from app.models.enums import IngestionStatus, Mode, OpportunityStatus
 from app.seed.loader import load_seed
 
 pytestmark = pytest.mark.db
@@ -47,7 +49,7 @@ def _live_count(session: Session, model) -> int:
     return session.scalar(live_only) or 0
 
 
-def test_s1_active_demand_creates_replay_case(
+def test_s1_storm_creates_one_replay_case(
     engine, session_factory, seed_fixtures_dir, replay_fixtures_dir
 ) -> None:
     run = run_scenario(
@@ -55,28 +57,42 @@ def test_s1_active_demand_creates_replay_case(
         session_factory,
         seed_fixtures_dir=seed_fixtures_dir,
         replay_fixtures_dir=replay_fixtures_dir,
-        filename=S1_FILENAME,
+        filename=SCENARIO_FILENAME,
     )
     descriptor = run.descriptor
     clock = run.clock
     ingested = run.ingested
     outcome = run.outcome
 
-    assert run.toggled_demands == 2
     assert ingested.status is IngestionStatus.SUCCESS
     assert ingested.records_upserted == 6
     assert outcome.ran is True
     assert outcome.errors == 0
     assert outcome.alerts == 1
-    assert outcome.cases_created == descriptor["expect"]["cases_created"] == 2
+    assert outcome.cases_created == descriptor["expect"]["cases_created"] == 1
 
     with session_factory() as session:
         cases = replay_cases(session)
-        assert len(cases) == 2
-        assert all(case.status.value == "DETECTED" for case in cases)
+        assert len(cases) == 1
+        case = cases[0]
+        # A correlated case enters the five-state lifecycle at OPEN (D-91).
+        assert case.status is OpportunityStatus.OPEN
+        assert case.status.value == descriptor["expect"]["case_status"]
         # The scenario clock, not the wall clock, stamped the row (AC-17).
-        assert {case.created_at for case in cases} == {clock}
-        assert all(case.dedup_key for case in cases)
+        assert case.created_at == clock
+        assert case.dedup_key
+        # One hazard is one case: the matching species become lines, not cases.
+        lines = set(
+            session.scalars(
+                select(TimberSpecies.scientific_name)
+                .join(CaseSpeciesLine, CaseSpeciesLine.species_id == TimberSpecies.id)
+                .where(
+                    CaseSpeciesLine.opportunity_id == case.id,
+                    CaseSpeciesLine.mode == Mode.REPLAY,
+                )
+            )
+        )
+        assert lines == set(descriptor["expect"]["case_species"])
 
         alerts = replay_alerts(session)
         assert len(alerts) == 1
@@ -88,36 +104,6 @@ def test_s1_active_demand_creates_replay_case(
         assert live_cases(session) == []
 
 
-def test_s2_paused_demand_creates_no_case_but_keeps_the_event(
-    engine, session_factory, seed_fixtures_dir, replay_fixtures_dir
-) -> None:
-    run = run_scenario(
-        engine,
-        session_factory,
-        seed_fixtures_dir=seed_fixtures_dir,
-        replay_fixtures_dir=replay_fixtures_dir,
-        filename=S2_FILENAME,
-    )
-    descriptor = run.descriptor
-    ingested = run.ingested
-    outcome = run.outcome
-
-    # The toggle itself must be proved, otherwise 0 cases could be accidental.
-    assert run.toggled_demands == 2, run.toggled_demands
-    assert ingested.status is IngestionStatus.SUCCESS
-    assert outcome.ran is True
-    assert outcome.errors == 0
-    assert outcome.cases_created == descriptor["expect"]["cases_created"] == 0
-
-    with session_factory() as session:
-        # BR-04: the storm is still visible as an alert; only automatic case
-        # creation is suppressed because no ACTIVE demand matches.
-        assert len(replay_alerts(session)) == 1
-        assert replay_cases(session) == []
-        assert live_cases(session) == []
-        assert descriptor["demand_toggle"]["status"] == "PAUSED"
-
-
 def test_pipeline_clock_drives_the_window_without_a_wall_clock(
     engine, session_factory, seed_fixtures_dir, replay_fixtures_dir
 ) -> None:
@@ -126,11 +112,11 @@ def test_pipeline_clock_drives_the_window_without_a_wall_clock(
         session_factory,
         seed_fixtures_dir=seed_fixtures_dir,
         replay_fixtures_dir=replay_fixtures_dir,
-        filename=S1_FILENAME,
+        filename=SCENARIO_FILENAME,
     )
     clock = first_run.clock
     region_id = first_run.region_id
-    assert first_run.outcome.cases_created == 2
+    assert first_run.outcome.cases_created == 1
 
     # A later clock is outside the stored 00:00-06:00 forecast window, so a
     # wall-clock fallback (or ignoring the argument) would not produce this.
@@ -148,7 +134,7 @@ def test_pipeline_clock_drives_the_window_without_a_wall_clock(
 def test_replay_scenario_never_writes_live_rows(
     engine, session_factory, seed_fixtures_dir, replay_fixtures_dir
 ) -> None:
-    """Seed a LIVE database, then prove a full S1 reset leaves it byte-identical.
+    """Seed a LIVE database, then prove a full scenario reset leaves it byte-identical.
 
     This snapshots every column of the shared catalogue (not just counts) and
     every LIVE mode-bearing table count before the reset, so a silent catalogue
@@ -162,8 +148,10 @@ def test_replay_scenario_never_writes_live_rows(
     live_models = (
         Region,
         Contractor,
-        ProcurementDemand,
+        SpeciesStockpile,
+        StockpileMovement,
         AcquisitionOpportunity,
+        CaseSpeciesLine,
         WeatherAlert,
         WeatherForecast,
         IngestionRun,
@@ -181,7 +169,7 @@ def test_replay_scenario_never_writes_live_rows(
         session_factory,
         seed_fixtures_dir=seed_fixtures_dir,
         replay_fixtures_dir=replay_fixtures_dir,
-        filename=S1_FILENAME,
+        filename=SCENARIO_FILENAME,
     )
 
     with session_factory() as session:
@@ -211,8 +199,8 @@ def test_replay_scenario_makes_no_network_call(
         session_factory,
         seed_fixtures_dir=seed_fixtures_dir,
         replay_fixtures_dir=replay_fixtures_dir,
-        filename=S1_FILENAME,
+        filename=SCENARIO_FILENAME,
     )
 
     assert run.ingested.status is IngestionStatus.SUCCESS
-    assert run.outcome.cases_created == 2
+    assert run.outcome.cases_created == 1

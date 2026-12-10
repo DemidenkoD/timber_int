@@ -60,7 +60,7 @@ def test_live_references_are_untouched_by_a_replay_reset(
             reference=reference,
             title="Live case",
             region_id=region.id,
-            status=OpportunityStatus.DETECTED,
+            status=OpportunityStatus.OPEN,
             created_at=NOW,
             updated_at=NOW,
         )

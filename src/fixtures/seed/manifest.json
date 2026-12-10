@@ -12,16 +12,19 @@
     "contractors": 15,
     "contractor_regions": 15,
     "contractor_capabilities": 31,
-    "procurement_demands": 13
+    "species_stockpiles": 11,
+    "stockpile_movements": 1,
+    "seeded_cases": 8
   },
   "notes": [
     "All LIVE seed records use deterministic uuid5 ids over a fixed namespace and natural keys.",
     "Region geometries are broad operational approximations, not legal boundaries.",
     "CITES and conservation data is informational, dated and must be verified.",
-    "Demand #4 uses IND-WGH as its primary region; SEA-ISL is descriptive only (A-11).",
     "Contractors 3, 9 and 12 are PENDING/SUSPENDED so shortlist negative paths stay exercisable.",
     "Species distribution habitat/susceptibility/salvage profiles are demo-curated broad reference data (D-67/D-69), never an ecological, commercial or legal claim.",
-    "Demands are ledger rows: scope, period and period_start are explicit; one GLOBAL 2027 row has no region (D-62).",
+    "There is exactly one global stockpile row per (mode, species) (D-89); desired_m3 is the only entered figure.",
+    "The stockpile movement ledger seeds one signed PRODUCTION_USE so in_stock = CLOSED acquired + signed movements is demonstrable (D-90).",
+    "The eight LIVE cases are 2 CLOSED, 2 IN_TRANSPORT, 2 IN_PROGRESS and 2 OPEN, spread across the five regions and eight distinct monitoring points and species (D-92, D-95).",
     "One APPROVED + SALVAGE + restricted-material-qualified contractor exists in every region for the D-67 coverage floor."
   ]
 }

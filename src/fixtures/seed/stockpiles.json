@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "mode": "LIVE",
+  "label": "Global per-species stockpile targets (D-89) and one signed consumption (D-90)",
+  "records": [
+    {
+      "species_scientific_name": "Swietenia macrophylla",
+      "desired_m3": 40
+    },
+    {
+      "species_scientific_name": "Cedrela odorata",
+      "desired_m3": 25
+    },
+    {
+      "species_scientific_name": "Dalbergia retusa",
+      "desired_m3": 5
+    },
+    {
+      "species_scientific_name": "Tectona grandis",
+      "desired_m3": 120
+    },
+    {
+      "species_scientific_name": "Dalbergia latifolia",
+      "desired_m3": 15
+    },
+    {
+      "species_scientific_name": "Pterocarpus santalinus",
+      "desired_m3": 2
+    },
+    {
+      "species_scientific_name": "Dalbergia odorifera",
+      "desired_m3": 3
+    },
+    {
+      "species_scientific_name": "Phoebe zhennan",
+      "desired_m3": 10
+    },
+    {
+      "species_scientific_name": "Intsia bijuga",
+      "desired_m3": 60
+    },
+    {
+      "species_scientific_name": "Aquilaria malaccensis",
+      "desired_m3": 1
+    },
+    {
+      "species_scientific_name": "Cedrela fissilis",
+      "desired_m3": 8
+    }
+  ],
+  "movements": [
+    {
+      "movement_key": "LIVE-STOCK-USE-0001",
+      "species_scientific_name": "Phoebe zhennan",
+      "quantity_m3": -4,
+      "kind": "PRODUCTION_USE",
+      "reason": "Workshop trial run consumed four cubic metres of seeded finished stock",
+      "note": "Deterministic seed consumption: in_stock = CLOSED acquired + signed movements (D-90)."
+    }
+  ]
+}

@@ -3,8 +3,10 @@
 ``load_seed`` upserts the checked-in dataset by its deterministic UUIDs inside
 the caller's transaction. It never commits, never calls the network and never
 touches a row that does not belong to the seed dataset. ``reset_seed`` deletes
-only rows whose ids are derived from the same fixtures, so unrelated LIVE data
-is preserved.
+only rows whose ids are derived from the same fixtures (plus the ``mode``-scoped
+activity that references them, such as ingested alerts), so unrelated LIVE data
+is preserved. The CLI pairs a reset with a load, so the command ends in the
+clean deterministic dataset rather than an empty one.
 
 Typical use::
 
@@ -23,27 +25,43 @@ from pathlib import Path
 from typing import Any
 
 from geoalchemy2.elements import WKTElement
-from sqlalchemy import delete, select
+from sqlalchemy import delete, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from app.core.settings import get_settings
 from app.models import (
+    AcquisitionOpportunity,
+    CaseNote,
     CaseSpeciesLine,
+    Communication,
+    ComplianceReview,
     Contractor,
     ContractorCapability,
     ContractorRegion,
+    Document,
+    IngestionRun,
     MonitoringPoint,
+    Notification,
+    OpportunityAlert,
     Region,
     RegulatoryRestriction,
     RuleThreshold,
     SpeciesDistribution,
+    SpeciesStockpile,
+    StockpileMovement,
     TimberSpecies,
+    WarningVersion,
+    WeatherAlert,
+    WeatherForecast,
 )
 from app.models.enums import Mode
 from app.seed.dataset import SeedDataError, SeedDataset, load_dataset
 from app.seed.ids import (
     SEED_MODE,
+    case_species_line_seed_id,
+    communication_seed_id,
+    compliance_review_seed_id,
     contractor_capability_seed_id,
     contractor_region_seed_id,
     contractor_seed_id,
@@ -51,12 +69,21 @@ from app.seed.ids import (
     monitoring_point_seed_id,
     region_seed_id,
     restriction_seed_id,
+    seeded_case_seed_id,
     species_seed_id,
+    stockpile_movement_seed_id,
+    stockpile_seed_id,
 )
+from app.seed.live_cases import upsert_seeded_live_cases
 from app.seed.replay_cases import (
     REPLAY_CASES_FILE,
     delete_seeded_replay_cases,
     replay_cases_fixtures_dir,
+)
+from app.seed.stockpiles import (
+    ensure_seed_actor,
+    upsert_stockpile_movements,
+    upsert_stockpiles,
 )
 
 logger = logging.getLogger(__name__)
@@ -64,14 +91,21 @@ logger = logging.getLogger(__name__)
 SEED_FIXTURE_DIR_ENV = "SEED_FIXTURES_DIR"
 
 RESET_ORDER: tuple[tuple[str, Any], ...] = (
+    # D-89/D-90: a movement references its stockpile with RESTRICT, and every
+    # stockpile references a species with RESTRICT. Delete the append-only
+    # ledger first, then the target rows, then the species they point at.
+    ("stockpile_movements", StockpileMovement),
+    ("species_stockpiles", SpeciesStockpile),
+    # Seeded LIVE cases: children before the case (RESTRICT) and the case
+    # before the regions/points it references.
+    ("communications", Communication),
+    ("compliance_reviews", ComplianceReview),
+    ("case_species_lines", CaseSpeciesLine),
+    ("seeded_cases", AcquisitionOpportunity),
     ("species_distributions", SpeciesDistribution),
     ("regulatory_restrictions", RegulatoryRestriction),
     ("contractor_capabilities", ContractorCapability),
     ("contractor_regions", ContractorRegion),
-    # Not part of the deterministic dataset (no seed ids), but it carries
-    # ``mode`` and references cases with RESTRICT, so it is part of the reset
-    # order for parity with the REPLAY scenario delete (T1-30).
-    ("case_species_lines", CaseSpeciesLine),
     ("monitoring_points", MonitoringPoint),
     ("contractors", Contractor),
     ("timber_species", TimberSpecies),
@@ -307,6 +341,40 @@ def _upsert_dataset(session: Session, dataset: SeedDataset, *, mode: Mode = SEED
                 )
             )
 
+    # D-89/D-90: one stockpile row per (mode, species) plus the signed movement
+    # ledger. Stockpiles are mode-scoped, so both namespaces get their own rows.
+    actor_id = ensure_seed_actor(session, dataset)
+    upsert_stockpiles(session, dataset, mode=mode, species_ids=species_id_map)
+    upsert_stockpile_movements(session, dataset, mode=mode, actor_id=actor_id)
+
+    # LIVE-only guard (D-92): the eight deterministic cases are LIVE facts and
+    # are never cloned into REPLAY. The replay namespace gets its own synthetic
+    # cases through ``app.seed.replay_cases``.
+    if mode is SEED_MODE:
+        region_ids = {
+            region.code: region_seed_id(region.code, mode=mode) for region in dataset.regions
+        }
+        point_ids = {
+            (point.region_code, point.name): monitoring_point_seed_id(
+                point.region_code, point.name, mode=mode
+            )
+            for point in dataset.points
+        }
+        contractor_ids = {
+            contractor.name: contractor_seed_id(contractor.name, mode=mode)
+            for contractor in dataset.contractors
+        }
+        upsert_seeded_live_cases(
+            session,
+            dataset,
+            region_ids=region_ids,
+            point_ids=point_ids,
+            species_ids=species_id_map,
+            contractor_ids=contractor_ids,
+            actor_id=actor_id,
+        )
+    session.flush()
+
 
 def _seeded_ids(dataset: SeedDataset, *, mode: Mode = SEED_MODE) -> dict[str, list[uuid.UUID]]:
     """Deterministic ids deleted by :func:`reset_seed` for ``mode``.
@@ -360,11 +428,46 @@ def _seeded_ids(dataset: SeedDataset, *, mode: Mode = SEED_MODE) -> dict[str, li
             for contractor in dataset.contractors
             for capability in contractor.capabilities
         ],
-        # Case species lines are created by the application, never by the seed
-        # dataset, so there is no deterministic id set to delete. The key keeps
-        # RESET_ORDER and the reset loop consistent; the REPLAY scenario path
-        # deletes lines by ``mode = REPLAY`` before this runs.
-        "case_species_lines": [],
+        # D-89/D-90: both namespaces seed stockpile rows; only the deterministic
+        # movement ids are deleted (a user-created movement makes the parent
+        # stockpile delete fail loudly rather than being erased).
+        "stockpile_movements": [
+            stockpile_movement_seed_id(movement.movement_key, mode=mode)
+            for movement in dataset.stockpile_movements
+        ],
+        "species_stockpiles": [
+            stockpile_seed_id(stockpile.scientific_name, mode=mode)
+            for stockpile in dataset.stockpiles
+        ],
+        # The eight seeded cases are LIVE-only. A REPLAY reset has already purged
+        # its scenario cases and synthetic seed cases, so these lists stay empty.
+        "communications": (
+            [communication_seed_id(case.case_key, mode=mode) for case in dataset.cases]
+            if mode is SEED_MODE
+            else []
+        ),
+        "compliance_reviews": (
+            [
+                compliance_review_seed_id(case.case_key, mode=mode)
+                for case in dataset.cases
+                if case.compliance is not None
+            ]
+            if mode is SEED_MODE
+            else []
+        ),
+        "case_species_lines": (
+            [
+                case_species_line_seed_id(case.case_key, case.scientific_name, mode=mode)
+                for case in dataset.cases
+            ]
+            if mode is SEED_MODE
+            else []
+        ),
+        "seeded_cases": (
+            [seeded_case_seed_id(case.case_key, mode=mode) for case in dataset.cases]
+            if mode is SEED_MODE
+            else []
+        ),
     }
 
 
@@ -673,6 +776,159 @@ def _reset_rule_thresholds(session: Session, seed_dir: Path, *, mode: Mode = SEE
     logger.info("rule threshold seed reset deferred to replay.reset")
 
 
+def _purge_derived_rows(
+    session: Session,
+    *,
+    seeded: dict[str, list[uuid.UUID]],
+    mode: Mode,
+) -> None:
+    """Delete non-seeded activity of ``mode`` that references seeded rows.
+
+    A live demo stack is not only the deterministic dataset: the worker ingests
+    provider alerts and forecasts, correlation creates cases from those alerts,
+    operators log notes/communications and managers record stock movements. All
+    of it references seeded regions/points/species/contractors/thresholds with
+    ``RESTRICT``, so ``reset`` cannot revert to the deterministic baseline
+    until it is gone (the T1-90 live-stack failure: ``rule_thresholds`` was
+    deleted while ``weather_alerts`` still cited it).
+
+    Every statement is ``mode``-scoped, so a LIVE reset never touches REPLAY
+    rows (and vice versa). Seeded ids are excluded from the case and movement
+    deletes because ``RESET_ORDER`` removes them afterwards and
+    ``SeedResult.counts`` keeps reporting those deterministic deletions.
+
+    Order (foreign keys are ``RESTRICT``):
+
+    1. ``opportunity_alerts`` - links of a non-seeded case and links to any
+       alert of this mode (a case can cite an alert, and the alert dies here);
+    2. case children (communications, notes, documents, compliance reviews,
+       species lines) before the case;
+    3. the non-seeded case itself;
+    4. alert timeline (``warning_versions``) before ``weather_alerts``;
+    5. ``weather_forecasts`` and ``ingestion_runs`` (the ingested corpus);
+    6. non-seeded ``stockpile_movements`` (a reversal can cite a seeded
+       movement, so it must go before ``RESET_ORDER`` deletes the ledger);
+    7. in-app ``notifications``, which point at the removed cases/alerts.
+
+    Not purged: ``audit_logs`` (append-only), the ``users``/``auth_sessions``
+    identity rows, and the seeded catalogue rows themselves (``RESET_ORDER``).
+    """
+
+    non_seeded_cases = select(AcquisitionOpportunity.id).where(
+        AcquisitionOpportunity.mode == mode,
+        AcquisitionOpportunity.id.not_in(seeded["seeded_cases"]),
+    )
+    mode_alerts = select(WeatherAlert.id).where(WeatherAlert.mode == mode)
+
+    statements: list[tuple[str, Any]] = [
+        (
+            "opportunity_alerts",
+            delete(OpportunityAlert).where(
+                or_(
+                    OpportunityAlert.opportunity_id.in_(non_seeded_cases),
+                    OpportunityAlert.alert_id.in_(mode_alerts),
+                )
+            ),
+        ),
+        (
+            "communications",
+            delete(Communication).where(
+                Communication.mode == mode,
+                Communication.opportunity_id.in_(non_seeded_cases),
+            ),
+        ),
+        (
+            "case_notes",
+            delete(CaseNote).where(
+                CaseNote.mode == mode,
+                CaseNote.opportunity_id.in_(non_seeded_cases),
+            ),
+        ),
+        (
+            "documents",
+            delete(Document).where(
+                Document.mode == mode,
+                Document.opportunity_id.in_(non_seeded_cases),
+            ),
+        ),
+        (
+            "compliance_reviews",
+            delete(ComplianceReview).where(
+                ComplianceReview.mode == mode,
+                ComplianceReview.opportunity_id.in_(non_seeded_cases),
+            ),
+        ),
+        (
+            "case_species_lines",
+            delete(CaseSpeciesLine).where(
+                CaseSpeciesLine.mode == mode,
+                CaseSpeciesLine.opportunity_id.in_(non_seeded_cases),
+            ),
+        ),
+        (
+            "derived_cases",
+            delete(AcquisitionOpportunity).where(
+                AcquisitionOpportunity.mode == mode,
+                AcquisitionOpportunity.id.not_in(seeded["seeded_cases"]),
+            ),
+        ),
+        (
+            "derived_stockpile_movements",
+            delete(StockpileMovement).where(
+                StockpileMovement.mode == mode,
+                StockpileMovement.id.not_in(seeded["stockpile_movements"]),
+            ),
+        ),
+        ("notifications", delete(Notification).where(Notification.mode == mode)),
+    ]
+
+    # Provider-ingested rows are not deterministic seed data: a reset clears the
+    # whole corpus for this mode only (the replay reset does the same for its
+    # own namespace). ``WarningVersion`` is append-only for the API (ADR-0011);
+    # this is the LIVE counterpart of the REPLAY repair, mode-scoped, and it
+    # must precede ``weather_alerts`` because the FK is RESTRICT.
+    for key, model in (
+        ("warning_versions", WarningVersion),
+        ("weather_alerts", WeatherAlert),
+        ("weather_forecasts", WeatherForecast),
+        ("ingestion_runs", IngestionRun),
+    ):
+        statements.append((key, delete(model).where(model.mode == mode)))
+
+    counts: dict[str, int] = {}
+    for key, statement in statements:
+        counts[key] = max(session.execute(statement).rowcount or 0, 0)
+    if total := sum(counts.values()):
+        logger.info(
+            "seed reset purged derived mode=%s rows=%d %s",
+            mode.value,
+            total,
+            _format_counts(counts),
+        )
+
+
+def _shared_species_referenced_by(session: Session, *, mode: Mode) -> bool:
+    """True when any ``mode`` row still points at the shared species catalogue.
+
+    ``timber_species`` has no ``mode`` column: both namespaces reuse the same
+    rows. A LIVE reset may therefore only delete them when the REPLAY namespace
+    no longer references them (the other direction cannot happen, because a
+    REPLAY reset never deletes the shared catalogue).
+
+    ``species_distributions`` has no mode column either; it is namespaced
+    through its region. ``regulatory_restrictions`` are shared reference data,
+    so they never pin the catalogue.
+    """
+
+    other_regions = select(Region.id).where(Region.mode == mode)
+    checks = (
+        select(SpeciesStockpile.id).where(SpeciesStockpile.mode == mode),
+        select(CaseSpeciesLine.id).where(CaseSpeciesLine.mode == mode),
+        select(SpeciesDistribution.id).where(SpeciesDistribution.region_id.in_(other_regions)),
+    )
+    return any(session.scalar(statement.limit(1)) is not None for statement in checks)
+
+
 def load_seed(
     session: Session,
     *,
@@ -708,16 +964,29 @@ def reset_seed(
     fixtures_dir: str | Path | None = None,
     mode: Mode | str = SEED_MODE,
 ) -> SeedResult:
-    """Delete only deterministically seeded rows of ``mode``, without committing.
+    """Delete the deterministic dataset of ``mode`` and return it to baseline.
 
     ``mode`` defaults to LIVE, preserving the original behaviour. REPLAY deletes
     only REPLAY-namespaced rows; LIVE rows are never touched (BR-10).
+
+    Before the deterministic rows are removed, :func:`_purge_derived_rows`
+    clears the ``mode``-scoped activity that references them: ingested alerts
+    (which cite seeded thresholds and points), their timelines and forecasts,
+    correlation-created cases (which cite seeded regions/points/species), the
+    evidence/notes/movements operators recorded on them, and in-app
+    notifications. Without that step a reset on a running demo stack fails with
+    ``ForeignKeyViolation`` (T1-90). ``audit_logs`` and the identity rows are
+    never purged.
 
     A REPLAY reset is driven by :func:`app.replay.service.reset_replay`, which
     first purges REPLAY versioned history (one of the two REPLAY-only
     exceptions; the pre-existing LIVE seed-reset exemption for these tables is
     unchanged - ADR-0010 §3, ADR-0014 §7) before this function removes the
     dataset rows those thresholds reference.
+
+    The CLI runs :func:`app.seed.demo.seed_demo` after this call, so
+    ``python -m app.seed reset`` ends in the clean deterministic dataset
+    instead of an empty one.
     """
 
     resolved_mode = mode if isinstance(mode, Mode) else Mode(mode)
@@ -735,13 +1004,33 @@ def reset_seed(
     ):
         delete_seeded_replay_cases(session, fixtures_dir=resolved_dir)
 
+    # Ingested and operator-created rows of this mode reference seeded
+    # thresholds/points/regions with RESTRICT; clear them first (T1-90).
+    _purge_derived_rows(session, seeded=seeded, mode=resolved_mode)
+
     # Rule thresholds reference regions with RESTRICT and are not part of the
     # dataset counts above; remove the deterministic seed rows first.
     _reset_rule_thresholds(session, resolved_dir, mode=resolved_mode)
     _reset_priority_weights(session, resolved_dir, mode=resolved_mode)
 
+    # ``timber_species`` is shared by both namespaces (no mode column). A LIVE
+    # reset leaves it in place while REPLAY rows still reference it; the load
+    # that follows upserts the same deterministic rows.
+    other_mode = Mode.REPLAY if resolved_mode is Mode.LIVE else Mode.LIVE
+    keep_shared_species = bool(seeded["timber_species"]) and _shared_species_referenced_by(
+        session, mode=other_mode
+    )
+    if keep_shared_species:
+        logger.info(
+            "seed reset keeps shared timber_species: still referenced by %s rows",
+            other_mode.value,
+        )
+
     for key, model in RESET_ORDER:
         ids = seeded[key]
+        if model is TimberSpecies and keep_shared_species:
+            counts[key] = 0
+            continue
         statement = delete(model).where(model.id.in_(ids))
         if hasattr(model, "mode"):
             statement = statement.where(model.mode == resolved_mode)

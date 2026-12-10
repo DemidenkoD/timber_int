@@ -312,36 +312,6 @@ def _reset_rate_limiter() -> Iterator[None]:
 
 
 @pytest.fixture()
-def run_alembic(auth_engine: Engine):
-    """Run an Alembic upgrade/downgrade against the isolated test database."""
-
-    def _run(direction: str, revision: str) -> None:
-        previous = os.environ.get("DATABASE_URL")
-        os.environ["DATABASE_URL"] = TEST_DATABASE_URL
-        try:
-            config = alembic_config()
-            if direction == "upgrade":
-                command.upgrade(config, revision)
-            elif direction == "downgrade":
-                _clear_v02_guards(auth_engine)
-                if revision == "0001_initial_schema":
-                    # 0011 is forward-only; rebuild the old baseline shape.
-                    reset_public_schema(auth_engine)
-                    command.upgrade(config, revision)
-                else:
-                    command.downgrade(config, revision)
-            else:  # pragma: no cover - test bug guard
-                raise ValueError(direction)
-        finally:
-            if previous is None:
-                os.environ.pop("DATABASE_URL", None)
-            else:
-                os.environ["DATABASE_URL"] = previous
-
-    return _run
-
-
-@pytest.fixture()
 def operator(db_session: Session) -> User:
     """The seeded demo operator with both roles and a known password."""
 

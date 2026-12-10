@@ -3,7 +3,7 @@
 The suite uses the isolated ``timber_t169_test`` PostGIS database (override with
 ``STOCKPILE_TEST_DATABASE_URL``); the shared ``DATABASE_URL`` is never migrated.
 The database is created when missing, the schema comes from the real Alembic
-chain to head ``0010_stockpile_five_state``, and every test starts and ends with
+chain to head (the single T1-85 baseline), and every test starts and ends with
 empty tables.
 
 ``REPLAY_NOW`` is unset for every test by default, so a REPLAY write without a
@@ -37,11 +37,6 @@ from app.db.session import get_session
 from app.main import create_app
 
 BACKEND_DIR = Path(__file__).resolve().parents[3] / "src" / "backend"
-
-#: T1-68's migration is the pinned single head this suite exercises. ``head`` is
-#: not used: the T1-71 demand-retirement migration may land while this suite is
-#: still being developed, and the stockpile tests must not run past 0010.
-STOCKPILE_REVISION = "0010_stockpile_five_state"
 
 TEST_DATABASE_URL = os.environ.get(
     "STOCKPILE_TEST_DATABASE_URL",

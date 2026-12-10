@@ -45,7 +45,10 @@ APPEND_ONLY_TABLES = ("rule_thresholds", "warning_versions", "priority_weight_ve
 # predicate test proves each is exactly ``mode == REPLAY``.
 ORM_EXEMPT: dict[str, frozenset[str]] = {
     "rule_thresholds": frozenset({"rules/seed.py", "replay/service.py"}),
-    "warning_versions": frozenset(),
+    # The LIVE seed reset purges regenerable provider rows for its own mode only
+    # (seed/loader.py `_purge_derived_rows`), the same scoped repair replay does
+    # for REPLAY; the append-only rule still holds for every API path.
+    "warning_versions": frozenset({"seed/loader.py"}),
     "priority_weight_versions": frozenset({"priority/seed.py", "replay/service.py"}),
 }
 

@@ -7,12 +7,15 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.models import Region, RuleThreshold
-from app.models.enums import Mode
+from app.models.enums import Mode, OpportunityStatus
 from app.seed.coverage import (
+    CASE_BUCKET_FLOORS,
     IMPACTFUL_RULE_FLOOR,
     OPEN_REPLAY_CASE_FLOOR,
+    REGION_CASE_FLOOR,
     RESTRICTED_CONTRACTOR_FLOOR,
     SPECIES_FLOOR,
+    STOCKPILE_ROW_FLOOR,
     SeedCoverageError,
     collect_coverage,
     coverage_exit_code,
@@ -45,16 +48,26 @@ def test_seeded_dataset_meets_every_floor_and_prints_a_passing_report(
         assert ensure_coverage(session) == report
 
         assert tuple(region.code for region in report.regions) == REGION_CODES
+        assert report.stockpile_rows >= STOCKPILE_ROW_FLOOR
+        for status, floor in CASE_BUCKET_FLOORS.items():
+            assert report.case_buckets[status.value] == floor
+        assert set(report.case_buckets) == {
+            OpportunityStatus.CLOSED.value,
+            OpportunityStatus.IN_TRANSPORT.value,
+            OpportunityStatus.IN_PROGRESS.value,
+            OpportunityStatus.OPEN.value,
+        }
         for region in report.regions:
             assert region.species_present >= SPECIES_FLOOR
-            assert region.active_order_volume_m3 > 0
             assert region.impactful_rules >= IMPACTFUL_RULE_FLOOR
             assert region.restricted_contractors >= RESTRICTED_CONTRACTOR_FLOOR
+            assert region.live_cases >= REGION_CASE_FLOOR
             assert region.open_replay_cases >= OPEN_REPLAY_CASE_FLOOR
             assert region.passed
 
         text = format_coverage_report(report)
-        assert "Seed coverage report (D-67)" in text
+        assert "Seed coverage report (D-67" in text
+        assert "Stockpile rows:" in text
         assert "RESULT: PASS" in text
         for code in REGION_CODES:
             assert code in text

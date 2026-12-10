@@ -2,7 +2,16 @@
 
 from __future__ import annotations
 
-from app.auth.rate_limit import SlidingWindowRateLimiter
+import pytest
+
+from app.auth.rate_limit import (
+    REFRESH_MAX_REQUESTS,
+    REFRESH_MAX_REQUESTS_DEFAULT,
+    REFRESH_MAX_REQUESTS_ENV,
+    SlidingWindowRateLimiter,
+    refresh_max_requests_from_env,
+    refresh_rate_limiter,
+)
 
 
 def test_limits_after_max_attempts_and_reports_retry_after() -> None:
@@ -73,3 +82,21 @@ def test_new_keys_are_rejected_when_the_store_is_saturated() -> None:
     # An already tracked key can still record (its counter is preserved).
     assert limiter.record("key-0", now=0.0) is True
     assert limiter.is_limited("key-0", now=0.0) is True
+
+
+def test_refresh_budget_defaults_to_60_and_honours_env_override(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """T1-89: the NFR-03 refresh throttle stays at 60/min unless overridden."""
+
+    monkeypatch.delenv(REFRESH_MAX_REQUESTS_ENV, raising=False)
+    assert refresh_max_requests_from_env() == REFRESH_MAX_REQUESTS_DEFAULT == 60
+    assert refresh_rate_limiter.max_attempts == REFRESH_MAX_REQUESTS
+
+    monkeypatch.setenv(REFRESH_MAX_REQUESTS_ENV, "240")
+    assert refresh_max_requests_from_env() == 240
+    assert refresh_max_requests_from_env({REFRESH_MAX_REQUESTS_ENV: "90"}) == 90
+
+    monkeypatch.setenv(REFRESH_MAX_REQUESTS_ENV, "0")
+    with pytest.raises(ValueError):
+        refresh_max_requests_from_env()

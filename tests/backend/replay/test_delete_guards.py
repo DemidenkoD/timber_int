@@ -6,7 +6,7 @@ import pytest
 
 import app.models  # noqa: F401  (register every mapper/table on Base)
 from app.db.base import Base
-from app.models.cases import OpportunityAlert, OpportunityDemand
+from app.models.cases import OpportunityAlert
 from app.models.mixins import ModeMixin
 from app.replay.service import (
     NON_SCENARIO_MODE_TABLES,
@@ -39,7 +39,7 @@ def test_scenario_delete_statement_is_replay_scoped(key: str, model) -> None:
     assert "REPLAY" in params, (key, params)
     assert "LIVE" not in params, (key, params)
 
-    if model in (OpportunityAlert, OpportunityDemand):
+    if model is OpportunityAlert:
         assert "opportunity_id" in rendered, (key, rendered)
         assert "acquisition_opportunities" in rendered, (key, rendered)
 
@@ -68,10 +68,7 @@ def test_every_mode_bearing_table_is_covered_by_the_replay_policy() -> None:
     assert not (mode_tables - covered), {
         "uncovered": sorted(mode_tables - covered),
     }
-    assert covered - mode_tables == {
-        "opportunity_alerts",
-        "opportunity_demands",
-    }, sorted(covered - mode_tables)
+    assert covered - mode_tables == {"opportunity_alerts"}, sorted(covered - mode_tables)
 
     # Every NON_SCENARIO exclusion must be a real table that reset_seed actually
     # deletes (RESET_ORDER is the exact delete set), so arbitrary strings cannot

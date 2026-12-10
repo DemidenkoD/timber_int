@@ -38,12 +38,30 @@ EXPECTED_COUNTS = {
     "contractors": 15,
     "contractor_regions": 15,
     "contractor_capabilities": 31,
+    "species_stockpiles": 11,
+    "stockpile_movements": 1,
+    "seeded_cases": 8,
 }
 
-# Reset also visits case_species_lines (T1-30). The seed dataset never creates
-# them, so the deterministic-id delete matches zero rows; the key is still part
-# of RESET_ORDER so the mode-bearing table cannot be forgotten.
-EXPECTED_RESET_COUNTS = {**EXPECTED_COUNTS, "case_species_lines": 0}
+# ``reset`` returns one count per RESET_ORDER entry, not the dataset counts.
+# The seeded LIVE cases add 6 communications (all non-OPEN cases), 6 compliance
+# reviews (2 CLOSED + 2 IN_TRANSPORT + 2 reviewed IN_PROGRESS) and 8 lines.
+EXPECTED_RESET_COUNTS = {
+    "stockpile_movements": 1,
+    "species_stockpiles": 11,
+    "communications": 6,
+    "compliance_reviews": 6,
+    "case_species_lines": 8,
+    "seeded_cases": 8,
+    "species_distributions": 38,
+    "regulatory_restrictions": 16,
+    "contractor_capabilities": 31,
+    "contractor_regions": 15,
+    "monitoring_points": 30,
+    "contractors": 15,
+    "timber_species": 30,
+    "regions": 5,
+}
 
 
 def alembic_config() -> Config:

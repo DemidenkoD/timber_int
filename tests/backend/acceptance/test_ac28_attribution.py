@@ -61,7 +61,7 @@ def _scene(session: Session):
 
 def test_award_and_clear_are_audited(client, db_session: Session) -> None:
     region, manager, _admin, contractor = _scene(db_session)
-    case = make_case(db_session, region=region, status=OpportunityStatus.UNDER_REVIEW)
+    case = make_case(db_session, region=region, status=OpportunityStatus.OPEN)
     db_session.commit()
 
     awarded = _award(client, case, manager, str(contractor.id))
@@ -89,7 +89,7 @@ def test_award_and_clear_are_audited(client, db_session: Session) -> None:
 
 def test_case_shows_unknown_when_no_contractor(client, db_session: Session) -> None:
     region, manager, _admin, contractor = _scene(db_session)
-    case = make_case(db_session, region=region, status=OpportunityStatus.UNDER_REVIEW)
+    case = make_case(db_session, region=region, status=OpportunityStatus.OPEN)
     db_session.commit()
 
     # UNKNOWN is the documented rendering of the nullable attribution (D-64):
@@ -107,6 +107,15 @@ def test_case_shows_unknown_when_no_contractor(client, db_session: Session) -> N
     assert cleared.status_code == 200, cleared.text
     detail = client.get(f"{API}/cases/{case.id}", headers=auth_headers(manager))
     assert detail.json()["awarded_contractor"] is None
+
+    # A terminal case rejects the award: CLOSED/FAILED are final (D-91).
+    case.status = OpportunityStatus.CLOSED
+    case.acquired_volume_m3 = 10
+    case.effort_hours = 1
+    db_session.commit()
+    rejected = _award(client, case, manager, str(contractor.id))
+    assert rejected.status_code == 409, rejected.text
+    assert rejected.json()["code"] == "CASE_TERMINAL"
 
 
 # ---------------------------------------------------------------------------
@@ -198,7 +207,7 @@ def test_performance_derives_only_from_closed_cases(client, db_session: Session)
     make_case(
         db_session,
         region=region,
-        status=OpportunityStatus.DISMISSED,
+        status=OpportunityStatus.FAILED,
         closed_at=now,
         awarded_contractor_id=contractor.id,
     )
@@ -206,7 +215,7 @@ def test_performance_derives_only_from_closed_cases(client, db_session: Session)
     make_case(
         db_session,
         region=region,
-        status=OpportunityStatus.UNDER_REVIEW,
+        status=OpportunityStatus.OPEN,
         awarded_contractor_id=contractor.id,
     )
     db_session.commit()
@@ -258,7 +267,7 @@ def test_null_performance_is_never_rendered_as_zero(client, db_session: Session)
     make_case(
         db_session,
         region=region,
-        status=OpportunityStatus.UNDER_REVIEW,
+        status=OpportunityStatus.OPEN,
         awarded_contractor_id=open_contractor.id,
     )
     db_session.commit()
@@ -288,17 +297,19 @@ def test_null_performance_is_never_rendered_as_zero(client, db_session: Session)
 # ---------------------------------------------------------------------------
 
 
-def test_awarding_changes_no_priority_shortlist_compliance_or_approval(
+def test_awarding_changes_no_priority_shortlist_compliance_or_confirmation(
     client, db_session: Session
 ) -> None:
     region, manager, admin, contractor = _scene(db_session)
     second = make_contractor(db_session, "Second Fictional Co")
     cover_contractor(db_session, second, region)
+    specialist = make_user(db_session, roles=["specialist"], region_ids=[region.id])
     species = make_species(db_session, "Swietenia macrophylla")
     case = make_case(
         db_session,
         region=region,
-        status=OpportunityStatus.COMPLIANCE_REVIEW,
+        status=OpportunityStatus.IN_PROGRESS,
+        owner_id=specialist.id,
         priority_score=73.5,
     )
     make_line(db_session, case, species=species, expected_volume_m3=40)
@@ -313,6 +324,8 @@ def test_awarding_changes_no_priority_shortlist_compliance_or_approval(
             "status": body["status"],
             "compliance_reviews": body["compliance_reviews"],
             "compliance_checklist": body["compliance_checklist"],
+            "confirmation_reference": body["confirmation_reference"],
+            "confirmed_at": body["confirmed_at"],
         }
 
     def shortlist() -> dict:
@@ -327,33 +340,38 @@ def test_awarding_changes_no_priority_shortlist_compliance_or_approval(
         body.pop("generated_at", None)
         return body
 
-    def approval_attempt():
+    def transport_attempt():
         current = client.get(f"{API}/cases/{case.id}", headers=auth_headers(manager)).json()
         return transition(
             client,
             case,
             manager,
-            OpportunityStatus.APPROVED,
+            OpportunityStatus.IN_TRANSPORT,
             version=current["version"],
-            reason="Evidence reviewed and accepted",
+            reason="Acquisition confirmed",
+            confirmation_reference="PO-FICTIONAL-AC28",
+            confirmed_at="2026-05-20",
         )
 
     before_state = case_state()
     before_shortlist = shortlist()
-    before_approval = approval_attempt()
-    assert before_approval.status_code == 409, before_approval.text
+    before_transport = transport_attempt()
+    # No passing C-05 review yet: the gate blocks with the compliance code.
+    assert before_transport.status_code == 409, before_transport.text
+    assert before_transport.json()["code"] == "COMPLIANCE_INCOMPLETE"
 
     awarded = _award(client, case, manager, str(contractor.id))
     assert awarded.status_code == 200, awarded.text
 
     after_state = case_state()
     after_shortlist = shortlist()
-    after_approval = approval_attempt()
+    after_transport = transport_attempt()
 
     assert after_state == before_state, "awarding changes no priority or compliance state"
     assert after_shortlist == before_shortlist, "shortlist eligibility is unchanged"
-    assert after_approval.status_code == 409, "awarding never bypasses the approval gate"
-    assert after_approval.json()["code"] == before_approval.json()["code"]
+    assert after_transport.status_code == 409, "awarding never bypasses the compliance gate"
+    assert after_transport.json()["code"] == before_transport.json()["code"]
+    assert after_state["confirmation_reference"] is None, "awarding makes no confirmation"
 
     # Contractor approval is a separate, unchanged fact.
     overview = client.get(

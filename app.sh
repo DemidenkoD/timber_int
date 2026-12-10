@@ -55,7 +55,20 @@ load_env() {
 
 migrate() {
   log "applying database migrations"
-  $COMPOSE run --rm --no-deps -e RUN_MIGRATIONS=1 api alembic upgrade head
+  # A freshly created Postgres volume starts a temporary server for init, then
+  # restarts it. `docker compose ... --wait` can report the temporary server as
+  # healthy, so the first migration attempt may hit "connection refused" even
+  # though the database is about to accept connections. Retry instead of
+  # failing the whole start.
+  local attempt=1
+  until $COMPOSE run --rm --no-deps -e RUN_MIGRATIONS=1 api alembic upgrade head; do
+    if [ "$attempt" -ge 5 ]; then
+      die "database migrations failed after $attempt attempts"
+    fi
+    attempt=$((attempt + 1))
+    log "database not ready for migrations yet; retrying ($attempt/5)"
+    sleep 3
+  done
 }
 
 # Seed only an empty database. Re-seeding on every start would silently revert

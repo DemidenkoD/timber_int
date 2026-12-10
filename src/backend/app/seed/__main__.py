@@ -6,9 +6,11 @@ Usage::
     python -m app.seed load --reset
     python -m app.seed reset
 
-``load`` is idempotent and ``reset`` removes only rows whose deterministic
-UUIDs come from the checked-in dataset. Both operations run in one transaction
-with the caller's database session. No network calls are made.
+``load`` is idempotent; ``reset`` removes the seeded rows *and the mode-scoped
+activity that references them* (ingested alerts, derived cases, movements), then
+reloads the deterministic dataset, so ``reset`` always ends in clean demo data
+instead of an empty database. Both operations run in one transaction with the
+caller's database session. No network calls are made.
 """
 
 from __future__ import annotations
@@ -94,7 +96,10 @@ def build_parser() -> argparse.ArgumentParser:
         choices=("load", "reset"),
         nargs="?",
         default="load",
-        help="load (default) upserts; reset removes only deterministically seeded rows",
+        help=(
+            "load (default) upserts; reset purges the seeded rows and the activity "
+            "that cites them, then reloads the deterministic dataset"
+        ),
     )
     parser.add_argument(
         "--reset",
@@ -117,20 +122,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         with get_session_factory()() as session:
             if args.action == "reset" or args.reset:
                 reset_seed(session, fixtures_dir=args.fixtures_dir)
-            if args.action == "load":
-                result = seed_demo(session, fixtures_dir=args.fixtures_dir)
-                report = result.coverage
-                # The report is always printed, pass or fail; the exit code is
-                # what makes a missed floor loud in ``./app.sh seed``.
-                print(format_coverage_report(report))
-                if coverage_exit_code(report) != 0:
-                    logger.error(
-                        "seed coverage invariant failed: %s",
-                        "; ".join(report.problems),
-                    )
-                    session.rollback()
-                    return coverage_exit_code(report)
-                maybe_seed_admin(session)
+            # Both actions finish by loading: ``reset`` restores the clean
+            # deterministic demo dataset after the purge, ``load`` is the
+            # idempotent upsert path.
+            result = seed_demo(session, fixtures_dir=args.fixtures_dir)
+            report = result.coverage
+            # The report is always printed, pass or fail; the exit code is
+            # what makes a missed floor loud in ``./app.sh seed``.
+            print(format_coverage_report(report))
+            if coverage_exit_code(report) != 0:
+                logger.error(
+                    "seed coverage invariant failed: %s",
+                    "; ".join(report.problems),
+                )
+                session.rollback()
+                return coverage_exit_code(report)
+            maybe_seed_admin(session)
             session.commit()
     except SeedDataError as exc:
         logger.error("seed failed: %s", exc)

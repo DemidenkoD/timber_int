@@ -1,8 +1,9 @@
 """One idempotent demo-seed transaction: LIVE + REPLAY + coverage.
 
 ``python -m app.seed load`` uses this so a fresh database has everything the
-D-67 coverage invariant needs: the LIVE operational dataset, the REPLAY
-reference namespace (regions/orders/rules) and the five SYNTHETIC REPLAY cases.
+D-67/D-92 coverage invariant needs: the LIVE operational dataset with its
+per-species stockpile rows and eight five-state cases, the REPLAY reference
+namespace (regions/stockpiles/rules) and the five SYNTHETIC REPLAY cases.
 The caller owns the transaction and commits only after the coverage report
 passes.
 """

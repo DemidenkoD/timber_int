@@ -47,6 +47,7 @@ services:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-timber}:${POSTGRES_PASSWORD:-timber}@db:5432/${POSTGRES_DB:-timber}
       STORAGE_PATH: /data/storage
       FIXTURES_DIR: /fixtures
+      AUTH_REFRESH_MAX_REQUESTS: ${AUTH_REFRESH_MAX_REQUESTS:-60}
     depends_on:
       db:
         condition: service_healthy

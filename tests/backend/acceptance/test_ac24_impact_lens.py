@@ -1,4 +1,4 @@
-"""AC-24 — Alert impact lens and knowledge-base match (D-61/D-66/D-69).
+"""AC-24 — Alert impact lens and knowledge-base match (D-61/D-66/D-69/D-89).
 
 The tests read like the acceptance criterion:
 
@@ -6,8 +6,9 @@ The tests read like the acceptance criterion:
 * hidden advisory/context/unknown counts are always present and exhaustive,
 * an unclassified alert renders ``UNKNOWN`` under "show all" (never absent),
 * every alert detail cites its classification basis, provider and fetch time,
-* candidate species are ``presence ∩ ACTIVE order ∩ susceptibility`` with
-  ``PRECIP`` reachable, and matching orders carry remaining m³,
+* candidate species are ``presence ∩ stockpile to_acquire_m3 > 0 ∩
+  susceptibility`` with ``PRECIP`` reachable, and the matching stock block
+  carries species + ``desired_m3`` only (a region reader never gets the gap),
 * the lens never changes correlation, priority or compliance.
 """
 
@@ -20,7 +21,6 @@ from acceptance_support import (
     OVERLAY_PROVIDER,
     auth_headers,
     make_case,
-    make_demand,
     make_distribution,
     make_ingestion_run,
     make_internal_alert,
@@ -30,13 +30,13 @@ from acceptance_support import (
     make_overlay_alert,
     make_region,
     make_species,
+    make_stockpile,
     make_threshold,
     make_user,
 )
 from sqlalchemy.orm import Session
 
 from app.models.enums import (
-    DemandScope,
     HazardClass,
     ImpactTier,
     Mode,
@@ -327,7 +327,7 @@ def test_overlay_warning_is_always_context_only(client, db_session: Session) -> 
 
 
 # ---------------------------------------------------------------------------
-# Candidate species and matching orders
+# Candidate species and matching stock
 # ---------------------------------------------------------------------------
 
 
@@ -349,7 +349,7 @@ def _candidate_scene(session: Session):
     low = make_species(session, "Cedrela odorata")
     wrong_key = make_species(session, "Hymenaea courbaril")
     uncertain = make_species(session, "Uncertainus specimen")
-    no_order = make_species(session, "Handroanthus impetiginosus")
+    no_gap = make_species(session, "Handroanthus impetiginosus")
     make_distribution(session, high, region, susceptibility={"WIND": "HIGH"})
     make_distribution(session, low, region, susceptibility={"WIND": "LOW"})
     make_distribution(session, wrong_key, region, susceptibility={"FLOOD": "LOW"})
@@ -360,28 +360,25 @@ def _candidate_scene(session: Session):
         presence=PresenceStatus.UNCERTAIN,
         susceptibility={"WIND": "HIGH"},
     )
-    make_distribution(session, no_order, region, susceptibility={"WIND": "HIGH"})
+    make_distribution(session, no_gap, region, susceptibility={"WIND": "HIGH"})
 
-    regional = make_demand(session, species=high, region=region, quantity=100, unit="m³")
-    global_order = make_demand(
-        session,
-        species=low,
-        scope=DemandScope.GLOBAL,
-        quantity=80,
-        unit="m³",
+    # A global stockpile row with to_acquire > 0 is the second candidate filter.
+    make_stockpile(session, high, desired_m3=100)
+    make_stockpile(session, low, desired_m3=80)
+    make_stockpile(session, wrong_key, desired_m3=40)
+    make_stockpile(session, uncertain, desired_m3=50)
+    # This one is already covered: desired 10, in stock 10 -> to_acquire == 0.
+    covered = make_stockpile(session, no_gap, desired_m3=10)
+    covered_case = make_case(
+        session, region=region, status=OpportunityStatus.CLOSED, acquired_volume_m3=10
     )
-    make_demand(session, species=wrong_key, region=region, quantity=40, unit="m³")
-    make_demand(session, species=uncertain, region=region, quantity=50, unit="m³")
+    make_line(session, covered_case, species=no_gap, acquired_volume_m3=10)
+    assert covered.desired_m3 == 10
 
-    # An open case line gives the regional order measurable remaining m³.
-    open_case = make_case(session, region=region, status=OpportunityStatus.UNDER_REVIEW)
-    make_line(
-        session,
-        open_case,
-        species=high,
-        demand=regional,
-        expected_volume_m3=40,
-    )
+    # An open case line gives the high species measurable potential, which is
+    # never subtracted from the gap.
+    open_case = make_case(session, region=region, status=OpportunityStatus.OPEN)
+    make_line(session, open_case, species=high, expected_volume_m3=40)
     session.commit()
     return {
         "region": region,
@@ -391,13 +388,13 @@ def _candidate_scene(session: Session):
         "low": low,
         "wrong_key": wrong_key,
         "uncertain": uncertain,
-        "no_order": no_order,
-        "regional": regional,
-        "global_order": global_order,
+        "no_gap": no_gap,
     }
 
 
-def test_candidates_are_presence_order_and_susceptibility(client, db_session: Session) -> None:
+def test_candidates_are_presence_stockpile_gap_and_susceptibility(
+    client, db_session: Session
+) -> None:
     scene = _candidate_scene(db_session)
     impact = _detail(client, scene["user"], scene["region"], scene["alert"])["impact"]
 
@@ -405,12 +402,12 @@ def test_candidates_are_presence_order_and_susceptibility(client, db_session: Se
     assert set(candidates) == {
         str(scene["high"].id),
         str(scene["low"].id),
-    }, "candidate = present ∩ ACTIVE order ∩ susceptible to the hazard class"
+    }, "candidate = present ∩ stockpile to_acquire_m3 > 0 ∩ susceptible to the hazard class"
     assert candidates[str(scene["high"].id)]["susceptibility"] == "HIGH"
     # LOW is still a candidate; only a missing key is excluded.
     assert candidates[str(scene["low"].id)]["susceptibility"] == "LOW"
-    # A present species with no ACTIVE order is not a candidate.
-    assert str(scene["no_order"].id) not in candidates
+    # Present + susceptible, but the stockpile target is already covered.
+    assert str(scene["no_gap"].id) not in candidates
     # Unknown presence and a missing susceptibility key are excluded and counted.
     assert str(scene["uncertain"].id) not in candidates
     assert impact["excluded_unknown_presence"] == 1
@@ -418,16 +415,22 @@ def test_candidates_are_presence_order_and_susceptibility(client, db_session: Se
     assert impact["presence_known"] is True
     assert "SUSCEPTIBILITY:WIND" in impact["basis"]
 
-    # The matching regional order carries its derived remaining volume in m³.
-    orders = {row["demand_id"]: row for row in impact["matching_orders"]}
-    regional_row = orders[str(scene["regional"].id)]
-    assert regional_row["scope"] == "REGIONAL"
-    assert regional_row["unit"] == "m³"
-    assert regional_row["received"] == 0.0
-    assert regional_row["potential"] == 40.0
-    assert regional_row["remaining"] == 60.0
-    assert regional_row["progress_state"] == "KNOWN"
-    assert str(scene["high"].id) in {str(row["species_id"]) for row in impact["matching_orders"]}
+    # The matching stock block is species + desired_m3 only (D-89): a region
+    # reader never receives the gap or an in-stock figure. It carries every
+    # present species with a gap, including the one whose susceptibility key is
+    # missing — the gap is a stock fact, not a susceptibility claim.
+    stock = {row["species"]["id"]: row for row in impact["matching_stock"]}
+    assert set(stock) == {
+        str(scene["high"].id),
+        str(scene["low"].id),
+        str(scene["wrong_key"].id),
+    }
+    assert set(stock[str(scene["high"].id)]) == {"species", "desired_m3"}
+    assert stock[str(scene["high"].id)]["desired_m3"] == 100.0
+    assert stock[str(scene["low"].id)]["desired_m3"] == 80.0
+    assert "to_acquire_m3" not in stock[str(scene["high"].id)]
+    # The covered species is absent from both blocks: its gap is zero.
+    assert str(scene["no_gap"].id) not in stock
 
 
 def test_precip_susceptibility_key_is_reachable(client, db_session: Session) -> None:
@@ -436,7 +439,7 @@ def test_precip_susceptibility_key_is_reachable(client, db_session: Session) -> 
     admin = make_user(db_session, roles=["admin"], region_ids=["*"])
     rain_species = make_species(db_session, "Preciptus testus")
     make_distribution(db_session, rain_species, region, susceptibility={"PRECIP": "MEDIUM"})
-    order = make_demand(db_session, species=rain_species, region=region, quantity=70, unit="m³")
+    make_stockpile(db_session, rain_species, desired_m3=70)
     alert = make_official_alert(db_session, region=region, run=run, alert_type="Heavy Rain")
     db_session.commit()
 
@@ -447,7 +450,7 @@ def test_precip_susceptibility_key_is_reachable(client, db_session: Session) -> 
     candidates = {row["species_id"]: row for row in impact["candidate_species"]}
     assert str(rain_species.id) in candidates
     assert candidates[str(rain_species.id)]["susceptibility"] == "MEDIUM"
-    assert str(order.id) in {row["demand_id"] for row in impact["matching_orders"]}
+    assert str(rain_species.id) in {row["species"]["id"] for row in impact["matching_stock"]}
 
 
 def test_region_less_out_of_theatre_warning_is_not_attributed(client, db_session: Session) -> None:
@@ -518,7 +521,7 @@ def test_lens_never_changes_cases_priority_or_compliance(client, db_session: Ses
     case = make_case(
         db_session,
         region=region,
-        status=OpportunityStatus.COMPLIANCE_REVIEW,
+        status=OpportunityStatus.IN_PROGRESS,
         priority_score=73.5,
     )
     db_session.commit()
@@ -528,9 +531,9 @@ def test_lens_never_changes_cases_priority_or_compliance(client, db_session: Ses
 
     # The lens visibly changes the alert set...
     assert _alert_ids(default) != _alert_ids(show_all)
-    # ...but not the case set, its priority, its orders or the windows.
+    # ...but not the case set, its priority, its stock block or the windows.
     assert default["open_cases"] == show_all["open_cases"]
-    assert default["orders"] == show_all["orders"]
+    assert default["stock"] == show_all["stock"]
     assert default["windows"] == show_all["windows"]
     assert any(row["id"] == str(case.id) for row in default["open_cases"])
 

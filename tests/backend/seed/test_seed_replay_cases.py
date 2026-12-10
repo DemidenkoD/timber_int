@@ -44,15 +44,15 @@ def test_one_open_synthetic_replay_case_per_region(
             assert case.dedup_key and case.dedup_key.startswith("SEED-REPLAY-")
             assert case.id == replay_case_seed_id(case.case_key, mode=Mode.REPLAY)
 
-        # No LIVE case is created by the demo seed.
-        assert (
-            session.scalar(
-                select(func.count())
-                .select_from(AcquisitionOpportunity)
-                .where(AcquisitionOpportunity.mode == Mode.LIVE)
+        # The LIVE seed now creates the eight D-92 cases; the five synthetic
+        # REPLAY coverage cases are separate and mode-scoped.
+        live_cases = list(
+            session.scalars(
+                select(AcquisitionOpportunity).where(AcquisitionOpportunity.mode == Mode.LIVE)
             )
-            == 0
         )
+        assert len(live_cases) == 8
+        assert all(case.mode is Mode.LIVE for case in live_cases)
 
 
 def test_replay_cases_have_natural_species_lines(
@@ -61,7 +61,9 @@ def test_replay_cases_have_natural_species_lines(
     _seed(session_factory, seed_fixtures_dir)
 
     with session_factory() as session:
-        lines = list(session.scalars(select(CaseSpeciesLine)))
+        lines = list(
+            session.scalars(select(CaseSpeciesLine).where(CaseSpeciesLine.mode == Mode.REPLAY))
+        )
         assert lines
         assert all(line.mode is Mode.REPLAY for line in lines)
         assert all(line.unit == "m³" for line in lines)
@@ -92,7 +94,12 @@ def test_replay_case_seed_is_idempotent(
                 select(AcquisitionOpportunity.id).where(AcquisitionOpportunity.mode == Mode.REPLAY)
             )
         )
-        first_lines = sorted(str(value) for value in session.scalars(select(CaseSpeciesLine.id)))
+        first_lines = sorted(
+            str(value)
+            for value in session.scalars(
+                select(CaseSpeciesLine.id).where(CaseSpeciesLine.mode == Mode.REPLAY)
+            )
+        )
 
     _seed(session_factory, seed_fixtures_dir)
     with session_factory() as session:
@@ -102,12 +109,31 @@ def test_replay_case_seed_is_idempotent(
                 select(AcquisitionOpportunity.id).where(AcquisitionOpportunity.mode == Mode.REPLAY)
             )
         )
-        second_lines = sorted(str(value) for value in session.scalars(select(CaseSpeciesLine.id)))
-        assert session.scalar(select(func.count()).select_from(AcquisitionOpportunity)) == 5
+        second_lines = sorted(
+            str(value)
+            for value in session.scalars(
+                select(CaseSpeciesLine.id).where(CaseSpeciesLine.mode == Mode.REPLAY)
+            )
+        )
+        assert (
+            session.scalar(
+                select(func.count())
+                .select_from(AcquisitionOpportunity)
+                .where(AcquisitionOpportunity.mode == Mode.REPLAY)
+            )
+            == 5
+        )
 
     assert first == second
     assert first_lines == second_lines
 
 
-def test_seeded_replay_cases_are_open_statuses_only() -> None:
-    assert OpportunityStatus.DETECTED not in TERMINAL_CASE_STATUSES
+def test_seeded_replay_cases_are_remapped_to_open() -> None:
+    """D-91: the five synthetic REPLAY cases use the five-state vocabulary."""
+
+    from app.seed.replay_cases import load_replay_case_dataset
+
+    dataset = load_replay_case_dataset()
+    assert len(dataset.cases) == 5
+    assert all(case.status is OpportunityStatus.OPEN for case in dataset.cases)
+    assert OpportunityStatus.OPEN not in TERMINAL_CASE_STATUSES
