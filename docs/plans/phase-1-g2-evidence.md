@@ -1,8 +1,11 @@
 # Phase 1 — G2 Evidence Pack
 
-**Status:** **G2 accepted** by the project owner on 2026-12-08, on the v0.2 tree.
-The annotated tag `phase-1-baseline` marks this commit; the verified code tree is
-`baseline` (the only difference is this status paragraph and D-84).
+**Status:** **G2 was accepted** by the project owner on 2026-12-08, on the v0.2
+tree. That tag is **not present in this repository**: D-103 squashed the history
+to one `baseline` commit, so the tag object did not survive. The v0.3 addendum
+(§10) is the tree now offered for acceptance; when the owner accepts it, the
+annotated tag `phase-1-baseline` is cut at that commit. Until then Phase 2 stays
+blocked.
 
 The tag was first cut on 2026-12-07 at `baseline` during the earlier G2 pass, before
 the owner's alerts → orders → cases refocus (T1-38…T1-51) and the workspace
@@ -242,8 +245,9 @@ the assumptions and the open decisions above.
 
 ## 9. Post-baseline addendum (2026-12-08)
 
-The accepted pack above describes the tree tagged `phase-1-baseline` (`baseline`,
-code tree `baseline`). Three small owner-approved follow-ups landed afterwards as
+The accepted pack above describes the v0.2 tree that was tagged `phase-1-baseline`
+at the time (the tag object itself was lost in the D-103 squash; see the status
+note at the top of this file). Three small owner-approved follow-ups landed afterwards as
 additive commits; they do not move the tag and do not change any accepted
 behaviour.
 
@@ -289,7 +293,8 @@ addendum records the re-verification on the v0.3 tree; nothing above is edited.
 | Backend + acceptance | `pytest tests/backend` | **1,383 passed / 1 skipped** (1,384 collected), exit 0 |
 | Integration + support | `make test-integration test-support` | 358 + 74 = **432 passed**, exit 0 for both |
 | Frontend unit + build | `scripts/verify-frontend.sh --full` | `[verify-frontend] OK` — unit suite, tsc, ESLint and the production build all green |
-| Real-stack E2E | `E2E_MUTATE=1 --workers=1 npx playwright test` | **43 passed (1.5m)**, 10 files, report `/tmp/opencode/evidence-t193-final`, screenshots `screens/` |
+| Real-stack E2E | `E2E_MUTATE=1 --workers=1 npx playwright test` | **43 passed (1.1m)**, 10 files, report `/tmp/opencode/evidence-t194-final`, screenshots `screens/` — run on a **from-scratch stack** (§10.6) |
+| Fresh bootstrap | `./app.sh reset --yes` → `./app.sh start` → `./app.sh seed reset` | volumes deleted, all five services healthy, migration `0001_baseline (head)` on an empty database, seed `RESULT: PASS`, `LIVE` 8 / `REPLAY` 5 cases, `/health/ready` 200 — the demo host bootstraps with images alone |
 | Migrations | `alembic upgrade head` → `current` → `check` → `downgrade base` → `upgrade head` on `timber_t180_mig_test` | single head `0001_baseline`; `current` = `0001_baseline (head)`; "No new upgrade operations detected."; round-trip clean; live `timber` at `0001_baseline` |
 | Seed | `./app.sh seed` | exit 0, `rows=200` LIVE and REPLAY, `RESULT: PASS` (stockpile ≥11, buckets 2/2/2/2, every floor met) |
 | Stack health | `docker compose ps` + `/health/ready` | api, worker, db, web, caddy up; ready 200 |
@@ -350,3 +355,25 @@ unset for the demo. No Phase 2 code, import or request exists in the tree.
   IN_PROGRESS case, so it depends on the PASSED-review case sorting first.
 - `lib/jsonRequest.ts` remains a second transport that does not emit the 401
   session-invalidated signal (pre-existing, recorded in §7).
+
+### 10.6 Pre-acceptance rehearsal (2026-12-10)
+
+Run in this order on the shared checkout, with the worker stopped only for the
+E2E run so the case counts cannot drift:
+
+1. `./app.sh reset --yes` — containers and the `pgdata`/`storage` volumes removed.
+2. `./app.sh start` — images built, `0001_baseline` applied to an empty database,
+   api/worker/db/web/caddy all healthy, `/health/ready` 200.
+3. `./app.sh seed reset` — `RESULT: PASS` for every region floor; 8 LIVE / 5
+   REPLAY cases; `alembic current` = `0001_baseline (head)`.
+4. Full real-stack E2E (`E2E_MUTATE=1`, `--workers=1`, throttle temporarily 400)
+   — **43 passed (1.1m)**, `/tmp/opencode/evidence-t194-final`.
+5. Throttle restored to 60, worker restarted, `seed reset` re-run, stack healthy.
+
+The queue read path was checked against the running API as part of the same pass:
+`GET /regions/{id}/cases?outcome_group=ongoing` returns `awarded_contractor` for
+the seeded IN_TRANSPORT case (`Maderas del Golfo`) and `null` for OPEN and
+IN_PROGRESS, and the table renders `Maderas del Golfo` / `UNKNOWN` accordingly.
+The earlier "UNKNOWN everywhere" observation came from a stale `web` image, not
+from the serialisation: `cases_read` projects `awarded_contractor` for the list
+endpoint exactly as for the detail endpoint.
