@@ -33,7 +33,7 @@ function workspace(overrides: Partial<WorkspaceResponse> = {}): WorkspaceRespons
     hidden: { advisory_count: 0, context_count: 0, unknown_count: 0 },
     windows: { active_now: 0, next_24h: 0, next_72h: 0, all: 0 },
     freshness: { generated_at: '2026-12-08T10:00:00Z', providers: [] },
-    orders: [],
+    stock: [],
     ...overrides,
   };
 }

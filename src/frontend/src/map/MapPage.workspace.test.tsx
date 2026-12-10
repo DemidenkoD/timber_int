@@ -251,7 +251,7 @@ function alertDetailResponse() {
             common_names: ['Big-leaf mahogany'],
             presence_status: 'NATIVE',
             susceptibility: 'HIGH',
-            active_order_ids: [],
+            desired_m3: 60,
             region_id: REGION_ID,
           },
         ],
@@ -309,7 +309,7 @@ function workspaceResponse(url: string) {  const params = new URL(url, 'http://l
         ? { active_now: 5, next_24h: 6, next_72h: 7, all: 8 }
         : { active_now: 1, next_24h: 2, next_72h: 3, all: 4 },
     freshness: { generated_at: '2026-12-07T10:00:00Z', providers: [] },
-    orders: [],
+    stock: [],
   };
 }
 

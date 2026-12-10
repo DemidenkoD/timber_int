@@ -18,20 +18,6 @@ export interface SpeciesOption {
   presence_status?: string;
 }
 
-/**
- * @deprecated v0.2 order reference. Manual case creation has no per-line order
- * target in v0.3 (D-89); the prop is accepted only so the alerts/map callers
- * keep compiling until they remove it. The value is ignored and never sent.
- */
-export interface OrderOption {
-  demand_id: string;
-  species_id: string;
-  scope?: string;
-  remaining: number | null;
-  unit: string;
-  progress_state?: 'KNOWN' | 'UNKNOWN';
-}
-
 interface CreateCaseDialogProps {
   regionId: string;
   regionCode?: string;
@@ -42,8 +28,6 @@ interface CreateCaseDialogProps {
   canCreate: boolean;
   initialSpeciesIds?: string[];
   speciesOptions?: SpeciesOption[];
-  /** @deprecated Ignored; see `OrderOption`. */
-  orders?: OrderOption[];
   onClose: () => void;
   onCreated?: (created: CaseRecordDetail) => void;
 }
@@ -109,7 +93,6 @@ export function CreateCaseDialog({
   canCreate,
   initialSpeciesIds,
   speciesOptions,
-  orders = [],
   onClose,
   onCreated,
 }: CreateCaseDialogProps) {
@@ -127,10 +110,6 @@ export function CreateCaseDialog({
   const [created, setCreated] = useState<CaseRecordDetail | null>(null);
   const [clientError, setClientError] = useState<string | null>(null);
   const firstSelectRef = useRef<HTMLSelectElement | null>(null);
-
-  // The retired order select is not rendered or sent; the prop is kept only for
-  // the two unowned callers that still construct it (reported for T1-77).
-  void orders;
 
   const replay = mode !== 'LIVE';
 

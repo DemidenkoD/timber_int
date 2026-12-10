@@ -608,7 +608,7 @@ function workspaceWithCases(
     hidden: { advisory_count: 0, context_count: 0, unknown_count: 0 },
     windows: { active_now: 0, next_24h: 0, next_72h: 0, all: 0 },
     freshness: { generated_at: '2026-12-07T10:00:00Z', providers: [] },
-    orders: [],
+    stock: [],
   };
 }
 
@@ -1011,7 +1011,7 @@ describe('MapPage', () => {
           hidden: { advisory_count: 1, context_count: 0, unknown_count: 0 },
           windows: { active_now: 1, next_24h: 2, next_72h: 3, all: 4 },
           freshness: { generated_at: '2026-12-07T10:00:00Z', providers: [] },
-          orders: [],
+          stock: [],
         }),
       alerts: () =>
         json(
@@ -1525,7 +1525,7 @@ describe('MapPage', () => {
           hidden: { advisory_count: 0, context_count: 0, unknown_count: 0 },
           windows: { active_now: 0, next_24h: 0, next_72h: 0, all: 0 },
           freshness: { generated_at: '2026-12-07T10:00:00Z', providers: [] },
-          orders: [],
+          stock: [],
         }),
     });
     renderPage();

@@ -29,9 +29,6 @@ export type ClassificationSource =
   | 'EVENT_TYPE_MAP'
   | 'UNCLASSIFIED';
 export type CaseOutcome = 'ONGOING' | 'SUCCESS' | 'FAILED';
-export type OrderScope = 'REGIONAL' | 'GLOBAL';
-export type OrderPeriod = 'MONTH' | 'QUARTER' | 'YEAR';
-export type OrderProgressState = 'KNOWN' | 'UNKNOWN';
 export type Susceptibility = 'LOW' | 'MEDIUM' | 'HIGH' | 'UNKNOWN';
 export type GeometryType =
   | 'Polygon'
@@ -45,11 +42,18 @@ export interface RegionRefOut {
   name: string;
 }
 
-export interface SpeciesRef {
+/** v0.3 `StockpileSpecies`: species identity on a stock block. */
+export interface StockpileSpecies {
   id: string;
+  code: string;
   scientific_name: string;
-  common_names: string[];
-  cites_appendix: string | null;
+  common_name: string | null;
+}
+
+/** v0.3 `WorkspaceStock`: a region reader sees the species and target only. */
+export interface WorkspaceStock {
+  species: StockpileSpecies;
+  desired_m3: number;
 }
 
 export interface WorkspaceAlert {
@@ -90,19 +94,6 @@ export interface WorkspaceCase {
    * field only when that read failed.
    */
   point?: PointRef | null;
-}
-
-export interface WorkspaceOrder {
-  demand_id: string;
-  species: SpeciesRef;
-  scope: OrderScope;
-  period: OrderPeriod;
-  period_start: string;
-  target_quantity: number;
-  unit: string;
-  remaining: number | null;
-  progress_state: OrderProgressState;
-  region_id: string | null;
 }
 
 export interface WorkspaceHidden {
@@ -157,7 +148,8 @@ export interface WorkspaceResponse {
   hidden: WorkspaceHidden;
   windows: WorkspaceWindows;
   freshness: WorkspaceFreshness;
-  orders: WorkspaceOrder[];
+  /** v0.3 `WorkspaceResponse.stock`: region readers see species + target only. */
+  stock: WorkspaceStock[];
 }
 
 export interface AlertWeatherValues {
@@ -187,24 +179,15 @@ export interface ImpactCandidateSpecies {
   common_names: string[];
   presence_status: string;
   susceptibility: Susceptibility;
-  active_order_ids: string[];
+  /** The species' global stock target (D-89); never the unpublished gap. */
+  desired_m3: number;
   region_id: string;
 }
 
-export interface ImpactMatchingOrder {
-  demand_id: string;
-  species_id: string;
-  scope: OrderScope;
-  region_id: string | null;
-  period: OrderPeriod;
-  period_start: string;
-  target: number;
-  received: number | null;
-  potential: number | null;
-  remaining: number | null;
-  unit: string;
-  status: string;
-  progress_state: OrderProgressState;
+/** v0.3 `ImpactMatchingStock`: species identity plus the region target only. */
+export interface ImpactMatchingStock {
+  species: StockpileSpecies;
+  desired_m3: number;
 }
 
 export interface AlertLinkedCase {
@@ -225,7 +208,11 @@ export interface AlertImpact {
   threshold_version: number | null;
   weather_evidence: AlertWeatherEvidence | null;
   candidate_species: ImpactCandidateSpecies[];
-  matching_orders: ImpactMatchingOrder[];
+  /**
+   * v0.3 `ImpactMatchingStock[]` — present in the region with a stockpile
+   * target and `to_acquire_m3 > 0`. Region readers see the target only (D-89).
+   */
+  matching_stock: ImpactMatchingStock[];
   linked_case: AlertLinkedCase | null;
   context_only: boolean;
   presence_known: boolean;

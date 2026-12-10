@@ -13,7 +13,6 @@ import {
   type AlertDetailResponse,
   type ClassificationSource,
   type ImpactCandidateSpecies,
-  type ImpactMatchingOrder,
 } from '@/lib/apiWorkspace';
 import { formatDateTime } from '@/lib/format';
 import {
@@ -22,7 +21,7 @@ import {
   impactTierTone,
   wmoWeatherLabel,
 } from '@/lib/formatLabels';
-import { CreateCaseDialog, type OrderOption, type SpeciesOption } from '@/cases/CreateCaseDialog';
+import { CreateCaseDialog, type SpeciesOption } from '@/cases/CreateCaseDialog';
 
 export interface AlertDetailLoadedState {
   loaded: boolean;
@@ -78,19 +77,8 @@ function toSpeciesOption(candidate: ImpactCandidateSpecies): SpeciesOption {
   };
 }
 
-function toOrderOption(order: ImpactMatchingOrder): OrderOption {
-  return {
-    demand_id: order.demand_id,
-    species_id: order.species_id,
-    scope: order.scope,
-    remaining: order.remaining,
-    unit: order.unit,
-    progress_state: order.progress_state,
-  };
-}
-
 const ALERT_DETAIL_HELP =
-  'Derived impact, weather evidence, candidate species and matching open orders. Display only — no score or compliance change. Creating a case is still checked by the server: CASE_OPEN, species presence and order scope.';
+  'Derived impact, weather evidence, candidate species and matching stock. Display only — no score or compliance change. Creating a case is still checked by the server: CASE_OPEN and species presence.';
 
 /**
  * Alert detail view used standalone on the Alerts screen and embedded inside
@@ -199,10 +187,10 @@ export function AlertDetailPanel({
         : [],
     [impact],
   );
-  const matchingOrders = useMemo(
+  const matchingStock = useMemo(
     () =>
-      impact && Array.isArray(impact.matching_orders)
-        ? impact.matching_orders
+      impact && Array.isArray(impact.matching_stock)
+        ? impact.matching_stock
         : [],
     [impact],
   );
@@ -214,10 +202,6 @@ export function AlertDetailPanel({
   const candidateOptions = useMemo(
     () => candidateSpecies.map(toSpeciesOption),
     [candidateSpecies],
-  );
-  const orderOptions = useMemo(
-    () => matchingOrders.map(toOrderOption),
-    [matchingOrders],
   );
 
   const replay = mode !== 'LIVE';
@@ -478,7 +462,7 @@ export function AlertDetailPanel({
                       Susceptibility
                     </th>
                     <th scope="col" className="px-2 py-1.5 font-semibold">
-                      Active orders
+                      Desired target
                     </th>
                   </tr>
                 </thead>
@@ -507,7 +491,7 @@ export function AlertDetailPanel({
                         )}
                       </td>
                       <td className="px-2 py-1.5">
-                        {candidate.active_order_ids.length}
+                        {candidate.desired_m3} m³
                       </td>
                     </tr>
                   ))}
@@ -527,84 +511,62 @@ export function AlertDetailPanel({
         </section>
 
         <section
-          aria-labelledby="alert-matching-orders"
+          aria-labelledby="alert-matching-stock"
           className="rounded-md border border-slate-200 bg-white p-3"
         >
           <h4
-            id="alert-matching-orders"
+            id="alert-matching-stock"
             className="text-[10px] font-semibold uppercase tracking-wide text-slate-500"
           >
-            Matching open orders
+            Matching stock
           </h4>
-          {matchingOrders.length === 0 ? (
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-600">
+            Species present in this region that carry a stockpile target with
+            volume still to acquire. Region readers see the species target only;
+            the gap itself is not published here (D-89).
+          </p>
+          {matchingStock.length === 0 ? (
             <p className="mt-2 text-[11px] text-slate-700">
-              No ACTIVE order matches this alert&apos;s species. Remaining
-              volume is UNKNOWN, not zero.
+              No matching stock row is listed in this response. That means this
+              response published no match; it is not an all-clear.
             </p>
           ) : (
             <div
               className="table-scroll mt-2"
               role="region"
-              aria-label="Matching orders table"
+              aria-label="Matching stock table"
               tabIndex={0}
             >
-              <table className="w-full min-w-[560px] border-collapse text-left text-[11px]">
+              <table className="w-full min-w-[420px] border-collapse text-left text-[11px]">
                 <thead>
                   <tr className="border-b border-slate-200 text-[10px] uppercase tracking-wide text-slate-500">
                     <th scope="col" className="px-2 py-1.5 font-semibold">
-                      Scope
+                      Species
                     </th>
                     <th scope="col" className="px-2 py-1.5 font-semibold">
-                      Period
-                    </th>
-                    <th scope="col" className="px-2 py-1.5 font-semibold">
-                      Target
-                    </th>
-                    <th scope="col" className="px-2 py-1.5 font-semibold">
-                      Remaining
-                    </th>
-                    <th scope="col" className="px-2 py-1.5 font-semibold">
-                      Progress
+                      Desired target
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {matchingOrders.map((order) => {
-                    const unknown = order.progress_state === 'UNKNOWN';
-                    const over =
-                      !unknown &&
-                      order.remaining !== null &&
-                      order.remaining < 0;
-                    return (
-                      <tr
-                        key={order.demand_id}
-                        className="border-b border-slate-100"
-                      >
-                        <td className="px-2 py-1.5">{order.scope}</td>
-                        <td className="px-2 py-1.5">
-                          {order.period} · {order.period_start}
-                        </td>
-                        <td className="px-2 py-1.5">
-                          {order.target} {order.unit}
-                        </td>
-                        <td className="px-2 py-1.5">
-                          {unknown || order.remaining === null ? (
-                            <span aria-label="remaining UNKNOWN">—</span>
-                          ) : (
-                            <span
-                              className={
-                                over ? 'font-semibold text-amber-900' : ''
-                              }
-                            >
-                              {order.remaining} {order.unit}
-                              {over ? ' · OVER ORDER' : ''}
-                            </span>
-                          )}
-                        </td>
-                        <td className="px-2 py-1.5">{order.progress_state}</td>
-                      </tr>
-                    );
-                  })}
+                  {matchingStock.map((row) => (
+                    <tr
+                      key={row.species.id}
+                      className="border-b border-slate-100"
+                    >
+                      <td className="px-2 py-1.5">
+                        <span className="font-medium text-slate-900">
+                          {row.species.scientific_name}
+                        </span>
+                        {row.species.common_name ? (
+                          <span className="block text-[10px] text-slate-500">
+                            {row.species.common_name}
+                          </span>
+                        ) : null}
+                      </td>
+                      <td className="px-2 py-1.5">{row.desired_m3} m³</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -800,7 +762,6 @@ export function AlertDetailPanel({
           speciesOptions={
             candidateOptions.length > 0 ? candidateOptions : undefined
           }
-          orders={orderOptions}
           onClose={() => setCreateOpen(false)}
           onCreated={() => {
             reopen();

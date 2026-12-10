@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import type { ComponentProps } from 'react';
@@ -31,7 +31,7 @@ const CANDIDATE = {
   common_names: ['Big-leaf mahogany'],
   presence_status: 'NATIVE',
   susceptibility: 'HIGH' as const,
-  active_order_ids: ['demand-1'],
+  desired_m3: 120,
   region_id: 'region-1',
 };
 
@@ -98,21 +98,15 @@ function detailResponse(
         threshold_version: 3,
         weather_evidence: WEATHER,
         candidate_species: [CANDIDATE],
-        matching_orders: [
+        matching_stock: [
           {
-            demand_id: 'demand-1',
-            species_id: 'sp-1',
-            scope: 'REGIONAL',
-            region_id: 'region-1',
-            period: 'QUARTER',
-            period_start: '2026-10-01',
-            target: 100,
-            received: 20,
-            potential: 30,
-            remaining: 50,
-            unit: 'm³',
-            status: 'ACTIVE',
-            progress_state: 'KNOWN',
+            species: {
+              id: 'sp-1',
+              code: 'SWI-MAC',
+              scientific_name: 'Swietenia macrophylla',
+              common_name: 'Big-leaf mahogany',
+            },
+            desired_m3: 120,
           },
         ],
         linked_case: null,
@@ -121,7 +115,7 @@ function detailResponse(
         excluded_unknown_presence: 0,
         excluded_unknown_susceptibility: 0,
         basis: ['THRESHOLD:v3'],
-        note: 'Candidates are present in the region and in an ACTIVE order.',
+        note: 'Candidates are present in the region with a stock target and a positive gap.',
         ...overrides.impact,
       },
       ...overrides.alert,
@@ -282,12 +276,14 @@ describe('AlertDetailPanel', () => {
     mockFetch(() => respond(detailResponse()));
     renderPanel();
 
-    expect(
-      await screen.findByText('Swietenia macrophylla'),
-    ).toBeVisible();
-    expect(screen.getByText('Big-leaf mahogany')).toBeVisible();
-    expect(screen.getByText('NATIVE')).toBeVisible();
-    expect(screen.getByText('HIGH')).toBeVisible();
+    const candidates = await screen.findByRole('region', {
+      name: 'Candidate species table',
+    });
+    expect(within(candidates).getByText('Swietenia macrophylla')).toBeVisible();
+    expect(within(candidates).getByText('Big-leaf mahogany')).toBeVisible();
+    expect(within(candidates).getByText('NATIVE')).toBeVisible();
+    expect(within(candidates).getByText('HIGH')).toBeVisible();
+    expect(within(candidates).getByText('120 m³')).toBeVisible();
   });
 
   it('renders UNKNOWN susceptibility, not an empty candidate list, for OTHER classes', async () => {
@@ -314,53 +310,27 @@ describe('AlertDetailPanel', () => {
     expect(screen.getByText(/no susceptibility dimension/i)).toBeVisible();
   });
 
-  it('renders matching orders, UNKNOWN remaining as an em dash, and an over-order', async () => {
+  it('renders matching stock with species identity and the regional target', async () => {
+    mockFetch(() => respond(detailResponse()));
+    renderPanel();
+
+    expect(await screen.findByText('Matching stock')).toBeVisible();
+    const stock = screen.getByRole('region', { name: 'Matching stock table' });
+    expect(within(stock).getByText('Swietenia macrophylla')).toBeVisible();
+    expect(within(stock).getByText('Big-leaf mahogany')).toBeVisible();
+    expect(within(stock).getByText('120 m³')).toBeVisible();
+  });
+
+  it('states that no matching stock row was published without claiming an all-clear', async () => {
     mockFetch(() =>
-      respond(
-        detailResponse({
-          impact: {
-            matching_orders: [
-              {
-                demand_id: 'demand-over',
-                species_id: 'sp-1',
-                scope: 'REGIONAL',
-                region_id: 'region-1',
-                period: 'MONTH',
-                period_start: '2026-12-01',
-                target: 10,
-                received: 12,
-                potential: 0,
-                remaining: -2,
-                unit: 'm³',
-                status: 'ACTIVE',
-                progress_state: 'KNOWN',
-              },
-              {
-                demand_id: 'demand-unknown',
-                species_id: 'sp-1',
-                scope: 'GLOBAL',
-                region_id: null,
-                period: 'YEAR',
-                period_start: '2026-01-01',
-                target: 5,
-                received: null,
-                potential: null,
-                remaining: null,
-                unit: 'board feet',
-                status: 'ACTIVE',
-                progress_state: 'UNKNOWN',
-              },
-            ],
-          },
-        }),
-      ),
+      respond(detailResponse({ impact: { matching_stock: [] } })),
     );
     renderPanel();
 
-    expect(await screen.findByText(/OVER ORDER/)).toBeVisible();
-    expect(screen.getByText('-2 m³ · OVER ORDER')).toBeVisible();
-    expect(screen.getByLabelText('remaining UNKNOWN')).toBeVisible();
-    expect(screen.getByText('UNKNOWN', { selector: 'td' })).toBeVisible();
+    expect(
+      await screen.findByText(/No matching stock row is listed in this response/i),
+    ).toBeVisible();
+    expect(screen.queryByRole('table', { name: 'Matching stock table' })).not.toBeInTheDocument();
   });
 
   it('links to the existing case instead of offering Create case', async () => {
