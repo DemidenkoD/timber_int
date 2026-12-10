@@ -77,9 +77,11 @@ Prerequisites: Docker Engine + Compose v2. `.env` is required; copy `.env.exampl
 ```
 
 `start` seeds only when the `regions` table is empty, so an operator's admin edits
-survive a restart. The seeded operator comes from `ADMIN_USERNAME` /
-`ADMIN_PASSWORD` / `ADMIN_ROLES` (D-24); the dev defaults are `admin` /
-`timberINT` with roles `admin,manager`. Staging must override the password.
+survive a restart. Accounts are seeded from the gitignored root `users.local`
+(`users.local.example` is the template): `admin` is the operator, the five
+`demo-*` accounts are region-scoped specialists, and any row may carry the
+`manager` role (D-106). No password lives in `.env`. Staging uses its own
+`users.local` with a single admin row.
 
 - App: `http://localhost:8080` (Caddy → web/API); API health: `http://127.0.0.1:8000/api/v1/health/live`.
 - The stack is capped for the 2 vCPU / 4 GB reference host (NFR-09): Postgres `shared_buffers` ≤ 256 MB, `max_connections` ≤ 25, and every service has a Compose memory limit. Check with `docker stats`.

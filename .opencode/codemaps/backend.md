@@ -18,7 +18,7 @@ Root: `src/backend/`. App package: `src/backend/app/`. Migrations:
 
 | Path | Purpose |
 |---|---|
-| `app/auth/` | JWT login/refresh/logout, roles, region scope, admin users, demo seed, password hashing, rate limit |
+| `app/auth/` | JWT login/refresh/logout, roles, region scope, admin users, `users.local` seed (D-106), password hashing, rate limit |
 | `app/regions/` | Region hierarchy, points, geometry, region reads/admin writes |
 | `app/catalogue/` | Species catalogue, distributions, region species reads, admin import/CRUD |
 | `app/contractors/` | Contractor directory, capabilities, contacts, coverage |

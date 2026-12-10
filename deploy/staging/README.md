@@ -13,7 +13,9 @@ staging serves plain HTTP behind the host firewall; do not expose it publicly.
 git fetch --all && git checkout <tag-or-commit>   # deploy an approved commit
 cp .env.staging.example .env.staging
 chmod 600 .env.staging
-# edit .env.staging: JWT_SECRET, POSTGRES_PASSWORD, ADMIN_PASSWORD, APP_BASE_URL
+# edit .env.staging: JWT_SECRET, POSTGRES_PASSWORD, APP_BASE_URL
+# write users.local for staging: one admin row, unique password (D-106);
+# the local users.local is never copied to the server.
 COMPOSE_FILE=docker-compose.yml:docker-compose.staging.yml \
 ENV_FILE=.env.staging ./app.sh start
 ```

@@ -4,9 +4,10 @@ Only Phase 1 settings are defined here. Values are read from the process
 environment (Docker Compose passes them via ``env_file``); no ``.env`` file is
 read implicitly, so tests never depend on a developer's local secrets.
 
-Secrets (``DATABASE_URL``, ``JWT_SECRET``, ``ADMIN_PASSWORD``, the optional
-``DEMO_PASSWORD_*`` demo credentials, ``OPENWEATHERMAP_API_KEY``) use
-``SecretStr`` so accidental ``repr()``/logging cannot leak credentials. No AI
+Secrets (``DATABASE_URL``, ``JWT_SECRET``, ``OPENWEATHERMAP_API_KEY``) use
+``SecretStr`` so accidental ``repr()``/logging cannot leak credentials. Operator
+passwords are not settings at all (D-106): they live only in the gitignored
+local users file named by ``USERS_SEED_FILE`` and are hashed at seed time. No AI
 setting is imported here (C-01): Phase 2 configuration lives in its own module.
 """
 
@@ -48,25 +49,18 @@ class Settings(BaseSettings):
     #: fails validation at startup (see the model validator below).
     replay_now: datetime | None = None
 
-    # Authentication and the single env-seeded operator (D-24, PD-03).
+    # Authentication (D-24) and local user seeding (D-106).
     jwt_algorithm: str = "HS256"
     access_token_minutes: int = 15
     refresh_token_hours: int = 8
-    seed_admin: bool = True
-    admin_username: str = "admin"
-    admin_password: SecretStr | None = None
-    admin_roles: str = "admin,manager"
-    admin_display_name: str = "Demo Operator"
-
-    # Optional local-only demo accounts (ADR-0015 / D-47, T1-04b). One env-only
-    # password per regional login; absent values skip that account at seed time
-    # and are never logged. The five accounts live in
-    # ``src/fixtures/auth/users.local.example.json`` (password-free).
-    demo_password_sam_amz: SecretStr | None = None
-    demo_password_lat_gulf: SecretStr | None = None
-    demo_password_ind_wgh: SecretStr | None = None
-    demo_password_chn_yun: SecretStr | None = None
-    demo_password_sea_isl: SecretStr | None = None
+    #: Path to the gitignored local users file. Compose mounts it at
+    #: ``/users.local`` and sets ``USERS_SEED_FILE``; bare local runs and tests
+    #: default to ``users.local`` in the process working directory. The file
+    #: holds plaintext local-only passwords and is never committed (C-10).
+    users_seed_file: Path = Path("users.local")
+    #: Seed the users file during the boot/seed command. ``SEED_USERS=false``
+    #: disables it without removing the file.
+    seed_users: bool = True
 
     # Weather and map refresh cadence (D-22).
     open_meteo_base_url: str = "https://api.open-meteo.com/v1"
@@ -122,17 +116,6 @@ class Settings(BaseSettings):
                 "for replay"
             )
         return self
-
-    @property
-    def admin_role_list(self) -> tuple[str, ...]:
-        """Configured roles for the seeded operator, normalised and de-duplicated."""
-
-        seen: dict[str, None] = {}
-        for raw in self.admin_roles.split(","):
-            role = raw.strip().lower()
-            if role:
-                seen.setdefault(role, None)
-        return tuple(seen)
 
 
 @lru_cache(maxsize=1)

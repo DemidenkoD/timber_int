@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "username": "admin",
+      "display_name": "Demo Operator",
+      "roles": ["admin", "manager"],
+      "region_code": null,
+      "password": ""
+    },
+    {
+      "username": "demo-sam-amz",
+      "display_name": "Amazon Basin Demo Specialist",
+      "roles": ["specialist"],
+      "region_code": "SAM-AMZ",
+      "password": ""
+    },
+    {
+      "username": "demo-lat-gulf",
+      "display_name": "Gulf of Mexico Demo Specialist",
+      "roles": ["specialist"],
+      "region_code": "LAT-GULF",
+      "password": ""
+    },
+    {
+      "username": "demo-ind-wgh",
+      "display_name": "Western Ghats Demo Specialist",
+      "roles": ["specialist"],
+      "region_code": "IND-WGH",
+      "password": ""
+    },
+    {
+      "username": "demo-chn-yun",
+      "display_name": "Yunnan Demo Specialist",
+      "roles": ["specialist"],
+      "region_code": "CHN-YUN",
+      "password": ""
+    },
+    {
+      "username": "demo-sea-isl",
+      "display_name": "Southeast Asia Demo Specialist",
+      "roles": ["specialist"],
+      "region_code": "SEA-ISL",
+      "password": ""
+    }
+  ]
+}

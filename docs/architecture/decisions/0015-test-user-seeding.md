@@ -299,3 +299,29 @@ regions combinatorial explosion:
   `DEMO_PASSWORD_SEA_ISL` + `ADMIN_PASSWORD`), the fixture path
   `src/fixtures/auth/users.local.example.json`, and the `--demo` CLI shape.
   Nothing in §2 depends on the remaining unverified values.
+
+## Addendum — D-106 (2026-12-10): passwords move to `users.local`
+
+The owner replaced the env-only password mechanism above with one local file.
+Everything in this ADR about **idempotent upsert by username**, **Argon2id as
+the only hash**, **SPECIALIST-only region scope for the demo rows**, and
+**secrets never logged or committed** still holds. What changes:
+
+- **Source of truth.** Repository-root `users.local` (gitignored) is the only
+  place an account or its password is defined:
+  `{version: 1, users: [{username, display_name, roles, region_code, password}]}`.
+  `users.local.example` is the committed template with empty passwords.
+  `USERS_SEED_FILE` (Compose: `/users.local`) moves the path; `SEED_USERS`
+  (default `true`) gates the boot seed.
+- **Roles.** `admin`, `manager`, `specialist`; any row may carry more than one.
+  The demo `admin` row keeps `admin` + `manager`, so the manager-only question
+  can be exercised without another account.
+- **Retired.** `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_ROLES`,
+  `ADMIN_DISPLAY_NAME`, the five `DEMO_PASSWORD_*` variables, `--demo`,
+  `app/auth/demo_seed.py` and `src/fixtures/auth/users.local.example.json`
+  (D-102: delete, do not shim).
+- **E2E.** The harness reads the admin row from the same file; explicit
+  `E2E_ADMIN_USERNAME`/`E2E_ADMIN_PASSWORD` still override.
+- **Deviation accepted.** Plaintext passwords exist in a local file by owner
+  decision for the POC; only Argon2id hashes reach the database, the file is
+  gitignored, and the owner rotates the password per host.

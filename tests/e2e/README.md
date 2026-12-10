@@ -9,9 +9,14 @@ documented fixture block for the historical case layer.
 
 ```bash
 ./app.sh start                 # db, api, worker, web, caddy healthy
-export E2E_ADMIN_USERNAME=...  # seeded D-24 operator (never committed)
-export E2E_ADMIN_PASSWORD=...
+# demo credentials: gitignored root `users.local` (D-106), template
+# `users.local.example`. The specs log in as the `admin` row.
+# CI may instead set both E2E_ADMIN_USERNAME and E2E_ADMIN_PASSWORD.
 ```
+
+Credentials are read from `users.local` at the repo root (override the path with
+`USERS_SEED_FILE`, the same variable the backend seed uses). The file is never
+committed and no password is printed.
 
 The specs need the API on `http://127.0.0.1:8000`. The config builds
 `src/frontend` and serves `dist/` on `http://127.0.0.1:4173` with a same-origin

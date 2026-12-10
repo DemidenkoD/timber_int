@@ -8,9 +8,10 @@ import { expect, test, type Page } from '@playwright/test';
  *
  * This is the one spec that does **not** run against the live API, and it says
  * so: it serves the contract-shaped fixture `fixtures/role-shell.json` through a
- * documented catch-all route. It exists because the local `.env` seeds only the
- * D-24 operator (`admin,manager`) — the D-47 regional demo accounts need
- * `DEMO_PASSWORD_*`, which are unset in this environment. Server-side
+ * documented catch-all route. It exists because the role split is easier to
+ * exercise against a fixed contract shape than against seeded rows: `admin`
+ * carries `admin` + `manager`, while a `specialist` row from `users.local`
+ * (D-106) is region-scoped. Server-side
  * enforcement for these roles is covered by `tests/backend/workflow` and the
  * real-stack 401/409 checks in `cases.spec.ts`; this spec proves the client does
  * not present a manager-only decision as available to a specialist, and that a

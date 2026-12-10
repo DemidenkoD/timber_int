@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 !.env.staging.example
+# Local user seed with plaintext passwords (D-106); the template is committed.
+/users.local
+!users.local.example
 *.pem
 *.key
 secrets/

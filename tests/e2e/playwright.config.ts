@@ -11,8 +11,10 @@ import { defineConfig, devices } from '@playwright/test';
  * from the browser and no API response is mocked except where a spec documents
  * an explicit UI-role fixture (see `role-shell.spec.ts`).
  *
- * Required environment for the authenticated flows:
- *   E2E_ADMIN_USERNAME / E2E_ADMIN_PASSWORD  (seeded operator, never committed)
+ * Required for the authenticated flows: the gitignored root `users.local`
+ * (D-106; template `users.local.example`) — the `admin` row is the seeded
+ * operator. `USERS_SEED_FILE` overrides the path. `E2E_ADMIN_USERNAME` /
+ * `E2E_ADMIN_PASSWORD` win when both are set, so CI can inject the operator.
  *
  * Optional:
  *   E2E_BASE_URL     reuse an already running server instead of the local one

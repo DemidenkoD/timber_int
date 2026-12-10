@@ -16,7 +16,6 @@ caller's database session. No network calls are made.
 from __future__ import annotations
 
 import argparse
-import inspect
 import logging
 from collections.abc import Sequence
 
@@ -34,55 +33,43 @@ from app.seed.loader import reset_seed
 logger = logging.getLogger(__name__)
 
 
-def _invoke_seed_admin(seed_admin: object, session: Session) -> object:
-    signature = inspect.signature(seed_admin)  # type: ignore[arg-type]
-    positional = [
-        parameter
-        for parameter in signature.parameters.values()
-        if parameter.kind
-        in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
-    ]
-    if positional:
-        return seed_admin(session)  # type: ignore[operator]
-    return seed_admin()  # type: ignore[operator]
+def maybe_seed_users(session: Session) -> bool:
+    """Seed the accounts from the local users file when it is present (D-106).
 
-
-def maybe_seed_admin(session: Session) -> bool:
-    """Call ``app.auth.seed.seed_admin`` when T1-04 has provided it.
-
-    The operator account is owned by T1-04. If the module is not importable the
-    seed command skips it and says so; a failure is rolled back to a savepoint
-    so the deterministic domain seed can still commit.
+    The file is optional: a missing file, ``SEED_USERS=false`` or a loader
+    failure logs one secret-free skip line. A failure is rolled back to a
+    savepoint so the deterministic domain seed can still commit.
     """
 
-    try:
-        from app.auth.seed import seed_admin
-    except Exception as exc:
-        logger.info(
-            "admin seed skipped: app.auth.seed.seed_admin is not available (%s)",
-            type(exc).__name__,
-        )
+    settings = get_settings()
+    if not settings.seed_users:
+        logger.info("users seed skipped: SEED_USERS is disabled")
         return False
 
-    settings = get_settings()
-    if not settings.seed_admin:
-        logger.info("admin seed skipped: SEED_ADMIN is disabled")
+    path = settings.users_seed_file
+    if not path.is_file():
+        logger.info("users seed skipped: %s does not exist", path)
         return False
-    if settings.admin_password is None:
-        logger.info("admin seed skipped: ADMIN_PASSWORD is not configured")
+
+    try:
+        from app.auth.users_file import seed_users
+    except Exception as exc:
+        logger.info(
+            "users seed skipped: app.auth.users_file is not available (%s)",
+            type(exc).__name__,
+        )
         return False
 
     try:
         with session.begin_nested():
-            _invoke_seed_admin(seed_admin, session)
+            seed_users(session, path=path)
     except Exception as exc:
-        logger.warning(
-            "admin seed skipped: app.auth.seed.seed_admin failed (%s)",
-            type(exc).__name__,
-        )
+        # A bad file must not take the deterministic domain seed down with it;
+        # the savepoint keeps the outer transaction usable.
+        logger.warning("users seed skipped: seeding failed (%s)", type(exc).__name__)
         return False
 
-    logger.info("admin seed invoked via app.auth.seed.seed_admin")
+    logger.info("users seeded from %s", path)
     return True
 
 
@@ -137,7 +124,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
                 session.rollback()
                 return coverage_exit_code(report)
-            maybe_seed_admin(session)
+            maybe_seed_users(session)
             session.commit()
     except SeedDataError as exc:
         logger.error("seed failed: %s", exc)

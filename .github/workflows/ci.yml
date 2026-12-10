@@ -17,8 +17,11 @@ jobs:
       - name: Reject committed env files and secrets
         run: |
           set -e
-          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '\.env\.example$'; then
+          if git ls-files | grep -E '(^|/)\.env' | grep -vE '\.env(\.staging)?\.example$'; then
             echo "Committed .env file detected"; exit 1
+          fi
+          if git ls-files | grep -E '(^|/)users\.local$'; then
+            echo "Committed users.local with plaintext passwords detected"; exit 1
           fi
           if git grep -InE 'AIza[0-9A-Za-z_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN ([A-Z]+ )?PRIVATE KEY-----|sk-[A-Za-z0-9]{32,}' -- ':!*.lock' ':!package-lock.json'; then
             echo "Potential secret detected"; exit 1

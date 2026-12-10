@@ -179,10 +179,10 @@ Rules:
 - `GET /api/v1/auth/me` returns `permissions` (the stored grants) and `effective_permissions` (what the server will honour for this account, e.g. `CASE_OPEN` only when the role also permits creation), so the UI disables actions the server would reject.
 - A deactivated account (`users.active = false`) is rejected on its next request even with an unexpired access token; refresh is refused and the session ends.
 - Failed login: generic message, rate-limited, audited.
-- Demo account: one operator seeded from environment (`ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_ROLES`; dev defaults `admin` / `timberINT` / `admin,manager`). The seed hashes the password with Argon2id; the plaintext exists only in the ignored local `.env` and `.env.example`. D-24.
+- Accounts are seeded from one local file, never from environment variables (**D-106**, amending D-24). `users.local` sits in the repository root, is gitignored, and holds `username`, `display_name`, `roles` (`admin`, `manager`, `specialist`) and the plaintext password; `users.local.example` is the committed template with empty passwords. The seed hashes each password with Argon2id and upserts by username, so a rerun updates the account instead of duplicating it. `USERS_SEED_FILE` moves the path (Compose mounts it at `/users.local`) and `SEED_USERS=false` disables the boot seed. The template carries no secret and the real file is never committed.
 - Multiple concurrent sessions for the demo account are allowed; each refresh token is independent and revocable.
-- No anonymous or public read-only surface on either target (D-21, D-24). Staging must override the default password.
-- D-47: the single operator above is the default; an optional local-only demo set (admin + demo-sam-amz, demo-lat-gulf, demo-ind-wgh, demo-chn-yun, demo-sea-isl, each SPECIALIST single-region, username+password POC, per-account DEMO_PASSWORD_* env-only, upsert-by-username, global scope restricted to admin, password-free fixture at src/fixtures/auth/users.local.example.json, CLI --demo with bare invocation admin-only) is seeded under T1-04b and never carries committed secrets.
+- No anonymous or public read-only surface on either target (D-21, D-24). Staging uses its own `users.local` with a single admin row and a unique password; the local file is never copied.
+- D-47 (as amended by D-106): the `admin` row is the operator (global scope, `admin` + `manager`); the five `demo-*` rows are local-only `specialist` accounts, each scoped to one LIVE region; any row may carry `manager`. One CLI (`python -m app.auth.seed`) seeds every row from the file; there is no `--demo` flag and no env-only password path.
 
 ## 4. Threat model (abbreviated STRIDE)
 
@@ -211,13 +211,11 @@ Rules:
 | `AI_ENABLED` | Global AI flag, default `false` | Yes |
 | `AI_FREE_TIER_ONLY` | Must be `true` | Phase 2 |
 | `REPLAY_MODE` | Default mode | Yes |
-| `ADMIN_USERNAME` | Seeded operator login (D-24) | Seed only |
-| `ADMIN_PASSWORD` | Seeded operator password, Argon2id-hashed at seed (D-24) | Seed only |
-| `ADMIN_ROLES` | Comma-separated roles for the operator, default `admin,manager` (D-24) | Seed only |
-| `DEMO_PASSWORD_*` | Per-region demo password (`DEMO_PASSWORD_SAM_AMZ`, `DEMO_PASSWORD_LAT_GULF`, `DEMO_PASSWORD_IND_WGH`, `DEMO_PASSWORD_CHN_YUN`, `DEMO_PASSWORD_SEA_ISL`), Argon2id-hashed at seed (D-47) | Seed only (T1-04b) |
+| `USERS_SEED_FILE` | Path to the local users file, default `users.local` (D-106) | Optional |
+| `SEED_USERS` | Seed the users file at boot, default `true` (D-106) | Optional |
 | `STORAGE_PATH` | Private evidence storage | Yes |
 
-`.env` is never committed. Production uses a secret manager or host environment. Keys are never returned by an API or rendered in the UI.
+`.env` and `users.local` are never committed (the latter holds plaintext local passwords for the POC; Argon2id hashes are what reach the database). Production uses a secret manager or host environment. Keys are never returned by an API or rendered in the UI.
 
 **Compatibility aliases:** the existing local `.env` uses `GEMINI_KEY` and `openweathermap_key`. The config loader accepts both these and the canonical names `GEMINI_API_KEY` / `OPENWEATHERMAP_API_KEY`; the canonical names are preferred in new code and documentation.
 

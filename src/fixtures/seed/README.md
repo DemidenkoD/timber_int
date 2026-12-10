@@ -39,9 +39,10 @@ python -m app.seed load --reset  # reset then load, same transaction
 python -m app.seed reset         # remove only deterministically seeded rows
 ```
 
-If `app.auth.seed.seed_admin` is importable and `ADMIN_PASSWORD` is configured,
-`load` also seeds the operator from T1-04. Otherwise it logs a skip. The
-deterministic domain data commits independently of the operator seed.
+If `app.auth.seed` is importable and the users file is present, `load` also seeds
+the accounts from `users.local` (D-106; `SEED_USERS`, `USERS_SEED_FILE`).
+Otherwise it logs a secret-free skip. The
+deterministic domain data commits independently of the user seed.
 
 `reset` deletes only deterministic seed rows. Once weather, warnings, alerts or
 cases reference those regions, every FK is `ON DELETE RESTRICT`, so `reset`

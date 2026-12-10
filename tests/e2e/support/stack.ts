@@ -1,12 +1,16 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, request, type APIRequestContext, type Page } from '@playwright/test';
 
 /**
  * Helpers for E2E runs against the real local Compose stack.
  *
- * Credentials come from the environment only (`E2E_ADMIN_USERNAME` /
- * `E2E_ADMIN_PASSWORD`), are never committed and are never printed. The
- * operator account is the D-24 seeded account; the D-47 regional demo accounts
- * are not seeded when `DEMO_PASSWORD_*` is unset, so role-scoped UI behaviour
+ * Credentials come from the gitignored root `users.local` (D-106), the same
+ * contract the backend seed reads (`USERS_SEED_FILE`, default `users.local` at
+ * the repo root; template `users.local.example`). The `admin` row is the
+ * seeded operator; nothing is committed and no password is ever printed.
+ * `E2E_ADMIN_USERNAME` / `E2E_ADMIN_PASSWORD` still win when *both* are set, so
+ * CI can inject the operator without writing a file. Role-scoped UI behaviour
  * is exercised with the documented fixture in `role-shell.spec.ts`.
  */
 const API_ORIGIN = process.env.E2E_API_ORIGIN ?? 'http://127.0.0.1:8000';
@@ -26,15 +30,72 @@ export interface Credentials {
   password: string;
 }
 
+/**
+ * One row of the root `users.local` contract (D-106): shared by the backend
+ * seed and this harness. `users.local.example` is the committed template.
+ */
+interface UsersSeedRow {
+  username?: string;
+  display_name?: string;
+  roles?: string[];
+  region_code?: string | null;
+  password?: string;
+}
+
+interface UsersSeedFile {
+  version?: number;
+  users?: UsersSeedRow[];
+}
+
+/**
+ * `USERS_SEED_FILE` wins (shared with the backend seed); otherwise
+ * `users.local` at the repo root, resolved from `tests/e2e/support`.
+ */
+export function usersSeedPath(): string {
+  return process.env.USERS_SEED_FILE ?? resolve(__dirname, '..', '..', '..', 'users.local');
+}
+
+/** Reads the file on every call so `USERS_SEED_FILE` can change per run. */
+function readAdminRow(): UsersSeedRow {
+  const file = usersSeedPath();
+  let raw: string;
+  try {
+    raw = readFileSync(file, 'utf8');
+  } catch {
+    throw new Error(
+      `users.local is required for the E2E suite and was not readable at ${file}. ` +
+        'Create it from users.local.example (D-106) or point USERS_SEED_FILE at it.',
+    );
+  }
+  let parsed: UsersSeedFile;
+  try {
+    parsed = JSON.parse(raw) as UsersSeedFile;
+  } catch {
+    throw new Error(`users.local at ${file} is not valid JSON (see users.local.example).`);
+  }
+  const admin = (parsed.users ?? []).find((row) => (row.roles ?? []).includes('admin'));
+  if (!admin || !admin.username || !admin.password) {
+    throw new Error(
+      `users.local at ${file} has no "admin" row with a username and non-empty password ` +
+        '(copy users.local.example and fill the passwords; D-106).',
+    );
+  }
+  return admin;
+}
+
+/**
+ * The seeded operator for the real-stack specs: the `admin` row of
+ * `users.local`, unless both `E2E_ADMIN_USERNAME` and `E2E_ADMIN_PASSWORD` are
+ * set (explicit CI injection). Errors never include the password value.
+ */
 export function adminCredentials(): Credentials {
   const username = process.env.E2E_ADMIN_USERNAME;
   const password = process.env.E2E_ADMIN_PASSWORD;
-  if (!username || !password) {
-    throw new Error(
-      'E2E_ADMIN_USERNAME and E2E_ADMIN_PASSWORD must be set (seeded operator; never committed).',
-    );
+  if (username && password) {
+    return { username, password };
   }
-  return { username, password };
+  const admin = readAdminRow();
+  return { username: admin.username as string, password: admin.password as string };
 }
 
 export interface Region {

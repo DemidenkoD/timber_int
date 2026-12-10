@@ -47,6 +47,7 @@ services:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-timber}:${POSTGRES_PASSWORD:-timber}@db:5432/${POSTGRES_DB:-timber}
       STORAGE_PATH: /data/storage
       FIXTURES_DIR: /fixtures
+      USERS_SEED_FILE: /users.local
       AUTH_REFRESH_MAX_REQUESTS: ${AUTH_REFRESH_MAX_REQUESTS:-60}
     depends_on:
       db:
@@ -62,6 +63,7 @@ services:
     volumes:
       - storage:/data/storage
       - ./src/fixtures:/fixtures:ro
+      - ./users.local:/users.local:ro
     mem_limit: 640m
     cpus: 0.80
     init: true
@@ -85,12 +87,14 @@ services:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-timber}:${POSTGRES_PASSWORD:-timber}@db:5432/${POSTGRES_DB:-timber}
       STORAGE_PATH: /data/storage
       FIXTURES_DIR: /fixtures
+      USERS_SEED_FILE: /users.local
     depends_on:
       db:
         condition: service_healthy
     volumes:
       - storage:/data/storage
       - ./src/fixtures:/fixtures:ro
+      - ./users.local:/users.local:ro
     mem_limit: 512m
     cpus: 0.65
     init: true

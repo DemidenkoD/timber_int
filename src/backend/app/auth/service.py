@@ -37,7 +37,6 @@ from app.auth.tokens import (
     utcnow,
 )
 from app.auth.types import ALL_REGIONS
-from app.core.settings import get_settings
 from app.models.enums import ActorType, Mode
 from app.models.reference import Region
 from app.models.system import AuditLog, AuthSession, User
@@ -151,31 +150,27 @@ def seed_admin(
     roles: Iterable[str] | None = None,
     display_name: str | None = None,
 ) -> User:
-    """Create or update the single environment-configured operator.
+    """Create or update one operator from explicit arguments only (D-106).
 
-    Idempotent: an existing username is updated in place (password hash, roles,
-    display name, region scope, active) and never duplicated. Raises when no
-    password is available; the value is never logged or returned here.
+    Kept for tests and fixtures after the env-password path was retired: the
+    boot seed now reads ``users.local`` (:mod:`app.auth.users_file`). Idempotent:
+    an existing username is updated in place (password hash, roles, display
+    name, region scope, active) and never duplicated. Raises when no password is
+    supplied; the value is never logged or returned here.
     """
 
-    settings = get_settings()
-    resolved_username = normalize_username(username or settings.admin_username)
+    if not password:
+        raise RuntimeError("a password is required to seed the operator (value is never logged)")
+
+    resolved_username = normalize_username(username or "admin")
     if not resolved_username:
-        raise RuntimeError("ADMIN_USERNAME must not be empty")
+        raise RuntimeError("the operator username must not be empty")
 
-    resolved_password = password
-    if resolved_password is None and settings.admin_password is not None:
-        resolved_password = settings.admin_password.get_secret_value()
-    if not resolved_password:
-        raise RuntimeError(
-            "ADMIN_PASSWORD must be set to seed the operator (value is never logged)"
-        )
-
-    resolved_roles = normalize_roles(roles if roles is not None else settings.admin_role_list)
+    resolved_roles = normalize_roles(roles if roles is not None else ("admin", "manager"))
     if not resolved_roles:
-        raise RuntimeError("ADMIN_ROLES must contain at least one role")
+        raise RuntimeError("the operator must have at least one role")
 
-    resolved_display_name = display_name or settings.admin_display_name
+    resolved_display_name = display_name or resolved_username
 
     user = find_user_by_username(session, resolved_username)
     if user is None:
@@ -183,7 +178,7 @@ def seed_admin(
         session.add(user)
 
     user.username = resolved_username
-    user.password_hash = hash_password(resolved_password)
+    user.password_hash = hash_password(password)
     user.roles = list(resolved_roles)
     user.display_name = resolved_display_name
     user.region_ids = resolve_region_scope(session)

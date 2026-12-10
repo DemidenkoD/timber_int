@@ -293,7 +293,7 @@ addendum records the re-verification on the v0.3 tree; nothing above is edited.
 | Backend + acceptance | `pytest tests/backend` | **1,383 passed / 1 skipped** (1,384 collected), exit 0 |
 | Integration + support | `make test-integration test-support` | 358 + 74 = **432 passed**, exit 0 for both |
 | Frontend unit + build | `scripts/verify-frontend.sh --full` | `[verify-frontend] OK` — unit suite, tsc, ESLint and the production build all green |
-| Real-stack E2E | `E2E_MUTATE=1 --workers=1 npx playwright test` | **43 passed (1.1m)**, 10 files, report `/tmp/opencode/evidence-t194-final`, screenshots `screens/` — run on a **from-scratch stack** (§10.6) |
+| Real-stack E2E | `E2E_MUTATE=1 --workers=1 npx playwright test` | **43 passed (1.1m)**, 10 files, report `/tmp/opencode/evidence-t194-final`, screenshots `screens/` — run on a **from-scratch stack** (§10.6). Re-run after D-106 with no credential env exported: **43 passed (1.1m)**, `/tmp/opencode/evidence-t194-usersfile` |
 | Fresh bootstrap | `./app.sh reset --yes` → `./app.sh start` → `./app.sh seed reset` | volumes deleted, all five services healthy, migration `0001_baseline (head)` on an empty database, seed `RESULT: PASS`, `LIVE` 8 / `REPLAY` 5 cases, `/health/ready` 200 — the demo host bootstraps with images alone |
 | Migrations | `alembic upgrade head` → `current` → `check` → `downgrade base` → `upgrade head` on `timber_t180_mig_test` | single head `0001_baseline`; `current` = `0001_baseline (head)`; "No new upgrade operations detected."; round-trip clean; live `timber` at `0001_baseline` |
 | Seed | `./app.sh seed` | exit 0, `rows=200` LIVE and REPLAY, `RESULT: PASS` (stockpile ≥11, buckets 2/2/2/2, every floor met) |
@@ -338,6 +338,11 @@ unset for the demo. No Phase 2 code, import or request exists in the tree.
   fixture's same-region contractor, and the user-facing noun is **Assigned
   contractor** while the API field, route and audit actions keep the original
   `awarded_contractor` names (D-64a).
+- **Accounts from `users.local`** (D-106): the operator and the five regional
+  demo specialists are defined only in the gitignored root `users.local`
+  (`users.local.example` is the template), seeded with Argon2id, mounted
+  read-only into api and worker. No `ADMIN_PASSWORD`/`DEMO_PASSWORD_*` exists
+  any more; `USERS_SEED_FILE` and `SEED_USERS` replace them.
 
 ### 10.5 Known limitations and follow-ups (v0.3)
 
